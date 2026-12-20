@@ -53,6 +53,37 @@
     box-shadow var(--_fd-duration-fast) var(--_fd-ease-standard);
 }
 
+/* Sizes: fandry-input's, so the two line up in a row. A select given no size
+   has none of these: it inherits its font size from the text around it. */
+.trigger--sm,
+.trigger--md {
+  padding: var(--_fd-space-1) var(--_fd-space-2);
+}
+
+.trigger--lg {
+  padding: var(--_fd-space-2) var(--_fd-space-3);
+}
+
+/* A native input has 1px of the browser's own padding. */
+.trigger--sm .value,
+.trigger--md .value,
+.trigger--lg .value {
+  padding-block: 1px;
+}
+
+/* The options read at the trigger's size. */
+.trigger--sm,
+.listbox--sm {
+  font-size: var(--_fd-font-size-xs);
+}
+
+.trigger--md,
+.listbox--md,
+.trigger--lg,
+.listbox--lg {
+  font-size: var(--_fd-font-size-md);
+}
+
 .trigger:focus-visible {
   /* Transparent, not none: forced-colors mode drops the box-shadow ring
      and paints this instead. */

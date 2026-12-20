@@ -153,7 +153,10 @@ export const STATE_DESCRIPTIONS: Record<string, string> = {
   info: '`variant="info"`.',
   success: '`variant="success"`.',
   warning: '`variant="warning"`.',
-  danger: '`variant="danger"`.'
+  danger: '`variant="danger"`.',
+  sm: '`size="sm"`.',
+  md: '`size="md"`, the default.',
+  lg: '`size="lg"`.'
 };
 
 /*
@@ -1512,7 +1515,7 @@ fandry-radio::part(label) {
     name: 'Select',
     tag: 'fandry-select',
     parts: ['base', 'label', 'required', 'control', 'value', 'chevron', 'listbox', 'option', 'group', 'group-label', 'help-text', 'error-text', 'panel'],
-    states: ['disabled', 'invalid', 'selected', 'active'],
+    states: ['sm', 'md', 'lg', 'disabled', 'invalid', 'selected', 'active'],
     customize: {
       title: 'Custom colors and parts',
       demo: 'select-theme',
@@ -1553,6 +1556,7 @@ fandry-select::part(option selected) {
     category: 'Forms',
     description: 'A custom listbox-style select, with optional grouped options.',
     props: [
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size, matching fandry-input\'s; the options use the same text size. Left unset, the select inherits its font size from the page instead; set `md` to line up with an input.' },
       { name: 'label', type: 'string', default: "''", description: 'Visible label.' },
       { name: 'placeholder', type: 'string', default: "''", description: 'Shown when nothing is selected.' },
       { name: 'options', type: '{ label, value, disabled?, component?, componentProps? }[]', default: '[]', description: 'Flat option list. An option\'s `component` (with `componentProps`) draws its own row instead of the label -- see the custom options example.' },
@@ -1570,6 +1574,24 @@ fandry-select::part(option selected) {
   value="pro"
 ></fandry-select>`,
     examples: [
+      {
+        title: 'Sizes, beside an input',
+        demo: 'select-sizes',
+        code: `<!-- template -->
+<fandry-input label="Small input" size="sm" placeholder="Search"></fandry-input>
+<fandry-select label="Small select" size="sm" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Medium input" size="md" placeholder="Search"></fandry-input>
+<fandry-select label="Medium select" size="md" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Large input" size="lg" placeholder="Search"></fandry-input>
+<fandry-select label="Large select" size="lg" options={planOptions} value="pro"></fandry-select>
+
+/* css: the size is a state of the control part */
+fandry-select::part(control lg) {
+  font-weight: 600;
+}`
+      },
       {
         title: 'Custom options',
         demo: 'select-custom',
