@@ -931,3 +931,98 @@ describe('fandry-form text', () => {
     });
   });
 });
+
+describe('fandry-form and the browser\'s rules', () => {
+  // What the control itself shows, the browser's message included.
+  const shown = (el: HTMLElement, name: string) => control(el, name)!.shadowRoot!.querySelector('.error-text')!.textContent;
+  const native = (el: HTMLElement, name: string) => control(el, name)!.shadowRoot!.querySelector('input')!;
+  const blurNative = (el: HTMLElement, name: string) => native(el, name).dispatchEvent(new CustomEvent('blur'));
+  const REQUIRED = [
+    { name: 'name', label: 'Name', required: true },
+    { name: 'terms', label: 'Terms', type: 'checkbox', required: true }
+  ];
+
+  it('shows no error after Reset', async () => {
+    const el = mount({ fields: REQUIRED, values: {} });
+    await settle();
+    await el.save();
+    await settle();
+    expect(shown(el, 'name')).not.toBe('');
+    expect(shown(el, 'terms')).not.toBe('');
+
+    el.reset();
+    await settle();
+    expect(shown(el, 'name')).toBe('');
+    expect(shown(el, 'terms')).toBe('');
+  });
+
+  it('shows no error on a form cleared after a save', async () => {
+    const el = mount({ fields: REQUIRED, values: { name: 'Acme', terms: true } });
+    await settle();
+    blurNative(el, 'name');
+    await el.save();
+    el.values = {};
+    await settle();
+
+    expect(shown(el, 'name')).toBe('');
+    expect(shown(el, 'terms')).toBe('');
+  });
+
+  it('shows no error on a reverted field', async () => {
+    const el = mount({ fields: REQUIRED, values: { name: '' } });
+    edit(el, 'name', 'x');
+    blurNative(el, 'name');
+    await settle();
+    fieldHost(el, 'name').dispatchEvent(new CustomEvent('revert', { bubbles: true }));
+    await settle();
+
+    expect(shown(el, 'name')).toBe('');
+  });
+
+  it('saves a decimal number, unless the field sets its own step', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const field = { name: 'amount', label: 'Amount', type: 'number' };
+    const el = mount({ fields: [field], values: { amount: 12.5 }, saveValues });
+    await settle();
+    await el.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+
+    const whole = mount({ fields: [{ ...field, elementProps: { step: '1' } }], values: { amount: 12.5 }, saveValues });
+    await settle();
+    await whole.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves past a readonly control the browser would reject', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const fields = [{ name: 'code', label: 'Code', elementProps: { readOnly: true, pattern: '[0-9]+' } }];
+    const el = mount({ fields, values: { code: 'abc' }, saveValues });
+    await settle();
+    await el.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+  });
+
+  it('checks values set just before save()', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const el = mount({ fields: [REQUIRED[0]], values: {}, saveValues });
+    await settle();
+    el.values = { name: 'now' };
+    await el.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+  });
+
+  it('still blocks what the browser rejects, and saves once when pressed twice', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const fields = [{ name: 'code', label: 'Code', elementProps: { pattern: '[0-9]+' } }];
+    const el = mount({ fields, values: { code: 'abc' }, saveValues });
+    await settle();
+    await el.save();
+    expect(saveValues).not.toHaveBeenCalled();
+
+    el.values = { code: '12' };
+    void el.save();
+    void el.save();
+    await settle();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+  });
+});
