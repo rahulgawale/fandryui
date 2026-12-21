@@ -27,10 +27,10 @@
     <meta name="application-name" content="Fandry UI" />
     <meta name="apple-mobile-web-app-title" content="Fandry UI" />
     <meta name="theme-color" content="#0d42f2" />
-    <link rel="icon" href="/1/asset/immutable/s/17945850578093660/assets/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17945850578093660/assets/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17945850578080698/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/1/asset/immutable/s/17945850578243662/assets/site.webmanifest" />
+    <link rel="icon" href="/1/asset/immutable/s/17978802954230130/assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978802954230130/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978802954226080/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/1/asset/immutable/s/17978802954359864/assets/site.webmanifest" />
     <!-- The same on every page: the site, the library it documents, and its
          author, for search engines and AI answers. -->
     <script type="application/ld+json">
@@ -94,7 +94,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/1/asset/immutable/s/17945850578243662/assets/styles/global.css" />
+    <link rel="stylesheet" href="/1/asset/immutable/s/17978802954359864/assets/styles/global.css" />
     <!-- The plain-HTML copy scripts/prerender.mjs writes for crawlers; the
          app renders the real page. A class, not @media (scripting), which
          older Chrome and Safari ignore. -->
@@ -106,7 +106,7 @@
         display: none;
       }
     </style>
-  <meta name="traceparent" content="00-de8e99c053dcf3063d008d603ac57ea8-d9f1949ea02baff7-01">
+  <meta name="traceparent" content="00-d15a6508e82253f184d9d57bcfdd5d46-682a19ac178fe039-01">
 </head>
   <body>
     <!-- A div, not <main>: every page renders its own <main> landmark, and a
@@ -175,12 +175,12 @@ Link to section Example</section><section><h2>Custom colors and parts</h2>
 Link to section Custom colors and parts
 <p>The same component with a few <code>--fd-*</code> tokens set around it and its parts restyled. The code is under Parts below.</p></section><section><h2>Props</h2>
 Link to section Props
-<table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code></td><td><code>''</code></td><td>Visible label.</td></tr><tr><td><code>placeholder</code></td><td><code>string</code></td><td><code>''</code></td><td>Shown when nothing is selected.</td></tr><tr><td><code>options</code></td><td><code>{ label, value, disabled?, component?, componentProps? }[]</code></td><td><code>[]</code></td><td>Flat option list. An option's <code>component</code> (with <code>componentProps</code>) draws its own row instead of the label -- see the custom options example.</td></tr><tr><td><code>groups</code></td><td><code>{ label, options }[]</code></td><td><code>[]</code></td><td>Grouped option list (used instead of options).</td></tr><tr><td><code>value</code></td><td><code>string</code></td><td><code>''</code></td><td>Selected value. <code>''</code> (or null) is no selection and shows the placeholder, unless an option has that value: give one <code>value: ''</code> to offer &quot;None&quot;.</td></tr><tr><td><code>change (event)</code></td><td><code>CustomEvent&lt;string&gt;</code></td><td><code>—</code></td><td>Fires when the user picks a different value; <code>event.detail</code> is the new value. Not fired when <code>value</code> is set from code.</td></tr><tr><td><code>help-text</code></td><td><code>string</code></td><td><code>''</code></td><td>Helper text below the field.</td></tr><tr><td><code>error-text</code></td><td><code>string</code></td><td><code>''</code></td><td>An error shown under the field: the field is invalid while it has one (<code>aria-invalid</code>, the <code>invalid</code> state), and a screen reader hears it when it appears and when the field is focused.</td></tr><tr><td><code>label · help-text · error-text (slots)</code></td><td><code>slot</code></td><td><code>the props</code></td><td>Markup in place of the label, help text or error text. Shown even without the matching prop.</td></tr></tbody></table></section><section><h2>Parts</h2>
+<table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>'sm' | 'md' | 'lg'</code></td><td><code>'md'</code></td><td>Field size, matching <a href="/components/input/">fandry-input</a>'s; the options use the same text size. Left unset, the select inherits its font size from the page instead; set <code>md</code> to line up with an input.</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td><code>''</code></td><td>Visible label.</td></tr><tr><td><code>placeholder</code></td><td><code>string</code></td><td><code>''</code></td><td>Shown when nothing is selected.</td></tr><tr><td><code>options</code></td><td><code>{ label, value, disabled?, component?, componentProps? }[]</code></td><td><code>[]</code></td><td>Flat option list. An option's <code>component</code> (with <code>componentProps</code>) draws its own row instead of the label -- see the custom options example.</td></tr><tr><td><code>groups</code></td><td><code>{ label, options }[]</code></td><td><code>[]</code></td><td>Grouped option list (used instead of options).</td></tr><tr><td><code>value</code></td><td><code>string</code></td><td><code>''</code></td><td>Selected value. <code>''</code> (or null) is no selection and shows the placeholder, unless an option has that value: give one <code>value: ''</code> to offer &quot;None&quot;.</td></tr><tr><td><code>change (event)</code></td><td><code>CustomEvent&lt;string&gt;</code></td><td><code>—</code></td><td>Fires when the user picks a different value; <code>event.detail</code> is the new value. Not fired when <code>value</code> is set from code.</td></tr><tr><td><code>help-text</code></td><td><code>string</code></td><td><code>''</code></td><td>Helper text below the field.</td></tr><tr><td><code>error-text</code></td><td><code>string</code></td><td><code>''</code></td><td>An error shown under the field: the field is invalid while it has one (<code>aria-invalid</code>, the <code>invalid</code> state), and a screen reader hears it when it appears and when the field is focused.</td></tr><tr><td><code>label · help-text · error-text (slots)</code></td><td><code>slot</code></td><td><code>the props</code></td><td>Markup in place of the label, help text or error text. Shown even without the matching prop.</td></tr></tbody></table></section><section><h2>Parts</h2>
 Link to section Parts
 <p>Style the elements inside the component from your own CSS with <code>::part()</code>. Every fandry component renders in native shadow DOM, so parts work on LWR and Salesforce alike. For colors, spacing, radius and type across many components, set the <code>--fd-*</code> tokens instead. The code for the &quot;Custom colors and parts&quot; example above:</p>
 <table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>base</code></td><td>The outermost element.</td></tr><tr><td><code>label</code></td><td>The label.</td></tr><tr><td><code>required</code></td><td>The required-field asterisk.</td></tr><tr><td><code>control</code></td><td>The box the field draws: a text field's border, a select's button, a checkbox's box, a radio's circle, a switch's track.</td></tr><tr><td><code>value</code></td><td>The selected value, as shown in the closed field.</td></tr><tr><td><code>chevron</code></td><td>The dropdown arrow.</td></tr><tr><td><code>listbox</code></td><td>The list of options.</td></tr><tr><td><code>option</code></td><td>One option.</td></tr><tr><td><code>group</code></td><td>A group of options.</td></tr><tr><td><code>group-label</code></td><td>A group's heading.</td></tr><tr><td><code>help-text</code></td><td>The help text under the field.</td></tr><tr><td><code>error-text</code></td><td>The error under the field. In the page even while empty, so style it only for a field that is <code>invalid</code>.</td></tr><tr><td><code>panel</code></td><td>The surface that opens: a dropdown's list, a popover, a tooltip, a dialog, a loading overlay's box.</td></tr></tbody></table>
 <p>States are extra names on a part while the state is on. Name both to style one state, e.g.<code>fandry-checkbox::part(control checked)</code>.</p>
-<table><thead><tr><th>State</th><th>Description</th></tr></thead><tbody><tr><td><code>disabled</code></td><td>A control, option or item that cannot be used.</td></tr><tr><td><code>invalid</code></td><td>A field that has error text.</td></tr><tr><td><code>selected</code></td><td>The chosen option, a selected table row, or the selected tab.</td></tr><tr><td><code>active</code></td><td>The option the keyboard or pointer is on.</td></tr></tbody></table>
+<table><thead><tr><th>State</th><th>Description</th></tr></thead><tbody><tr><td><code>sm</code></td><td><code>size=&quot;sm&quot;</code>.</td></tr><tr><td><code>md</code></td><td><code>size=&quot;md&quot;</code>, the default.</td></tr><tr><td><code>lg</code></td><td><code>size=&quot;lg&quot;</code>.</td></tr><tr><td><code>disabled</code></td><td>A control, option or item that cannot be used.</td></tr><tr><td><code>invalid</code></td><td>A field that has error text.</td></tr><tr><td><code>selected</code></td><td>The chosen option, a selected table row, or the selected tab.</td></tr><tr><td><code>active</code></td><td>The option the keyboard or pointer is on.</td></tr></tbody></table>
 <pre>&lt;!-- template --&gt;
 &lt;div class=&quot;brand narrow&quot;&gt;
   &lt;fandry-select label=&quot;Size&quot; placeholder=&quot;Choose a size&quot; options={options} value=&quot;m&quot;&gt;&lt;/fandry-select&gt;
@@ -222,6 +222,26 @@ Link to section Code
   options={planOptions}
   value=&quot;pro&quot;
 &gt;&lt;/fandry-select&gt;</pre>
+​</section>
+<section><h2>Example: Sizes, beside an input</h2>
+Link to section Example: Sizes, beside an input</section><section><p>Code</p>
+<pre>&lt;!-- template --&gt;
+&lt;fandry-input label=&quot;Small input&quot; size=&quot;sm&quot; placeholder=&quot;Search&quot;&gt;&lt;/fandry-input&gt;
+&lt;fandry-select label=&quot;Small select&quot; size=&quot;sm&quot; options={planOptions} value=&quot;pro&quot;&gt;&lt;/fandry-select&gt;
+
+&lt;fandry-input label=&quot;Medium input&quot; size=&quot;md&quot; placeholder=&quot;Search&quot;&gt;&lt;/fandry-input&gt;
+&lt;fandry-select label=&quot;Medium select&quot; size=&quot;md&quot; options={planOptions} value=&quot;pro&quot;&gt;&lt;/fandry-select&gt;
+
+&lt;fandry-input label=&quot;Large input&quot; size=&quot;lg&quot; placeholder=&quot;Search&quot;&gt;&lt;/fandry-input&gt;
+&lt;fandry-select label=&quot;Large select&quot; size=&quot;lg&quot; options={planOptions} value=&quot;pro&quot;&gt;&lt;/fandry-select&gt;
+
+&lt;fandry-input label=&quot;Large input, empty&quot; size=&quot;lg&quot;&gt;&lt;/fandry-input&gt;
+&lt;fandry-select label=&quot;Large select, empty&quot; size=&quot;lg&quot; options={planOptions}&gt;&lt;/fandry-select&gt;
+
+/* css: the size is a state of the control part */
+fandry-select::part(control lg) {
+  font-weight: 600;
+}</pre>
 ​</section>
 <section><h2>Example: Custom options</h2>
 Link to section Example: Custom options</section><section><p>Code</p>
@@ -280,7 +300,7 @@ Radio Group</a>
 <a href="/components/switch/">Next →
 Switch</a></nav></main>
 <nav>On this page
-<ul><li>Example</li><li>Custom colors and parts</li><li>Props</li><li>Parts</li><li>Code</li><li>Custom options</li><li>A long list, with the keyboard</li></ul></nav>
+<ul><li>Example</li><li>Custom colors and parts</li><li>Props</li><li>Parts</li><li>Code</li><li>Sizes, beside an input</li><li>Custom options</li><li>A long list, with the keyboard</li></ul></nav>
 <footer>© 2026 Fandry UI · MIT License
 <a href="/why-fandry/">Why Fandry</a>
 <a href="/getting-started/">Get started</a>
@@ -291,8 +311,8 @@ Switch</a></nav></main>
 <a href="https://www.youtube.com/@forcetrails">YouTube</a></footer>
 </div><!-- /prerender --><fandryui-component-doc></fandryui-component-doc></div>
     </div>
-    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/component-select/configuration/ci/-%2Fcomponents%2Fselect-/s/905fda6dab52cb4edd61854ed1c2e0a2/config.js"></script>
+    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/component-select/configuration/ci/-%2Fcomponents%2Fselect-/s/1028f342ca9fe5e29e37a0a4690cdd9a/config.js"></script>
 <script type="module" src="/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-select%2Fmodule%2Fesm%2Fv%2F0_24_1/s/sha256-vI8R3TmHcY8DemRHmDV9tqlz1yYC9Gk2tx0-3hwKkI8/bundle_@lwrjs_app-service_component-select_module_esm.js"></script>
-<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_28_0/s/sha256-6AzsbAFdKvTSbNKKImd_Pi2xmaCvxxsuehILy_9WfLY/bundle_fandryui_componentDoc.js" />
+<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_28_1/s/sha256-daCOa_d9D-yGQx9JJsk-UZwwsgLApSn2NNBkzbdDY6Q/bundle_fandryui_componentDoc.js" />
   </body>
 </html>
