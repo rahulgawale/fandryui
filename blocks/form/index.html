@@ -27,10 +27,10 @@
     <meta name="application-name" content="Fandry UI" />
     <meta name="apple-mobile-web-app-title" content="Fandry UI" />
     <meta name="theme-color" content="#0d42f2" />
-    <link rel="icon" href="/1/asset/immutable/s/17978816118754842/assets/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978816118754842/assets/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978816118737984/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/1/asset/immutable/s/17978816118874842/assets/site.webmanifest" />
+    <link rel="icon" href="/1/asset/immutable/s/17978818336649250/assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978818336649250/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978818336635112/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/1/asset/immutable/s/17978818336799250/assets/site.webmanifest" />
     <!-- The same on every page: the site, the library it documents, and its
          author, for search engines and AI answers. -->
     <script type="application/ld+json">
@@ -94,7 +94,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/1/asset/immutable/s/17978816118874842/assets/styles/global.css" />
+    <link rel="stylesheet" href="/1/asset/immutable/s/17978818336799250/assets/styles/global.css" />
     <!-- The plain-HTML copy scripts/prerender.mjs writes for crawlers; the
          app renders the real page. A class, not @media (scripting), which
          older Chrome and Safari ignore. -->
@@ -106,7 +106,7 @@
         display: none;
       }
     </style>
-  <meta name="traceparent" content="00-c8f91626ff5c20fce09ac3aea8b8636e-c3f74efb5ff7cce6-01">
+  <meta name="traceparent" content="00-0a14e3f358f3416a44e5522c7eb08cc5-5003454c76e712ba-01">
 </head>
   <body>
     <!-- A div, not <main>: every page renders its own <main> landmark, and a
@@ -160,6 +160,8 @@ Link to section Usage
     validate: (value) =&gt; (value.length &lt; 3 ? 'Use at least 3 characters.' : undefined) },
   { name: 'plan', label: 'Plan', type: 'radio', options: PLAN_OPTIONS },
   { name: 'bio', label: 'Bio', type: 'textarea' },
+  { name: 'interests', label: 'Interests', type: 'checkboxes', options: INTEREST_OPTIONS },
+  { name: 'languages', label: 'Languages', type: 'multiselect', options: LANGUAGE_OPTIONS, placeholder: 'Choose languages' },
   { name: 'newsletter', label: 'Send me the newsletter', type: 'switch' },
   { name: 'memberSince', label: 'Member since', readonly: true }
 ];</pre>
@@ -184,7 +186,7 @@ handleSave(event) {
 Link to section Props
 <table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>fields</code></td><td><code>field[]</code></td><td><code>[]</code></td><td>What the form asks for, as plain data (see the field table below).</td></tr><tr><td><code>values</code></td><td><code>object</code></td><td><code>{}</code></td><td>The saved values. Controlled: the block never changes it. What the user types is a draft over it.</td></tr><tr><td><code>mode</code></td><td><code>'read' | 'edit'</code></td><td><code>'edit'</code></td><td>Whether the form shows controls or the values as text. Set it to choose where the form starts; the block keeps it current as the user moves between the two.</td></tr><tr><td><code>save-values</code></td><td><code>(values, changes) =&gt; Promise</code></td><td><code>—</code></td><td>Persists the form. <code>values</code> is everything with the edits applied, <code>changes</code> only what differs. Resolve with the saved values or nothing; reject to stay in edit mode and show the message.</td></tr><tr><td><code>validate</code></td><td><code>(values) =&gt; errors | Promise</code></td><td><code>—</code></td><td>Rules that span fields or need the server. Return <code>{ [field name]: message }</code>. Runs on save, once every field's own rules pass.</td></tr><tr><td><code>messages</code></td><td><code>object</code></td><td><code>{}</code></td><td>Everything the form says (buttons, statuses, &quot;is required&quot;, the name of the Revert button, Yes / No in read mode), e.g. to translate it: any key of DEFAULT_FORM_MESSAGES (fandry/formState). Keys you leave out keep their English default.</td></tr><tr><td><code>edit() · save() · cancel() · reset()</code></td><td><code>methods</code></td><td><code>—</code></td><td>What the default buttons call. Use them from your own buttons in the <code>actions</code> slot. <code>reset()</code> discards every edit and stays in edit mode; <code>cancel()</code> also goes back to reading.</td></tr></tbody></table></section><section><h2>Field</h2>
 Link to section Field
-<table><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>The key in the form's <code>values</code>.</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td>Shown above the control, and beside the value in read mode.</td></tr><tr><td><code>type</code></td><td><code>text · email · number · tel · url · password · date · textarea · select · radio · checkbox · switch</code></td><td>Defaults to <code>text</code>. <code>number</code> fields save as numbers; <code>checkbox</code> and <code>switch</code> as booleans.</td></tr><tr><td><code>options</code></td><td><code>{ label, value }[]</code></td><td>For <code>select</code> and <code>radio</code>.</td></tr><tr><td><code>required</code></td><td><code>boolean</code></td><td>Must have a value. For a checkbox or switch, must be on.</td></tr><tr><td><code>readonly</code></td><td><code>boolean</code></td><td>Shown as text even while the form is being edited, and never validated.</td></tr><tr><td><code>helpText</code></td><td><code>string</code></td><td>Shown under the control.</td></tr><tr><td><code>placeholder</code></td><td><code>string</code></td><td>For text inputs, textareas and selects.</td></tr><tr><td><code>elementProps</code></td><td><code>object</code></td><td>Spread onto the native control (<code>{ autocomplete: 'email', maxLength: 80 }</code>).</td></tr><tr><td><code>validate</code></td><td><code>(value, values) =&gt; string | void</code></td><td>Return a message when the value is not acceptable. Runs after <code>required</code>, and not at all on an empty field that is not required.</td></tr></tbody></table></section><section><h2>Events</h2>
+<table><thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>The key in the form's <code>values</code>.</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td>Shown above the control, and beside the value in read mode.</td></tr><tr><td><code>type</code></td><td><code>text · email · number · tel · url · password · date · textarea · select · radio · checkbox · switch · checkboxes · multiselect</code></td><td>Defaults to <code>text</code>. <code>number</code> fields save as numbers; <code>checkbox</code> and <code>switch</code> as booleans; <code>checkboxes</code> and <code>multiselect</code> hold a list and save as <code>string[]</code>.</td></tr><tr><td><code>options</code></td><td><code>{ label, value }[]</code></td><td>For <code>select</code>, <code>radio</code>, <code>checkboxes</code> and <code>multiselect</code>. A saved value in a list with no option is kept when the list changes.</td></tr><tr><td><code>required</code></td><td><code>boolean</code></td><td>Must have a value. For a checkbox or switch, must be on.</td></tr><tr><td><code>readonly</code></td><td><code>boolean</code></td><td>Shown as text even while the form is being edited, and never validated.</td></tr><tr><td><code>helpText</code></td><td><code>string</code></td><td>Shown under the control.</td></tr><tr><td><code>placeholder</code></td><td><code>string</code></td><td>For text inputs, textareas and selects.</td></tr><tr><td><code>elementProps</code></td><td><code>object</code></td><td>Spread onto the native control (<code>{ autocomplete: 'email', maxLength: 80 }</code>).</td></tr><tr><td><code>validate</code></td><td><code>(value, values) =&gt; string | void</code></td><td>Return a message when the value is not acceptable. Runs after <code>required</code>, and not at all on an empty field that is not required.</td></tr></tbody></table></section><section><h2>Events</h2>
 Link to section Events
 <table><thead><tr><th>Event</th><th>detail</th><th>Description</th></tr></thead><tbody><tr><td><code>change</code></td><td><code>{ name, value, values }</code></td><td>A field's value changed (on every keystroke), or its Revert button put the saved value back. <code>value</code> is in its saved shape: a number for a number field.</td></tr><tr><td><code>save</code></td><td><code>{ values, changes }</code></td><td>A save succeeded. Put <code>values</code> into your data.</td></tr><tr><td><code>cancel</code></td><td>The user cancelled; their edits are discarded.</td></tr><tr><td><code>reset</code></td><td>Every edit was discarded and the form is still being edited.</td></tr><tr><td><code>modechange</code></td><td><code>{ mode }</code></td><td>The form moved between reading and editing.</td></tr></tbody></table></section><section><h2>Slots</h2>
 Link to section Slots
@@ -209,8 +211,8 @@ Link to section Make it yours
 <a href="https://www.youtube.com/@forcetrails">YouTube</a></footer>
 </div><!-- /prerender --><fandryui-block-form></fandryui-block-form></div>
     </div>
-    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/block-form/configuration/ci/-%2Fblocks%2Fform-/s/bac33a6c7378655aaa87fea05fbbf2e1/config.js"></script>
+    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/block-form/configuration/ci/-%2Fblocks%2Fform-/s/d9d660aa0db50d1ce6863ad59abcac7c/config.js"></script>
 <script type="module" src="/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fblock-form%2Fmodule%2Fesm%2Fv%2F0_24_1/s/sha256-ZIDkun3RClOI58Y-RtLIV54XHukkkqSmt5saBzNni_I/bundle_@lwrjs_app-service_block-form_module_esm.js"></script>
-<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockForm%2Fv%2F0_30_0/s/sha256-Ccswc5o1WMy6dP8BnmIIc6kz3_8P_rIsryGu8dcKyWc/bundle_fandryui_blockForm.js" />
+<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockForm%2Fv%2F0_31_0/s/sha256-cEOBiTQzAal-PzAQd7FxS6QWkJIC-_OWOkcrmd_kXnU/bundle_fandryui_blockForm.js" />
   </body>
 </html>

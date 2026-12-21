@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Per page: each route's "properties" in lwr.config.json
+         (routeMeta.test.ts keeps them complete). -->
+    <title>Multi-select component for LWC | Fandry UI</title>
+    <meta name="description" content="A select that keeps several options: each row has a check box, and picking one leaves the list open. A Fandry UI component for Salesforce LWC." />
+    <link rel="canonical" href="https://fandryui.forcetrails.com/components/multi-select/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fandry UI" />
+    <meta property="og:title" content="Multi-select component for LWC | Fandry UI" />
+    <meta property="og:description" content="A select that keeps several options: each row has a check box, and picking one leaves the list open. A Fandry UI component for Salesforce LWC." />
+    <meta property="og:url" content="https://fandryui.forcetrails.com/components/multi-select/" />
+    <meta property="og:image" content="https://fandryui.forcetrails.com/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fandry UI: the flexibility of modern UI development, the simplicity of LWC." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://fandryui.forcetrails.com/assets/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Fandry UI: the flexibility of modern UI development, the simplicity of LWC." />
+
+    <meta name="author" content="Rahul Gawale" />
+    <meta name="application-name" content="Fandry UI" />
+    <meta name="apple-mobile-web-app-title" content="Fandry UI" />
+    <meta name="theme-color" content="#0d42f2" />
+    <link rel="icon" href="/1/asset/immutable/s/17978818336649250/assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978818336649250/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978818336635112/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/1/asset/immutable/s/17978818336799250/assets/site.webmanifest" />
+    <!-- The same on every page: the site, the library it documents, and its
+         author, for search engines and AI answers. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://fandryui.forcetrails.com/#website",
+            "name": "Fandry UI",
+            "url": "https://fandryui.forcetrails.com/",
+            "description": "A composable, themeable UI component library for Salesforce LWC.",
+            "about": { "@id": "https://fandryui.forcetrails.com/#library" },
+            "publisher": { "@id": "https://fandryui.forcetrails.com/#author" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://fandryui.forcetrails.com/#library",
+            "name": "Fandry UI",
+            "alternateName": "fandryui",
+            "description": "A modern, composable UI component library for Salesforce Lightning Web Components (LWC), LWR, Experience Cloud and LWC OSS: themeable with design tokens, extensible with slots, CSS parts and state classes, shipped as plain LWC source.",
+            "url": "https://fandryui.forcetrails.com/",
+            "codeRepository": "https://github.com/rahulgawale/fandryui",
+            "programmingLanguage": ["JavaScript", "TypeScript", "HTML", "CSS"],
+            "runtimePlatform": ["Salesforce Lightning Web Components", "LWR", "LWC OSS"],
+            "license": "https://opensource.org/licenses/MIT",
+            "keywords": "Salesforce, LWC, Lightning Web Components, LWR, Experience Cloud, UI components, design system, design tokens",
+            "sameAs": ["https://www.npmjs.com/package/fandryui", "https://github.com/rahulgawale/fandryui"],
+            "author": { "@id": "https://fandryui.forcetrails.com/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://fandryui.forcetrails.com/#author",
+            "name": "Rahul Gawale",
+            "url": "https://github.com/rahulgawale",
+            "sameAs": ["https://www.youtube.com/@forcetrails"]
+          }
+        ]
+      }
+    </script>
+    <!-- Google Analytics 4, on the live site only: lwr dev, stage and the
+         prerender serve localhost. Async, so it never blocks rendering. -->
+    <script>
+      if (location.hostname === 'fandryui.forcetrails.com') {
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-18F150Z1JV';
+        document.head.appendChild(tag);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          dataLayer.push(arguments);
+        };
+        gtag('js', new Date());
+        gtag('config', 'G-18F150Z1JV');
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- One request for all three families. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/1/asset/immutable/s/17978818336799250/assets/styles/global.css" />
+    <!-- The plain-HTML copy scripts/prerender.mjs writes for crawlers; the
+         app renders the real page. A class, not @media (scripting), which
+         older Chrome and Safari ignore. -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <style>
+      .js .prerender {
+        display: none;
+      }
+    </style>
+  <meta name="traceparent" content="00-71992c9be9210351dcef5a884314beed-9ae256e801ecc581-01">
+</head>
+  <body>
+    <!-- A div, not <main>: every page renders its own <main> landmark, and a
+         document should have exactly one. -->
+    <div class="wrapper">
+      <div id="main"><!-- prerender --><div class="prerender">
+<header><a href="/">Fandry UI</a>
+<nav><a href="/why-fandry/">Why Fandry</a>
+<a href="/getting-started/">Get started</a>
+<a href="/examples/">Examples</a>
+<a href="/components/">Components</a>
+<a href="/blocks/">Blocks</a></nav></header>
+<nav>Layout
+<a href="/components/breadcrumb/">Breadcrumb</a>
+<a href="/components/breadcrumb-item/">Breadcrumb Item</a>
+<a href="/components/card/">Card</a>
+<a href="/components/divider/">Divider</a>
+<a href="/components/pagination/">Pagination</a>
+<a href="/components/sidebar/">Sidebar</a>
+<a href="/components/sidebar-item/">Sidebar Item</a>
+<a href="/components/tabs/">Tabs</a>
+<a href="/components/tab/">Tab</a>
+<a href="/components/tab-panel/">Tab Panel</a>
+Typography
+<a href="/components/heading/">Heading</a>
+<a href="/components/icon/">Icon</a>
+<a href="/components/label/">Label</a>
+<a href="/components/text/">Text</a>
+Forms
+<a href="/components/button/">Button</a>
+<a href="/components/checkbox/">Checkbox</a>
+<a href="/components/combobox/">Combobox</a>
+<a href="/components/input/">Input</a>
+<a href="/components/link/">Link</a>
+<a href="/components/radio/">Radio</a>
+<a href="/components/radio-group/">Radio Group</a>
+<a href="/components/select/">Select</a>
+<a href="/components/multi-select/">Multi-select</a>
+<a href="/components/switch/">Switch</a>
+<a href="/components/textarea/">Textarea</a>
+Feedback
+<a href="/components/alert/">Alert</a>
+<a href="/components/badge/">Badge</a>
+<a href="/components/progress/">Progress</a>
+<a href="/components/skeleton/">Skeleton</a>
+<a href="/components/spinner/">Spinner</a>
+<a href="/components/loading-overlay/">Loading Overlay</a>
+<a href="/components/toast/">Toast</a>
+<a href="/components/toast-viewport/">Toast Viewport</a>
+<a href="/components/tooltip/">Tooltip</a>
+Overlays &amp; Data
+<a href="/components/avatar/">Avatar</a>
+<a href="/components/command/">Command</a>
+<a href="/components/dialog/">Dialog</a>
+<a href="/components/menu/">Menu</a>
+<a href="/components/menu-item/">Menu Item</a>
+<a href="/components/popover/">Popover</a>
+<a href="/components/table/">Table</a>
+Salesforce
+<a href="/components/lookup/">Lookup</a></nav>
+<main>Forms
+<h1>Multi-select</h1>
+<p>A select that keeps several options: each row has a check box, and picking one leaves the list open.</p>
+<p><code>fandry-multi-select</code></p>
+<section><h2>Example</h2>
+Link to section Example</section><section><h2>Custom colors and parts</h2>
+Link to section Custom colors and parts
+<p>The same component with a few <code>--fd-*</code> tokens set around it and its parts restyled. The code is under Parts below.</p></section><section><h2>Props</h2>
+Link to section Props
+<table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code></td><td><code>''</code></td><td>Visible label.</td></tr><tr><td><code>placeholder</code></td><td><code>string</code></td><td><code>''</code></td><td>Shown when nothing is chosen.</td></tr><tr><td><code>options</code></td><td><code>{ label, value, disabled? }[]</code></td><td><code>[]</code></td><td>The option list.</td></tr><tr><td><code>value</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>The chosen values, in option order. Like a native control it updates itself as the user picks.</td></tr><tr><td><code>messages</code></td><td><code>FdMultiSelectMessages</code></td><td><code>DEFAULT_MULTI_SELECT_MESSAGES</code></td><td>The text that is not markup: <code>selected(count)</code> is what the closed field shows once more than one option is chosen (&quot;3 selected&quot;). One option shows its label.</td></tr><tr><td><code>change (event)</code></td><td><code>CustomEvent&lt;string[]&gt;</code></td><td><code>—</code></td><td>Fires each time the user checks or unchecks an option; <code>event.detail</code> is the new list. Not fired when <code>value</code> is set from code.</td></tr><tr><td><code>help-text</code></td><td><code>string</code></td><td><code>''</code></td><td>Helper text below the field.</td></tr><tr><td><code>error-text</code></td><td><code>string</code></td><td><code>''</code></td><td>An error shown under the field: the field is invalid while it has one (<code>aria-invalid</code>, the <code>invalid</code> state).</td></tr><tr><td><code>label · help-text · error-text (slots)</code></td><td><code>slot</code></td><td><code>the props</code></td><td>Markup in place of the label, help text or error text. Shown even without the matching prop.</td></tr></tbody></table></section><section><h2>Parts</h2>
+Link to section Parts
+<p>Style the elements inside the component from your own CSS with <code>::part()</code>. Every fandry component renders in native shadow DOM, so parts work on LWR and Salesforce alike. For colors, spacing, radius and type across many components, set the <code>--fd-*</code> tokens instead. The code for the &quot;Custom colors and parts&quot; example above:</p>
+<table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>base</code></td><td>The outermost element.</td></tr><tr><td><code>label</code></td><td>The label.</td></tr><tr><td><code>required</code></td><td>The required-field asterisk.</td></tr><tr><td><code>control</code></td><td>The box the field draws: a text field's border, a select's button, a checkbox's box, a radio's circle, a switch's track.</td></tr><tr><td><code>value</code></td><td>The selected value, as shown in the closed field.</td></tr><tr><td><code>chevron</code></td><td>The dropdown arrow.</td></tr><tr><td><code>listbox</code></td><td>The list of options.</td></tr><tr><td><code>option</code></td><td>One option.</td></tr><tr><td><code>indicator</code></td><td>The mark that shows the state or value: a checkbox's check, a radio's dot, a switch's thumb, a progress bar's fill.</td></tr><tr><td><code>option-label</code></td><td>An option's label.</td></tr><tr><td><code>help-text</code></td><td>The help text under the field.</td></tr><tr><td><code>error-text</code></td><td>The error under the field. In the page even while empty, so style it only for a field that is <code>invalid</code>.</td></tr><tr><td><code>panel</code></td><td>The surface that opens: a dropdown's list, a popover, a tooltip, a dialog, a loading overlay's box.</td></tr></tbody></table>
+<p>States are extra names on a part while the state is on. Name both to style one state, e.g.<code>fandry-checkbox::part(control checked)</code>.</p>
+<table><thead><tr><th>State</th><th>Description</th></tr></thead><tbody><tr><td><code>disabled</code></td><td>A control, option or item that cannot be used.</td></tr><tr><td><code>invalid</code></td><td>A field that has error text.</td></tr><tr><td><code>selected</code></td><td>The chosen option, a selected table row, or the selected tab.</td></tr><tr><td><code>active</code></td><td>The option the keyboard or pointer is on.</td></tr></tbody></table>
+<pre>&lt;!-- template --&gt;
+&lt;div class=&quot;brand narrow&quot;&gt;
+  &lt;fandry-multi-select label=&quot;Sizes&quot; placeholder=&quot;Choose sizes&quot; options={options} value={value}&gt;&lt;/fandry-multi-select&gt;
+&lt;/div&gt;
+
+/* css */
+/* Scoped to this demo. Set the same --fd-* tokens on :root to theme
+   every fandry-* component on the site. */
+.brand {
+  --fd-radius-md: 0.75rem;
+  --fd-border-focus: 160 84% 36%;
+  --fd-ring-color: 160 84% 36%;
+  --fd-primary: 160 84% 36%;
+  --fd-bg-muted: 160 40% 94%;
+}
+
+fandry-multi-select::part(control) {
+  background: hsl(160 40% 98%);
+  font-weight: 600;
+}
+
+/* A state of a part: only the boxes that are checked. */
+fandry-multi-select::part(indicator selected) {
+  border-radius: 50%;
+}</pre>
+​</section><section><h2>Code</h2>
+Link to section Code
+<pre>&lt;fandry-multi-select
+  label=&quot;Toppings&quot;
+  placeholder=&quot;Choose toppings&quot;
+  options={toppingOptions}
+  value={value}
+  onchange={handleChange}
+&gt;&lt;/fandry-multi-select&gt;
+
+// component
+handleChange(event) {
+  this.value = event.detail; // ['olives', 'peppers']
+}
+
+// Closed:  Enter, Space, ArrowDown or ArrowUp open the list
+// Open:    ArrowUp / ArrowDown, Home / End move
+//          Enter or Space check or uncheck the option, and the list stays open
+//          Escape or Tab close it; what is checked stays</pre>
+​</section>
+<section><h2>Example: Label, help text and error as slots</h2>
+Link to section Example: Label, help text and error as slots</section><section><p>Code</p>
+<pre>&lt;!-- template --&gt;
+&lt;fandry-multi-select placeholder=&quot;Choose toppings&quot;
+  options={toppingOptions} value={value} onchange={handleChange}&gt;
+  &lt;span slot=&quot;label&quot;&gt;Toppings &lt;em&gt;(pick any)&lt;/em&gt;&lt;/span&gt;
+  &lt;span slot=&quot;help-text&quot;&gt;Extra toppings are &lt;strong&gt;free&lt;/strong&gt; this week.&lt;/span&gt;
+  &lt;span slot=&quot;error-text&quot; if:true={empty}&gt;Pick &lt;strong&gt;at least one&lt;/strong&gt; topping.&lt;/span&gt;
+&lt;/fandry-multi-select&gt;
+
+// component
+get empty() {
+  return this.value.length === 0;
+}
+
+// Each slot takes the place of its prop and works without it. A slotted
+// error text makes the field invalid, as the error-text prop does, and the
+// field tells a screen reader about it. The label and help text stay
+// hidden until they have content.</pre>
+​</section>
+<nav><a href="/components/select/">← Previous
+Select</a>
+<a href="/components/switch/">Next →
+Switch</a></nav></main>
+<nav>On this page
+<ul><li>Example</li><li>Custom colors and parts</li><li>Props</li><li>Parts</li><li>Code</li><li>Label, help text and error as slots</li></ul></nav>
+<footer>© 2026 Fandry UI · MIT License
+<a href="/why-fandry/">Why Fandry</a>
+<a href="/getting-started/">Get started</a>
+<a href="/examples/">Examples</a>
+<a href="/components/">Components</a>
+<a href="/blocks/">Blocks</a>
+<a href="https://github.com/rahulgawale/fandryui">GitHub</a>
+<a href="https://www.youtube.com/@forcetrails">YouTube</a></footer>
+</div><!-- /prerender --><fandryui-component-doc></fandryui-component-doc></div>
+    </div>
+    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/component-multi-select/configuration/ci/-%2Fcomponents%2Fmulti-select-/s/12999e80353ed420b8154954007fc475/config.js"></script>
+<script type="module" src="/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-multi-select%2Fmodule%2Fesm%2Fv%2F0_24_1/s/sha256-_G_eYIN3aoauiwp65vEQLe9aqHmGAMv0ucb4gJTnwcU/bundle_@lwrjs_app-service_component-multi-select_module_esm.js"></script>
+<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_31_0/s/sha256-d7k9aHB6-tHSsBDodtEQc0k4RZQA5lXDYbhP3GS39UU/bundle_fandryui_componentDoc.js" />
+  </body>
+</html>

@@ -27,10 +27,10 @@
     <meta name="application-name" content="Fandry UI" />
     <meta name="apple-mobile-web-app-title" content="Fandry UI" />
     <meta name="theme-color" content="#0d42f2" />
-    <link rel="icon" href="/1/asset/immutable/s/17978816118754842/assets/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978816118754842/assets/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978816118737984/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/1/asset/immutable/s/17978816118874842/assets/site.webmanifest" />
+    <link rel="icon" href="/1/asset/immutable/s/17978818336649250/assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978818336649250/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978818336635112/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/1/asset/immutable/s/17978818336799250/assets/site.webmanifest" />
     <!-- The same on every page: the site, the library it documents, and its
          author, for search engines and AI answers. -->
     <script type="application/ld+json">
@@ -94,7 +94,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/1/asset/immutable/s/17978816118874842/assets/styles/global.css" />
+    <link rel="stylesheet" href="/1/asset/immutable/s/17978818336799250/assets/styles/global.css" />
     <!-- The plain-HTML copy scripts/prerender.mjs writes for crawlers; the
          app renders the real page. A class, not @media (scripting), which
          older Chrome and Safari ignore. -->
@@ -106,7 +106,7 @@
         display: none;
       }
     </style>
-  <meta name="traceparent" content="00-2ef8b4b878388394c2ce5b28b573741f-7aa130868953d756-01">
+  <meta name="traceparent" content="00-62f3bec511616e24de7ad15bb86a4aee-76f6adca5e14c7e7-01">
 </head>
   <body>
     <!-- A div, not <main>: every page renders its own <main> landmark, and a
@@ -144,6 +144,7 @@ Forms
 <a href="/components/radio/">Radio</a>
 <a href="/components/radio-group/">Radio Group</a>
 <a href="/components/select/">Select</a>
+<a href="/components/multi-select/">Multi-select</a>
 <a href="/components/switch/">Switch</a>
 <a href="/components/textarea/">Textarea</a>
 Feedback
@@ -213,12 +214,41 @@ fandry-checkbox::part(control checked) {
 Link to section Code
 <pre>&lt;fandry-checkbox label=&quot;Accept terms&quot; onchange={handleChange}&gt;&lt;/fandry-checkbox&gt;</pre>
 ​</section>
+<section><h2>Example: A checkbox list</h2>
+Link to section Example: A checkbox list</section><section><p>Code</p>
+<pre>&lt;!-- template --&gt;
+&lt;fieldset class=&quot;list&quot;&gt;
+  &lt;legend&gt;Toppings&lt;/legend&gt;
+  &lt;template for:each={toppings} for:item=&quot;topping&quot;&gt;
+    &lt;fandry-checkbox key={topping.value} label={topping.label}
+      value={topping.value} checked={topping.checked}
+      onchange={handleChange}&gt;&lt;/fandry-checkbox&gt;
+  &lt;/template&gt;
+&lt;/fieldset&gt;
+
+// component
+handleChange(event) {
+  const { value, checked } = event.target;
+  this.toppings = this.toppings.map((t) =&gt;
+    t.value === value ? { ...t, checked } : t);
+}
+
+/* css */
+.list { display: flex; flex-direction: column; gap: var(--fd-space-2); border: 0; padding: 0; }
+
+// A list of checkboxes is not a component: each box is its own tab stop,
+// so there is no focus or state to share. A native &lt;fieldset&gt; and &lt;legend&gt;
+// name the group for assistive technology, and CSS lays it out. In a form,
+// use the form block's `checkboxes` field type, which does this for you
+// (and takes a required rule, help text and an error); fandry-multi-select
+// folds the same options into a dropdown.</pre>
+​</section>
 <nav><a href="/components/button/">← Previous
 Button</a>
 <a href="/components/combobox/">Next →
 Combobox</a></nav></main>
 <nav>On this page
-<ul><li>Example</li><li>Custom colors and parts</li><li>Props</li><li>Parts</li><li>Code</li></ul></nav>
+<ul><li>Example</li><li>Custom colors and parts</li><li>Props</li><li>Parts</li><li>Code</li><li>A checkbox list</li></ul></nav>
 <footer>© 2026 Fandry UI · MIT License
 <a href="/why-fandry/">Why Fandry</a>
 <a href="/getting-started/">Get started</a>
@@ -229,8 +259,8 @@ Combobox</a></nav></main>
 <a href="https://www.youtube.com/@forcetrails">YouTube</a></footer>
 </div><!-- /prerender --><fandryui-component-doc></fandryui-component-doc></div>
     </div>
-    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/component-checkbox/configuration/ci/-%2Fcomponents%2Fcheckbox-/s/df33d0d8c0b80f7df3441f70cc1a368b/config.js"></script>
+    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/component-checkbox/configuration/ci/-%2Fcomponents%2Fcheckbox-/s/9c4e8839d36fbac17734f3e63bae089c/config.js"></script>
 <script type="module" src="/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-checkbox%2Fmodule%2Fesm%2Fv%2F0_24_1/s/sha256-M4u3hK1pILWCqeAge0CAeBrx4301uvgurTnp7gGcqrQ/bundle_@lwrjs_app-service_component-checkbox_module_esm.js"></script>
-<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_30_0/s/sha256-8kHzVYt6jRB_JCORADMwD8sNtHP9kn3WsPJThVTAokY/bundle_fandryui_componentDoc.js" />
+<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_31_0/s/sha256-d7k9aHB6-tHSsBDodtEQc0k4RZQA5lXDYbhP3GS39UU/bundle_fandryui_componentDoc.js" />
   </body>
 </html>
