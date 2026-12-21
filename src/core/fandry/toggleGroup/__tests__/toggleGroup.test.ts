@@ -52,6 +52,38 @@ describe('fandry-toggle-group', () => {
     expect((harness as any).changed).toEqual([['underline']]);
   });
 
+  it('follows value and multiple set from code after the first render', async () => {
+    const { harness, button } = await setup({ value: ['bold'] });
+    const group = harness.shadowRoot!.querySelector('fandry-toggle-group') as HTMLElement & { value: string[] | null; multiple: boolean };
+    const pressed = () => [0, 1, 2].filter((i) => button(i).getAttribute('aria-pressed') === 'true');
+
+    group.value = ['underline'];
+    await flush();
+    expect(pressed()).toEqual([2]);
+
+    group.value = ['bold', 'underline'];
+    group.multiple = true;
+    await flush();
+    expect(pressed()).toEqual([0, 2]);
+
+    group.value = null;
+    await flush();
+    expect(pressed()).toEqual([]);
+  });
+
+  it('keeps the Tab stop on the button that was just pressed', async () => {
+    const { button, click } = await setup({ multiple: true, value: ['bold'] });
+    await click(2);
+    expect([0, 1, 2].map((i) => button(i).tabIndex)).toEqual([-1, -1, 0]);
+  });
+
+  it('leaves Alt with an arrow to the browser', async () => {
+    const { button } = await setup();
+    const event = new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true, composed: true, cancelable: true });
+    button(0).dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+  });
+
   it('releases the pressed item when it is pressed again', async () => {
     const { harness, button, click } = await setup({ value: ['bold'] });
     await click(0);

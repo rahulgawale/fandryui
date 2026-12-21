@@ -11,11 +11,8 @@
   height: var(--_fd-control-height-md);
   padding: 0 var(--_fd-space-4);
   border: var(--_fd-border-width) solid transparent;
-  /* The group squares the inner corners through these two. */
-  border-start-start-radius: var(--_fd-button-radius-start, var(--_fd-radius-md));
-  border-end-start-radius: var(--_fd-button-radius-start, var(--_fd-radius-md));
-  border-start-end-radius: var(--_fd-button-radius-end, var(--_fd-radius-md));
-  border-end-end-radius: var(--_fd-button-radius-end, var(--_fd-radius-md));
+  /* The group squares the inner corners through --_fd-button-radius. */
+  border-radius: var(--_fd-button-radius, var(--_fd-radius-md));
 
   font-family: inherit;
   font-size: var(--_fd-font-size-sm);

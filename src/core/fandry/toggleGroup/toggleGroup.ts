@@ -18,10 +18,31 @@ export default class FdToggleGroup extends Base {
   /* The `value` of every pressed button. Like a native control, it updates as
      the user presses buttons and `change` reports it. Without `multiple`, only
      the first entry counts. */
-  @api value: string[] = [];
+  @api
+  get value(): string[] {
+    return this._value;
+  }
+
+  set value(value: string[]) {
+    this._value = value;
+    this.sync();
+  }
+
+  /* Setters, not fields: the template reads neither, so setting one from
+     code would not render, and the buttons would keep their old state. */
+  private _value: string[] = [];
+  private _multiple = false;
 
   /** Lets more than one button be pressed. Without it, pressing a button releases the others. */
-  @api multiple = false;
+  @api
+  get multiple(): boolean {
+    return this._multiple;
+  }
+
+  set multiple(value: boolean) {
+    this._multiple = value;
+    this.sync();
+  }
 
   /** Names the group (aria-label). */
   @api ariaLabel = '';
@@ -62,7 +83,7 @@ export default class FdToggleGroup extends Base {
 
   // Direct children only, by what the slot holds, as in tabs.ts.
   private getItems(): FdToggleButtonElement[] {
-    const slot = this.template.querySelector('slot') as HTMLSlotElement | null;
+    const slot = this.template?.querySelector('slot') as HTMLSlotElement | null;
     return (slot?.assignedElements() ?? []).filter(
       (el) => el.localName === 'fandry-toggle-button'
     ) as FdToggleButtonElement[];
@@ -74,6 +95,12 @@ export default class FdToggleGroup extends Base {
     return this.multiple ? list : list.slice(0, 1);
   }
 
+  private setTabStop(stop: FdToggleButtonElement | undefined) {
+    this.getItems().forEach((item) => {
+      item.elementProps = { tabIndex: item === stop ? 0 : -1 };
+    });
+  }
+
   private sync() {
     const items = this.getItems();
     const selection = this.selection;
@@ -81,8 +108,8 @@ export default class FdToggleGroup extends Base {
     const stop = pressed.find((item) => !item.disabled) ?? items.find((item) => !item.disabled);
     items.forEach((item) => {
       item.pressed = pressed.includes(item);
-      item.elementProps = { tabIndex: item === stop ? 0 : -1 };
     });
+    this.setTabStop(stop);
   }
 
   /* The target, not composedPath(), as in tabs.ts. */
@@ -98,14 +125,16 @@ export default class FdToggleGroup extends Base {
     event.stopPropagation();
     const selection = this.selection.filter((v) => v !== item.value);
     this.value = item.pressed ? (this.multiple ? [...selection, item.value] : [item.value]) : selection;
-    this.sync();
+    // Focus is on this one, so the Tab stop stays with it.
+    this.setTabStop(item);
     this.dispatchEvent(new CustomEvent('change', { detail: { value: this.value }, bubbles: true }));
   };
 
   // Arrows move focus only; Space and Enter press, as on any button.
   handleKeydown = (event: KeyboardEvent) => {
     const current = this.currentItem(event);
-    if (!current) return;
+    // Alt+ArrowLeft is the browser's Back.
+    if (!current || event.altKey || event.ctrlKey || event.metaKey) return;
 
     const items = this.getItems().filter((item) => !item.disabled);
     const index = items.indexOf(current);
@@ -117,9 +146,7 @@ export default class FdToggleGroup extends Base {
     if (!next) return;
 
     event.preventDefault();
-    items.forEach((item) => {
-      item.elementProps = { tabIndex: item === next ? 0 : -1 };
-    });
+    this.setTabStop(next);
     next.focus();
   };
 }

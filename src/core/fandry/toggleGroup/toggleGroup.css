@@ -8,7 +8,6 @@
 
 /* The same joined bar as fandry-button-group; a page's own rule on an item wins. */
 ::slotted(:not(:first-child)) {
-  --_fd-button-radius-start: 0;
   /* A pressed item draws this on its start edge, so two pressed neighbors stay two. */
   --_fd-toggle-seam-width: var(--_fd-border-width-md);
   --_fd-toggle-seam-muted: color-mix(in srgb, hsl(var(--_fd-text)) 25%, hsl(var(--_fd-bg-muted)));
@@ -16,8 +15,19 @@
   margin-inline-start: calc(-1 * var(--_fd-border-width));
 }
 
-::slotted(:not(:last-child)) {
-  --_fd-button-radius-end: 0;
+/* Only the bar's outer corners stay round. */
+::slotted(:not(:first-child):not(:last-child)) {
+  --_fd-button-radius: 0;
+}
+
+::slotted(:first-child:not(:last-child)),
+::slotted(:last-child:not(:first-child):dir(rtl)) {
+  --_fd-button-radius: var(--_fd-radius-md) 0 0 var(--_fd-radius-md);
+}
+
+::slotted(:last-child:not(:first-child)),
+::slotted(:first-child:not(:last-child):dir(rtl)) {
+  --_fd-button-radius: 0 var(--_fd-radius-md) var(--_fd-radius-md) 0;
 }
 
 /* Only focus rises: a raised hover would paint over the next item's seam. */

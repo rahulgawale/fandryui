@@ -6,16 +6,26 @@
   display: inline-flex;
 }
 
-/* Inner corners go square through the buttons' private radius variables;
+/* Inner corners go square through the buttons' private radius variable;
    neighbors overlap by one border so the seam is a single line. A page's own
    rule on a button (outside this shadow root) wins over all of these. */
 ::slotted(:not(:first-child)) {
-  --_fd-button-radius-start: 0;
   margin-inline-start: calc(-1 * var(--_fd-border-width));
 }
 
-::slotted(:not(:last-child)) {
-  --_fd-button-radius-end: 0;
+/* Only the bar's outer corners stay round. */
+::slotted(:not(:first-child):not(:last-child)) {
+  --_fd-button-radius: 0;
+}
+
+::slotted(:first-child:not(:last-child)),
+::slotted(:last-child:not(:first-child):dir(rtl)) {
+  --_fd-button-radius: var(--fd-button-radius, var(--_fd-radius-md)) 0 0 var(--fd-button-radius, var(--_fd-radius-md));
+}
+
+::slotted(:last-child:not(:first-child)),
+::slotted(:first-child:not(:last-child):dir(rtl)) {
+  --_fd-button-radius: 0 var(--fd-button-radius, var(--_fd-radius-md)) var(--fd-button-radius, var(--_fd-radius-md)) 0;
 }
 
 /* The focus ring and the hovered border sit above the neighbor's. */
