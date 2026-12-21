@@ -106,6 +106,12 @@
   white-space: nowrap;
 }
 
+/* Keeps one line of height while there is no text. */
+.value::before {
+  content: '';
+  display: inline-block;
+}
+
 .value--placeholder {
   color: hsl(var(--_fd-text-muted));
 }

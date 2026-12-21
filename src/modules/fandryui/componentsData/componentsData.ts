@@ -1587,6 +1587,9 @@ fandry-select::part(option selected) {
 <fandry-input label="Large input" size="lg" placeholder="Search"></fandry-input>
 <fandry-select label="Large select" size="lg" options={planOptions} value="pro"></fandry-select>
 
+<fandry-input label="Large input, empty" size="lg"></fandry-input>
+<fandry-select label="Large select, empty" size="lg" options={planOptions}></fandry-select>
+
 /* css: the size is a state of the control part */
 fandry-select::part(control lg) {
   font-weight: 600;
