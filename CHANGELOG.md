@@ -1,3 +1,10 @@
+# [0.29.0](https://github.com/rahulgawale/fandryui/compare/v0.28.1...v0.29.0) (2026-12-21)
+
+
+### Features
+
+* **select:** add size matching fandry-input ([#145](https://github.com/rahulgawale/fandryui/issues/145)) ([88c0d5d](https://github.com/rahulgawale/fandryui/commit/88c0d5de6bc01d197719558eb3f38de1a7182767))
+
 ## [0.28.1](https://github.com/rahulgawale/fandryui/compare/v0.28.0...v0.28.1) (2026-11-13)
 
 
