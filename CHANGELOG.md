@@ -1,3 +1,10 @@
+# [0.33.0](https://github.com/rahulgawale/fandryui/compare/v0.32.0...v0.33.0) (2026-12-21)
+
+
+### Features
+
+* add button-group, toggle-button and toggle-group primitives ([#142](https://github.com/rahulgawale/fandryui/issues/142)) ([b58e12a](https://github.com/rahulgawale/fandryui/commit/b58e12ae3e7de2b3429b8fbaac4a3df2503f0fef))
+
 # [0.32.0](https://github.com/rahulgawale/fandryui/compare/v0.31.0...v0.32.0) (2026-12-21)
 
 
