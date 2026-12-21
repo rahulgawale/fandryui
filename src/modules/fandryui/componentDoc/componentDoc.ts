@@ -56,6 +56,7 @@ import DemoCombobox from 'fandryuidemos/demoCombobox';
 import DemoComboboxCustom from 'fandryuidemos/demoComboboxCustom';
 import DemoSelectCustom from 'fandryuidemos/demoSelectCustom';
 import DemoSelectLong from 'fandryuidemos/demoSelectLong';
+import DemoSelectSizes from 'fandryuidemos/demoSelectSizes';
 import DemoCommandCustom from 'fandryuidemos/demoCommandCustom';
 import CustomSearch from 'fandryuidemos/customSearch';
 import DemoCommand from 'fandryuidemos/demoCommand';
@@ -67,6 +68,10 @@ import DemoLookupValue from 'fandryuidemos/demoLookupValue';
 import DemoRadio from 'fandryuidemos/demoRadio';
 import DemoRadioGroup from 'fandryuidemos/demoRadioGroup';
 import DemoCheckboxList from 'fandryuidemos/demoCheckboxList';
+import DemoTabsTheme from 'fandryuidemos/demoTabsTheme';
+import DemoTabs from 'fandryuidemos/demoTabs';
+import DemoTab from 'fandryuidemos/demoTab';
+import DemoTabPanel from 'fandryuidemos/demoTabPanel';
 import DemoSelect from 'fandryuidemos/demoSelect';
 import DemoMultiSelect from 'fandryuidemos/demoMultiSelect';
 import DemoMultiSelectSlots from 'fandryuidemos/demoMultiSelectSlots';
@@ -98,6 +103,9 @@ import DemoTable from 'fandryuidemos/demoTable';
 const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   breadcrumb: DemoBreadcrumb,
   'breadcrumb-item': DemoBreadcrumbItem,
+  tabs: DemoTabs,
+  tab: DemoTab,
+  'tab-panel': DemoTabPanel,
   card: DemoCard,
   divider: DemoDivider,
   pagination: DemoPagination,
@@ -114,6 +122,7 @@ const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   'combobox-custom': DemoComboboxCustom,
   'select-custom': DemoSelectCustom,
   'select-long': DemoSelectLong,
+  'select-sizes': DemoSelectSizes,
   'command-custom': DemoCommandCustom,
   'search-custom': CustomSearch,
   command: DemoCommand,
@@ -176,6 +185,7 @@ const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   'multi-select-theme': DemoMultiSelectTheme,
   'multi-select-slots': DemoMultiSelectSlots,
   'sidebar-theme': DemoSidebarTheme,
+  'tabs-theme': DemoTabsTheme,
   'skeleton-theme': DemoSkeletonTheme,
   'spinner-theme': DemoSpinnerTheme,
   'switch-theme': DemoSwitchTheme,

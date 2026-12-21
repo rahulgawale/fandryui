@@ -99,6 +99,17 @@ export default class Select extends Base {
   // with a dedicated prop either.
   @api elementProps: Record<string, unknown> = { tabIndex: 0 };
 
+  private givenSize: 'sm' | 'md' | 'lg' | null = null;
+
+  @api
+  get size(): 'sm' | 'md' | 'lg' {
+    return this.givenSize ?? 'md';
+  }
+  // Anything but a known size is 'md'.
+  set size(value: 'sm' | 'md' | 'lg' | null | undefined) {
+    this.givenSize = value ? (value === 'sm' || value === 'lg' ? value : 'md') : null;
+  }
+
   @track open = false;
   @track activeOptionId: string | null = null;
 
@@ -600,8 +611,23 @@ export default class Select extends Base {
     }
   }
 
+  // A select given no size keeps the base look, which inherits its font size.
+  get triggerClasses(): string {
+    return this.givenSize ? `trigger trigger--${this.givenSize}` : 'trigger';
+  }
+
+  get listboxClasses(): string {
+    return this.givenSize ? `listbox listbox--${this.givenSize}` : 'listbox';
+  }
+
   get controlPart(): string {
-    return partList('control', { disabled: this.disabled, invalid: this.invalid });
+    return partList('control', {
+      sm: this.size === 'sm',
+      md: this.size === 'md',
+      lg: this.size === 'lg',
+      disabled: this.disabled,
+      invalid: this.invalid
+    });
   }
 
   // Which text slots have content -- see fandry/textSlots.
