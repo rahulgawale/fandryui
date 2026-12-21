@@ -117,6 +117,23 @@ describe('fandry-input', () => {
     expect(control.className).toBe('control control--lg');
   });
 
+  it.each([
+    ['sm', 'sm'],
+    ['md', 'md'],
+    ['lg', 'lg'],
+    [undefined, 'md'],
+    [null, 'md'],
+    ['huge', 'md']
+  ])('shows size %p as the state "%s" of the control part', (size, expected) => {
+    const element = createElement('fandry-input', { is: FdInput });
+    element.size = size as 'md';
+    document.body.appendChild(element);
+
+    const control = element.shadowRoot!.querySelector('.control')!;
+    expect(control.getAttribute('part')).toBe(`control ${expected}`);
+    expect(control.className).toBe(`control control--${expected}`);
+  });
+
   it('spreads arbitrary IDL properties (e.g. autocomplete) via elementProps', () => {
     const element = createElement('fandry-input', { is: FdInput });
     element.elementProps = { autocomplete: 'email' };

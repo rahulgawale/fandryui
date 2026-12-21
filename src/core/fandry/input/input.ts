@@ -92,8 +92,13 @@ export default class Input extends Base {
     return fieldDescribedBy(this.hasErrorText, this.hasHelpText);
   }
 
+  // Anything but a known size is 'md'.
+  private get resolvedSize(): 'sm' | 'md' | 'lg' {
+    return this.size === 'sm' || this.size === 'lg' ? this.size : 'md';
+  }
+
   get controlClasses() {
-    return ['control', `control--${this.size}`].join(' ');
+    return `control control--${this.resolvedSize}`;
   }
 
   // Without this, `someFdInput.focus()` is a no-op -- the host isn't itself
@@ -156,7 +161,14 @@ export default class Input extends Base {
   }
 
   get controlPart(): string {
-    return partList('control', { disabled: this.disabled, invalid: this.invalid });
+    const size = this.resolvedSize;
+    return partList('control', {
+      sm: size === 'sm',
+      md: size === 'md',
+      lg: size === 'lg',
+      disabled: this.disabled,
+      invalid: this.invalid
+    });
   }
 
   // Which text slots have content -- see fandry/textSlots.

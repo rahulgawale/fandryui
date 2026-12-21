@@ -154,7 +154,10 @@ export const STATE_DESCRIPTIONS: Record<string, string> = {
   info: '`variant="info"`.',
   success: '`variant="success"`.',
   warning: '`variant="warning"`.',
-  danger: '`variant="danger"`.'
+  danger: '`variant="danger"`.',
+  sm: '`size="sm"`.',
+  md: '`size="md"`, the default.',
+  lg: '`size="lg"`.'
 };
 
 /*
@@ -1299,7 +1302,7 @@ fandry-input::part(error-text) { font-weight: 600; }`
       }
     ],
     parts: ['base', 'label', 'control', 'prefix', 'input', 'suffix', 'help-text', 'error-text', 'required'],
-    states: ['disabled', 'invalid'],
+    states: ['sm', 'md', 'lg', 'disabled', 'invalid'],
     customize: {
       title: 'Custom colors and parts',
       demo: 'input-theme',
@@ -1344,7 +1347,7 @@ fandry-input::part(help-text) {
       { name: 'help-text', type: 'string', default: "''", description: 'Helper text below the field.' },
       { name: 'error-text', type: 'string', default: "''", description: 'An error shown under the field: the field is invalid while it has one (`aria-invalid`, the `invalid` state), and a screen reader hears it when it appears and when the field is focused.' },
       { name: 'type', type: 'string', default: "'text'", description: 'Native input type (email, password, ...).' },
-      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size, also a state of the control part: `::part(control lg)`.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field.' },
       { name: 'label · help-text · error-text (slots)', type: 'slot', default: 'the props', description: 'Markup in place of the label, help text or error text (a link, an icon). Shown even without the matching prop.' }
     ],
@@ -1513,7 +1516,7 @@ fandry-radio::part(label) {
     name: 'Select',
     tag: 'fandry-select',
     parts: ['base', 'label', 'required', 'control', 'value', 'chevron', 'listbox', 'option', 'group', 'group-label', 'help-text', 'error-text', 'panel'],
-    states: ['disabled', 'invalid', 'selected', 'active'],
+    states: ['sm', 'md', 'lg', 'disabled', 'invalid', 'selected', 'active'],
     customize: {
       title: 'Custom colors and parts',
       demo: 'select-theme',
@@ -1554,6 +1557,7 @@ fandry-select::part(option selected) {
     category: 'Forms',
     description: 'A custom listbox-style select, with optional grouped options.',
     props: [
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size, matching fandry-input\'s; the options use the same text size. Left unset, the select inherits its font size from the page instead; set `md` to line up with an input.' },
       { name: 'label', type: 'string', default: "''", description: 'Visible label.' },
       { name: 'placeholder', type: 'string', default: "''", description: 'Shown when nothing is selected.' },
       { name: 'options', type: '{ label, value, disabled?, component?, componentProps? }[]', default: '[]', description: 'Flat option list. An option\'s `component` (with `componentProps`) draws its own row instead of the label -- see the custom options example.' },
@@ -1571,6 +1575,27 @@ fandry-select::part(option selected) {
   value="pro"
 ></fandry-select>`,
     examples: [
+      {
+        title: 'Sizes, beside an input',
+        demo: 'select-sizes',
+        code: `<!-- template -->
+<fandry-input label="Small input" size="sm" placeholder="Search"></fandry-input>
+<fandry-select label="Small select" size="sm" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Medium input" size="md" placeholder="Search"></fandry-input>
+<fandry-select label="Medium select" size="md" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Large input" size="lg" placeholder="Search"></fandry-input>
+<fandry-select label="Large select" size="lg" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Large input, empty" size="lg"></fandry-input>
+<fandry-select label="Large select, empty" size="lg" options={planOptions}></fandry-select>
+
+/* css: the size is a state of the control part */
+fandry-select::part(control lg) {
+  font-weight: 600;
+}`
+      },
       {
         title: 'Custom options',
         demo: 'select-custom',
@@ -2587,7 +2612,7 @@ export default class PeopleSearch extends FdSearchState {
     <fandry-heading level="3">Remove Stride Runner?</fandry-heading>
     <fandry-text variant="muted">You can add it back any time.</fandry-text>
     <div class="row actions">
-      <fandry-button variant="secondary" onclick={handleClose}>Keep it</fandry-button>
+      <fandry-button variant="secondary" autofocus onclick={handleClose}>Keep it</fandry-button>
       <fandry-button onclick={handleClose}>Remove</fandry-button>
     </div>
   </fandry-dialog>
@@ -2612,7 +2637,7 @@ fandry-dialog::part(backdrop) {
 }`
     },
     category: 'Overlays & Data',
-    description: 'A modal panel over a backdrop, with Escape/backdrop-click to close and focus returned to the trigger.',
+    description: 'A modal panel over a backdrop, with Escape/backdrop-click to close and focus returned to the trigger. On open the panel takes focus; mark one slotted element `autofocus` to focus it instead (a safe choice such as Cancel, or the first field).',
     props: [
       { name: 'open', type: 'boolean', default: 'false', description: 'Open state (consumer-controlled via ontoggle).' },
       { name: 'label', type: 'string', default: "''", description: 'Accessible name for the dialog.' },
@@ -2621,6 +2646,7 @@ fandry-dialog::part(backdrop) {
     code: `<fandry-dialog open={isOpen} label="Delete item" ontoggle={handleToggle}>
   <fandry-heading level="3">Delete item?</fandry-heading>
   <fandry-text variant="muted">This action can't be undone.</fandry-text>
+  <fandry-button variant="secondary" autofocus onclick={handleCancel}>Cancel</fandry-button>
 </fandry-dialog>`
   },
   {

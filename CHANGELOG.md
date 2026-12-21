@@ -1,3 +1,24 @@
+# [0.30.0](https://github.com/rahulgawale/fandryui/compare/v0.29.0...v0.30.0) (2026-12-21)
+
+
+### Features
+
+* **input:** show size as a state of the control part ([#146](https://github.com/rahulgawale/fandryui/issues/146)) ([9e53513](https://github.com/rahulgawale/fandryui/commit/9e53513a6a6f93a61a2dba4e741dba9cc1199968))
+
+# [0.29.0](https://github.com/rahulgawale/fandryui/compare/v0.28.1...v0.29.0) (2026-12-21)
+
+
+### Features
+
+* **select:** add size matching fandry-input ([#145](https://github.com/rahulgawale/fandryui/issues/145)) ([88c0d5d](https://github.com/rahulgawale/fandryui/commit/88c0d5de6bc01d197719558eb3f38de1a7182767))
+
+## [0.28.1](https://github.com/rahulgawale/fandryui/compare/v0.28.0...v0.28.1) (2026-11-13)
+
+
+### Bug Fixes
+
+* Salesforce field heights, shared hover token, disabled lookup, dialog autofocus ([#144](https://github.com/rahulgawale/fandryui/issues/144)) ([0ad6a27](https://github.com/rahulgawale/fandryui/commit/0ad6a2739c2511d3479148312412c2c9fcf38d47))
+
 # [0.28.0](https://github.com/rahulgawale/fandryui/compare/v0.27.3...v0.28.0) (2026-10-24)
 
 
