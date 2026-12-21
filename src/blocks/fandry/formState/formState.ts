@@ -154,6 +154,8 @@ export default class FdFormState extends Base {
   @track protected status: FdFormStatus | null = null;
 
   private editedFromRead = false;
+  // From the press of Save until `saving`: a second press is ignored then too.
+  private startingSave = false;
   private focusPending: 'first' | 'invalid' | 'edit' | 'restore' | null = null;
   // What had focus in the form when a save started: the save disables it.
   private focusBeforeSave: HTMLElement | null = null;
@@ -297,9 +299,22 @@ export default class FdFormState extends Base {
     return this.fieldError(field, values) || this.serverErrors[field.name] || '';
   }
 
+  private fieldElement(
+    field: FdFormField
+  ): (HTMLElement & { checkValidity(): boolean; reportValidity(): boolean; clearValidity(): void }) | null {
+    return this.template.querySelector(`fandry-form-field[data-name="${escapeAttrValue(field.name)}"]`);
+  }
+
+  /* The browser's rules on the controls that have them (`pattern`,
+     `maxLength`, ... from a field's `elementProps`), on top of the form's
+     own: a control the browser rejects is not valid just because the form
+     has no message for it. */
   private firstInvalid(): FdFormField | undefined {
     const values = this.currentValues();
-    return this.editableFields.find((field) => this.fieldError(field, values) || this.serverErrors[field.name]);
+    return this.editableFields.find(
+      (field) =>
+        this.fieldError(field, values) || this.serverErrors[field.name] || this.fieldElement(field)?.checkValidity() === false
+    );
   }
 
   private async runValidateHook(): Promise<Record<string, string>> {
@@ -355,6 +370,7 @@ export default class FdFormState extends Base {
     this.draft = without(this.draft);
     this.touched = without(this.touched);
     this.serverErrors = without(this.serverErrors);
+    this.fieldElement(field)?.clearValidity();
     this.status = null;
 
     this.dispatchEvent(
@@ -411,18 +427,30 @@ export default class FdFormState extends Base {
 
   @api
   async save() {
-    if (!this.isEditing || this.saving) return;
+    if (!this.isEditing || this.saving || this.startingSave) return;
 
     this.submitAttempted = true;
     this.status = null;
     this.focusBeforeSave = this.template.activeElement as HTMLElement | null;
     const hadFocus = this.hasFocus();
+
+    // Values set in this same tick reach the controls in the next.
+    this.startingSave = true;
+    await Promise.resolve();
+    this.startingSave = false;
+    if (!this.isEditing) return;
+
+    // The server's last verdict was about the last attempt; ask again.
+    this.serverErrors = {};
+    // Each control shows its own browser error; the form's messages are passed down.
+    for (const field of this.editableFields) this.fieldElement(field)?.reportValidity();
+    /* Asked before `saving` disables the controls: the browser never finds
+       a disabled control invalid. */
+    const valid = !this.firstInvalid();
     this.saving = true;
     try {
-      // The server's last verdict was about the last attempt; ask again.
-      this.serverErrors = {};
-      if (!this.firstInvalid()) this.serverErrors = await this.runValidateHook();
-      if (this.firstInvalid()) {
+      if (valid) this.serverErrors = await this.runValidateHook();
+      if (!valid || this.firstInvalid()) {
         this.focusPending = 'invalid';
         this.status = { variant: 'danger', message: this.invalidMessage() };
         return;
@@ -483,6 +511,7 @@ export default class FdFormState extends Base {
     this.touched = {};
     this.serverErrors = {};
     this.submitAttempted = false;
+    for (const field of this.editableFields) this.fieldElement(field)?.clearValidity();
   }
 
   /* Read mode removes Save and Cancel, so focus on either would fall to the
