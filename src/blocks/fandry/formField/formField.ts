@@ -114,7 +114,9 @@ export default class FormField extends Base {
     checkbox, switch): `required` and whatever `elementProps` sets (`pattern`,
     `maxLength`, ...). The others have no native rule to ask.
   */
-  private get nativeControl(): (HTMLElement & { checkValidity(): boolean; reportValidity(): boolean }) | null {
+  private get nativeControl():
+    | (HTMLElement & { checkValidity(): boolean; reportValidity(): boolean; clearValidity(): void })
+    | null {
     if (!(this.isInput || this.isTextarea || this.isCheckbox || this.isSwitch)) return null;
     return this.template.querySelector('.control');
   }
@@ -129,6 +131,12 @@ export default class FormField extends Base {
   @api
   reportValidity(): boolean {
     return this.nativeControl?.reportValidity() ?? true;
+  }
+
+  /** Hides the control's own error until the field is next left or reported. */
+  @api
+  clearValidity() {
+    this.nativeControl?.clearValidity();
   }
 
   get hasField(): boolean {
@@ -235,6 +243,8 @@ export default class FormField extends Base {
   get controlProps(): Record<string, unknown> {
     const props: Record<string, unknown> = {
       tabIndex: 0,
+      // The browser takes whole numbers only unless told otherwise.
+      ...(this.type === 'number' ? { step: 'any' } : {}),
       ...this.field?.elementProps,
       ariaInvalid: this.hasError ? 'true' : 'false'
     };

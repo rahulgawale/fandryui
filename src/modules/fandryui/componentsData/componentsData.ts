@@ -1112,7 +1112,7 @@ fandry-checkbox::part(control checked) {
       { name: 'required', type: 'boolean', default: 'false', description: "Must be checked. The browser's own rule, checked by the browser; the error shows when the box is left, then follows the value." },
       { name: 'error-text', type: 'string', default: "''", description: "An error shown under the checkbox, which makes it invalid. It wins over the browser's message. Also a slot." },
       { name: 'messages', type: '{ valueMissing?: string }', default: '{}', description: "Your wording for the failed rule; otherwise the browser's own message." },
-      { name: 'validity · validationMessage · checkValidity() · reportValidity()', type: 'native API', default: '-', description: 'The native names, as on `fandry-input`.' },
+      { name: 'validity · validationMessage · checkValidity() · reportValidity() · clearValidity()', type: 'native API', default: '-', description: 'As on `fandry-input`.' },
       { name: 'default slot', type: 'slot', default: 'the label prop', description: 'Markup in place of the label. Shown even without the label prop.' }
     ],
     code: `<fandry-checkbox label="Accept terms" onchange={handleChange}></fandry-checkbox>`
@@ -1385,7 +1385,7 @@ fandry-input::part(help-text) {
       { name: 'required · pattern · min-length · max-length · min · max · step', type: 'native', default: 'none', description: "The browser's own constraints, set on the native input and checked by the browser. The error shows when the field is left, then follows the value." },
       { name: 'messages', type: 'Partial<Record<ValidityState key, string>>', default: '{}', description: "Your wording for a failed rule (`valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch`, `badInput`). A rule with no entry shows the browser's own message." },
       { name: 'validate', type: '(value) => string | void', default: 'undefined', description: 'A rule the browser has no attribute for. Return the error text, or nothing. Runs for a non-empty value; shows up as `customError`.' },
-      { name: 'validity · validationMessage · checkValidity() · reportValidity()', type: 'native API', default: '-', description: "The native names. `reportValidity()` shows the error now and returns whether the field is valid; the page focuses the first one that fails." },
+      { name: 'validity · validationMessage · checkValidity() · reportValidity() · clearValidity()', type: 'native API', default: '-', description: "The native names. `reportValidity()` shows the error now and returns whether the field is valid; the page focuses the first one that fails. `clearValidity()` hides that error until the field is next left or reported, for a form that was reset. A number field takes whole numbers unless `step` says otherwise (`any` for decimals)." },
       { name: 'label · help-text · error-text (slots)', type: 'slot', default: 'the props', description: 'Markup in place of the label, help text or error text (a link, an icon). Shown even without the matching prop.' }
     ],
     code: `<fandry-input label="Email" type="email" placeholder="you@company.com"></fandry-input>`
@@ -1730,7 +1730,7 @@ fandry-switch::part(label) {
       { name: 'required', type: 'boolean', default: 'false', description: "Must be on. The browser's own rule, checked by the browser; the error shows when the switch is left, then follows the value." },
       { name: 'error-text', type: 'string', default: "''", description: "An error shown under the switch, which makes it invalid. It wins over the browser's message. Also a slot." },
       { name: 'messages', type: '{ valueMissing?: string }', default: '{}', description: "Your wording for the failed rule; otherwise the browser's own message." },
-      { name: 'validity · validationMessage · checkValidity() · reportValidity()', type: 'native API', default: '-', description: 'The native names, as on `fandry-input`.' },
+      { name: 'validity · validationMessage · checkValidity() · reportValidity() · clearValidity()', type: 'native API', default: '-', description: 'As on `fandry-input`.' },
       { name: 'default slot', type: 'slot', default: 'the label prop', description: 'Markup in place of the label. Shown even without the label prop.' }
     ],
     code: `<fandry-switch label="Enable notifications" checked></fandry-switch>`
@@ -1778,7 +1778,7 @@ fandry-textarea::part(label) {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field.' },
       { name: 'required · min-length · max-length', type: 'native', default: 'none', description: "The browser's own constraints, set on the native textarea and checked by the browser. The error shows when the field is left, then follows the value." },
       { name: 'messages · validate', type: 'object · function', default: 'none', description: 'As on `fandry-input`: your wording for a failed rule, and a rule the browser has no attribute for.' },
-      { name: 'validity · validationMessage · checkValidity() · reportValidity()', type: 'native API', default: '-', description: 'The native names, as on `fandry-input`.' },
+      { name: 'validity · validationMessage · checkValidity() · reportValidity() · clearValidity()', type: 'native API', default: '-', description: 'As on `fandry-input`.' },
       { name: 'label · help-text · error-text (slots)', type: 'slot', default: 'the props', description: 'Markup in place of the label, help text or error text. Shown even without the matching prop.' }
     ],
     code: `<fandry-textarea label="Notes" rows="4"></fandry-textarea>`

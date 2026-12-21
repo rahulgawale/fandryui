@@ -4,7 +4,7 @@ import { partList } from 'fandry/parts';
 import { resolveElementProps } from 'fandry/elementProps';
 import { slotHasContent } from 'fandry/textSlots';
 import { fieldInvalid, fieldDescribedBy, withoutAriaInvalid } from 'fandry/fieldError';
-import { validationText } from 'fandry/validation';
+import { passesValidation, validationText } from 'fandry/validation';
 import type { FdValidate, FdValidationMessages } from 'fandry/validation';
 
 // See fandry-checkbox's checkbox.ts for why this list exists: it keeps a
@@ -92,6 +92,9 @@ export default class Input extends Base {
 
   // `error-text` (the page's, e.g. a server's) wins over the browser's.
   get shownErrorText(): string {
+    // Read so that a change to them renders, and so checks, again.
+    void this.messages;
+    void this.validate;
     return this.errorText || (this.validationShown ? this.validationError : '');
   }
 
@@ -171,8 +174,11 @@ export default class Input extends Base {
   /** Whether the value passes every rule. Shows nothing. */
   @api
   checkValidity(): boolean {
+    const input = this.nativeInput;
+    // A value set in this same tick has not rendered yet.
+    if (input && input.value !== this.inputValue) input.value = this.inputValue;
     this.renderedCallback();
-    return this.nativeInput?.validity.valid ?? true;
+    return !input || passesValidation(input);
   }
 
   /** checkValidity(), and shows the error now, as a submit does. Focusing the first field that fails is the page's to do. */
@@ -227,6 +233,12 @@ export default class Input extends Base {
 
   handleFocus() {
     this.hasFocus = true;
+  }
+
+  /** Hides the browser's error until the field is next left or reported, as for a form that was reset. */
+  @api
+  clearValidity() {
+    this.validationShown = false;
   }
 
   handleBlur() {

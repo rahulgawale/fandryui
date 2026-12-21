@@ -235,3 +235,56 @@ describe('fandry-switch validation', () => {
     expect(element.reportValidity()).toBe(true);
   });
 });
+
+describe('validity of every native control', () => {
+  afterEach(() => {
+    while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
+  });
+
+  const KINDS = [
+    ['fandry-input', FdInput, 'value', 'x', ''],
+    ['fandry-textarea', FdTextarea, 'value', 'x', ''],
+    ['fandry-checkbox', FdCheckbox, 'checked', true, false],
+    ['fandry-switch', FdSwitch, 'checked', true, false]
+  ] as const;
+
+  const mount = (tag: string, is: any, props: Record<string, unknown>) => {
+    const element = createElement(tag, { is }) as HTMLElement & Record<string, any>;
+    Object.assign(element, props);
+    document.body.appendChild(element);
+    return element;
+  };
+  const shown = (element: HTMLElement) => element.shadowRoot!.querySelector('.error-text')!.textContent;
+
+  it.each(KINDS)('%s checks a value set in the same tick', async (tag, is, prop, filled, empty) => {
+    const element = mount(tag, is, { required: true });
+    await Promise.resolve();
+    element[prop] = filled;
+    expect(element.checkValidity()).toBe(true);
+    element[prop] = empty;
+    expect(element.checkValidity()).toBe(false);
+  });
+
+  it.each(KINDS)('%s hides its error on clearValidity(), and rewords it when messages change', async (tag, is) => {
+    const element = mount(tag, is, { required: true, messages: { valueMissing: 'One.' } });
+    element.reportValidity();
+    await Promise.resolve();
+    expect(shown(element)).toBe('One.');
+
+    element.messages = { valueMissing: 'Two.' };
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(shown(element)).toBe('Two.');
+
+    element.clearValidity();
+    await Promise.resolve();
+    expect(shown(element)).toBe('');
+  });
+
+  it.each([{ disabled: true }, { readonly: true }])('does not check an input that is %p', async (props) => {
+    const element = mount('fandry-input', FdInput, { ...props, value: 'abc', pattern: '[0-9]+', messages: { patternMismatch: 'No.' } });
+    expect(element.reportValidity()).toBe(true);
+    await Promise.resolve();
+    expect(shown(element)).toBe('');
+  });
+});

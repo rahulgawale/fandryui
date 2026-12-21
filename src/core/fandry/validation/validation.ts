@@ -48,7 +48,12 @@ export type FdValidationMessages = Partial<Record<Exclude<FdValidityKey, 'custom
 export type FdValidate = (value: string) => string | null | undefined | void;
 
 /** The part of a native input/textarea that validation reads and writes. */
-export type FdValidatable = Pick<HTMLInputElement, 'value' | 'validity' | 'validationMessage' | 'setCustomValidity'>;
+export type FdValidatable = Pick<HTMLInputElement, 'value' | 'willValidate' | 'validity' | 'validationMessage' | 'setCustomValidity'>;
+
+/** The browser's own checkValidity() answer: a disabled or readonly control is not checked, so it is never invalid. */
+export function passesValidation(control: Pick<FdValidatable, 'willValidate' | 'validity'>): boolean {
+  return !control.willValidate || control.validity.valid;
+}
 
 /** The first rule the control fails, or null while it is valid. */
 export function failedRule(validity: ValidityState): FdValidityKey | null {
@@ -68,7 +73,7 @@ export function validationText(
   const message = control.value !== '' && validate ? validate(control.value) : '';
   control.setCustomValidity(message || '');
 
-  const rule = failedRule(control.validity);
+  const rule = passesValidation(control) ? null : failedRule(control.validity);
   if (!rule) return '';
   if (rule === 'customError') return control.validationMessage;
   return messages?.[rule] || control.validationMessage;
