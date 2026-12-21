@@ -68,6 +68,7 @@
       "fandryuidemos/demoComboboxCustom": ["src/modules/fandryuidemos/demoComboboxCustom/demoComboboxCustom"],
       "fandryuidemos/demoSelectCustom": ["src/modules/fandryuidemos/demoSelectCustom/demoSelectCustom"],
       "fandryuidemos/demoSelectLong": ["src/modules/fandryuidemos/demoSelectLong/demoSelectLong"],
+      "fandryuidemos/demoSelectSizes": ["src/modules/fandryuidemos/demoSelectSizes/demoSelectSizes"],
       "fandryuidemos/demoCommandCustom": ["src/modules/fandryuidemos/demoCommandCustom/demoCommandCustom"],
       "fandryuidemos/demoBreadcrumb": ["src/modules/fandryuidemos/demoBreadcrumb/demoBreadcrumb"],
       "fandryuidemos/demoButtonLoading": ["src/modules/fandryuidemos/demoButtonLoading/demoButtonLoading"],

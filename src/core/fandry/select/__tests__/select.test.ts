@@ -37,6 +37,39 @@ describe('fandry-select', () => {
     expect(trigger.getAttribute('aria-haspopup')).toBe('listbox');
   });
 
+  const sizeOf = (size?: unknown) => {
+    const element = createElement('fandry-select', { is: FdSelect });
+    if (size !== undefined) {
+      element.size = size as 'md';
+    }
+    document.body.appendChild(element);
+    const trigger = element.shadowRoot!.querySelector('button')!;
+    return { part: trigger.getAttribute('part'), classes: trigger.className };
+  };
+
+  it.each(['sm', 'md', 'lg'])('shows size "%s" as a state of the control part', (size) => {
+    expect(sizeOf(size)).toEqual({ part: `control ${size}`, classes: `trigger trigger--${size}` });
+  });
+
+  it('falls back to md for an invalid size', () => {
+    expect(sizeOf('huge')).toEqual({ part: 'control md', classes: 'trigger trigger--md' });
+  });
+
+  it.each([undefined, null, ''])('is md with the base look when size is %p', (size) => {
+    expect(sizeOf(size)).toEqual({ part: 'control md', classes: 'trigger' });
+  });
+
+  it('reads back as md by default', () => {
+    expect(createElement('fandry-select', { is: FdSelect }).size).toBe('md');
+  });
+
+  it("gives the listbox the trigger's size", () => {
+    const element = createElement('fandry-select', { is: FdSelect });
+    element.size = 'sm';
+    document.body.appendChild(element);
+    expect(element.shadowRoot!.querySelector('[role="listbox"]')!.className).toBe('listbox listbox--sm');
+  });
+
   /* In native shadow the listbox is always in the DOM, handed to
      fandry-popover's slot; the popover only renders that slot while open,
      so until then the listbox is assigned nowhere and not shown. */
