@@ -12,7 +12,7 @@
         slot="trigger"
         id="trigger"
         type="button"
-        class="trigger"
+        class={triggerClasses}
         part={controlPart}
         disabled={disabled}
         data-name={name}
@@ -38,7 +38,7 @@
         <span class="chevron" part="chevron" aria-hidden="true"></span>
       </button>
 
-      <div id="listbox" class="listbox" part="listbox" role="listbox" aria-labelledby="label" onmousedown={handleListboxMouseDown} onmousemove={handleListboxMouseMove}>
+      <div id="listbox" class={listboxClasses} part="listbox" role="listbox" aria-labelledby="label" onmousedown={handleListboxMouseDown} onmousemove={handleListboxMouseMove}>
         <template if:true={renderPlaceholder}>
           <div
             id={renderPlaceholder.id}

@@ -139,7 +139,7 @@ export const STATE_DESCRIPTIONS: Record<string, string> = {
   disabled: 'A control, option or item that cannot be used.',
   invalid: 'A field that has error text.',
   changed: 'A form field whose value differs from the saved one.',
-  selected: 'The chosen option, or a selected table row.',
+  selected: 'The chosen option, a selected table row, or the selected tab.',
   active: 'The option the keyboard or pointer is on.',
   current: 'The link to the page being viewed.',
   sorted: 'A header cell whose column is sorted (also `ascending` or `descending`).',
@@ -153,7 +153,10 @@ export const STATE_DESCRIPTIONS: Record<string, string> = {
   info: '`variant="info"`.',
   success: '`variant="success"`.',
   warning: '`variant="warning"`.',
-  danger: '`variant="danger"`.'
+  danger: '`variant="danger"`.',
+  sm: '`size="sm"`.',
+  md: '`size="md"`, the default.',
+  lg: '`size="lg"`.'
 };
 
 /*
@@ -542,6 +545,196 @@ fandry-sidebar-item::part(link) {
       { name: 'active', type: 'boolean', default: 'false', description: "Marks this as the current page (styling + aria-current)." }
     ],
     code: `<fandry-sidebar-item href="/components/card" active>Card</fandry-sidebar-item>`
+  },
+  {
+    slug: 'tabs',
+    name: 'Tabs',
+    tag: 'fandry-tabs',
+    parts: ['base', 'list'],
+    customize: {
+      title: 'Custom colors and parts',
+      demo: 'tabs-theme',
+      code: `<!-- template -->
+<div class="brand">
+  <fandry-tabs value="account" aria-label="Settings">
+    <fandry-tab slot="tab" value="account">Account</fandry-tab>
+    <fandry-tab slot="tab" value="billing">Billing</fandry-tab>
+    <fandry-tab slot="tab" value="team">Team</fandry-tab>
+    <fandry-tab-panel value="account">
+      <fandry-text>Update your name, email and password.</fandry-text>
+    </fandry-tab-panel>
+    <fandry-tab-panel value="billing">
+      <fandry-text>Manage your plan and payment method.</fandry-text>
+    </fandry-tab-panel>
+    <fandry-tab-panel value="team">
+      <fandry-text>Invite people to your workspace.</fandry-text>
+    </fandry-tab-panel>
+  </fandry-tabs>
+</div>
+
+/* css */
+/* Scoped to this demo. Set the same --fd-* tokens on :root to theme
+   every fandry-* component on the site. */
+.brand {
+  --fd-primary: 160 84% 26%;
+}
+
+fandry-tabs::part(list) {
+  gap: 0.5rem;
+  box-shadow: none;
+}
+
+fandry-tab::part(base) {
+  border-radius: 999px;
+  border-bottom-color: transparent;
+}
+
+fandry-tab::part(base selected) {
+  background: hsl(160 84% 26%);
+  color: white;
+}`
+    },
+    category: 'Layout',
+    description: 'A set of tabs that switch between panels — pair with fandry-tab and fandry-tab-panel.',
+    props: [
+      { name: 'value', type: 'string', default: "''", description: 'The `value` of the selected tab. Updates as the user picks a tab. Unset, or matching no tab, the first enabled tab is selected.' },
+      { name: 'aria-label', type: 'string', default: '—', description: 'Names the tab list, e.g. "Settings".' },
+      { name: 'change (event)', type: 'CustomEvent<{ value }>', default: '—', description: 'Fires when the user picks a different tab, by click or keyboard; `event.detail.value` is that tab\'s `value`. Not fired when `value` is set from code or the tab is already selected.' }
+    ],
+    code: `<fandry-tabs value="account" aria-label="Settings" onchange={handleChange}>
+  <fandry-tab slot="tab" value="account">Account</fandry-tab>
+  <fandry-tab slot="tab" value="billing">Billing</fandry-tab>
+  <fandry-tab-panel value="account">Account settings</fandry-tab-panel>
+  <fandry-tab-panel value="billing">Billing settings</fandry-tab-panel>
+</fandry-tabs>
+
+handleChange(event) {
+  this.selectedTab = event.detail.value;
+}`,
+    notes: [
+      {
+        title: 'Tabs and panels are siblings',
+        paragraphs: [
+          'Put each fandry-tab in the `tab` slot and each fandry-tab-panel in the default slot, as direct children (a wrapper element in between hides them from fandry-tabs), matched by `value`, which every tab and panel needs. They stay separate children so a panel can hold anything, and a tab can be restyled or replaced without touching the panels.',
+          'A focused tab is selected: the arrow keys, Home and End move between enabled tabs. Every panel stays in the page, hidden until its tab is selected. A tab and its panel are in different shadow roots, so they cannot point at each other with ids; set `aria-label` on a panel to name it. A panel is a Tab stop only when it has nothing focusable inside, so keyboard users can reach its content: a native control, or a component with its own `focus()`, in the page\'s own markup counts.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'tab',
+    name: 'Tab',
+    tag: 'fandry-tab',
+    parts: ['base'],
+    states: ['selected', 'disabled'],
+    customize: {
+      title: 'Custom colors and parts',
+      demo: 'tabs-theme',
+      code: `<!-- template -->
+<div class="brand">
+  <fandry-tabs value="account" aria-label="Settings">
+    <fandry-tab slot="tab" value="account">Account</fandry-tab>
+    <fandry-tab slot="tab" value="billing">Billing</fandry-tab>
+    <fandry-tab slot="tab" value="team">Team</fandry-tab>
+    <fandry-tab-panel value="account">
+      <fandry-text>Update your name, email and password.</fandry-text>
+    </fandry-tab-panel>
+    <fandry-tab-panel value="billing">
+      <fandry-text>Manage your plan and payment method.</fandry-text>
+    </fandry-tab-panel>
+    <fandry-tab-panel value="team">
+      <fandry-text>Invite people to your workspace.</fandry-text>
+    </fandry-tab-panel>
+  </fandry-tabs>
+</div>
+
+/* css */
+/* Scoped to this demo. Set the same --fd-* tokens on :root to theme
+   every fandry-* component on the site. */
+.brand {
+  --fd-primary: 160 84% 26%;
+}
+
+fandry-tabs::part(list) {
+  gap: 0.5rem;
+  box-shadow: none;
+}
+
+fandry-tab::part(base) {
+  border-radius: 999px;
+  border-bottom-color: transparent;
+}
+
+fandry-tab::part(base selected) {
+  background: hsl(160 84% 26%);
+  color: white;
+}`
+    },
+    category: 'Layout',
+    description: 'A single tab inside fandry-tabs.',
+    props: [
+      { name: 'value', type: 'string', default: "''", description: 'Required. Matches the `value` of one fandry-tab-panel, and is what fandry-tabs reports in `change`.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Cannot be selected, and the arrow keys skip it.' },
+      { name: 'selected', type: 'boolean', default: 'false', description: 'Set by fandry-tabs from its `value`; read it, but set `value` on fandry-tabs to change the tab.' }
+    ],
+    code: `<fandry-tab slot="tab" value="billing">Billing</fandry-tab>`
+  },
+  {
+    slug: 'tab-panel',
+    name: 'Tab Panel',
+    tag: 'fandry-tab-panel',
+    parts: ['base'],
+    customize: {
+      title: 'Custom colors and parts',
+      demo: 'tabs-theme',
+      code: `<!-- template -->
+<div class="brand">
+  <fandry-tabs value="account" aria-label="Settings">
+    <fandry-tab slot="tab" value="account">Account</fandry-tab>
+    <fandry-tab slot="tab" value="billing">Billing</fandry-tab>
+    <fandry-tab slot="tab" value="team">Team</fandry-tab>
+    <fandry-tab-panel value="account">
+      <fandry-text>Update your name, email and password.</fandry-text>
+    </fandry-tab-panel>
+    <fandry-tab-panel value="billing">
+      <fandry-text>Manage your plan and payment method.</fandry-text>
+    </fandry-tab-panel>
+    <fandry-tab-panel value="team">
+      <fandry-text>Invite people to your workspace.</fandry-text>
+    </fandry-tab-panel>
+  </fandry-tabs>
+</div>
+
+/* css */
+/* Scoped to this demo. Set the same --fd-* tokens on :root to theme
+   every fandry-* component on the site. */
+.brand {
+  --fd-primary: 160 84% 26%;
+}
+
+fandry-tabs::part(list) {
+  gap: 0.5rem;
+  box-shadow: none;
+}
+
+fandry-tab::part(base) {
+  border-radius: 999px;
+  border-bottom-color: transparent;
+}
+
+fandry-tab::part(base selected) {
+  background: hsl(160 84% 26%);
+  color: white;
+}`
+    },
+    category: 'Layout',
+    description: 'The content shown for one fandry-tab.',
+    props: [
+      { name: 'value', type: 'string', default: "''", description: 'Required. Matches the `value` of one fandry-tab. The panel is shown while that tab is selected.' },
+      { name: 'aria-label', type: 'string', default: '—', description: 'Names the panel, normally the same as its tab.' },
+      { name: 'selected', type: 'boolean', default: 'false', description: 'Set by fandry-tabs from its `value`; read it, but set `value` on fandry-tabs to change the tab.' }
+    ],
+    code: `<fandry-tab-panel value="billing">Billing settings</fandry-tab-panel>`
   },
 
   // ---- Typography ----
@@ -1142,7 +1335,7 @@ fandry-input::part(error-text) { font-weight: 600; }`
       }
     ],
     parts: ['base', 'label', 'control', 'prefix', 'input', 'suffix', 'help-text', 'error-text', 'required'],
-    states: ['disabled', 'invalid'],
+    states: ['sm', 'md', 'lg', 'disabled', 'invalid'],
     customize: {
       title: 'Custom colors and parts',
       demo: 'input-theme',
@@ -1187,7 +1380,7 @@ fandry-input::part(help-text) {
       { name: 'help-text', type: 'string', default: "''", description: 'Helper text below the field.' },
       { name: 'error-text', type: 'string', default: "''", description: 'An error shown under the field: the field is invalid while it has one (`aria-invalid`, the `invalid` state), and a screen reader hears it when it appears and when the field is focused.' },
       { name: 'type', type: 'string', default: "'text'", description: 'Native input type (email, password, ...).' },
-      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size, also a state of the control part: `::part(control lg)`.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field.' },
       { name: 'required · pattern · min-length · max-length · min · max · step', type: 'native', default: 'none', description: "The browser's own constraints, set on the native input and checked by the browser. The error shows when the field is left, then follows the value." },
       { name: 'messages', type: 'Partial<Record<ValidityState key, string>>', default: '{}', description: "Your wording for a failed rule (`valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch`, `badInput`). A rule with no entry shows the browser's own message." },
@@ -1360,7 +1553,7 @@ fandry-radio::part(label) {
     name: 'Select',
     tag: 'fandry-select',
     parts: ['base', 'label', 'required', 'control', 'value', 'chevron', 'listbox', 'option', 'group', 'group-label', 'help-text', 'error-text', 'panel'],
-    states: ['disabled', 'invalid', 'selected', 'active'],
+    states: ['sm', 'md', 'lg', 'disabled', 'invalid', 'selected', 'active'],
     customize: {
       title: 'Custom colors and parts',
       demo: 'select-theme',
@@ -1401,6 +1594,7 @@ fandry-select::part(option selected) {
     category: 'Forms',
     description: 'A custom listbox-style select, with optional grouped options.',
     props: [
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size, matching fandry-input\'s; the options use the same text size. Left unset, the select inherits its font size from the page instead; set `md` to line up with an input.' },
       { name: 'label', type: 'string', default: "''", description: 'Visible label.' },
       { name: 'placeholder', type: 'string', default: "''", description: 'Shown when nothing is selected.' },
       { name: 'options', type: '{ label, value, disabled?, component?, componentProps? }[]', default: '[]', description: 'Flat option list. An option\'s `component` (with `componentProps`) draws its own row instead of the label -- see the custom options example.' },
@@ -1418,6 +1612,27 @@ fandry-select::part(option selected) {
   value="pro"
 ></fandry-select>`,
     examples: [
+      {
+        title: 'Sizes, beside an input',
+        demo: 'select-sizes',
+        code: `<!-- template -->
+<fandry-input label="Small input" size="sm" placeholder="Search"></fandry-input>
+<fandry-select label="Small select" size="sm" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Medium input" size="md" placeholder="Search"></fandry-input>
+<fandry-select label="Medium select" size="md" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Large input" size="lg" placeholder="Search"></fandry-input>
+<fandry-select label="Large select" size="lg" options={planOptions} value="pro"></fandry-select>
+
+<fandry-input label="Large input, empty" size="lg"></fandry-input>
+<fandry-select label="Large select, empty" size="lg" options={planOptions}></fandry-select>
+
+/* css: the size is a state of the control part */
+fandry-select::part(control lg) {
+  font-weight: 600;
+}`
+      },
       {
         title: 'Custom options',
         demo: 'select-custom',
@@ -2249,7 +2464,7 @@ export default class PeopleSearch extends FdSearchState {
     <fandry-heading level="3">Remove Stride Runner?</fandry-heading>
     <fandry-text variant="muted">You can add it back any time.</fandry-text>
     <div class="row actions">
-      <fandry-button variant="secondary" onclick={handleClose}>Keep it</fandry-button>
+      <fandry-button variant="secondary" autofocus onclick={handleClose}>Keep it</fandry-button>
       <fandry-button onclick={handleClose}>Remove</fandry-button>
     </div>
   </fandry-dialog>
@@ -2274,7 +2489,7 @@ fandry-dialog::part(backdrop) {
 }`
     },
     category: 'Overlays & Data',
-    description: 'A modal panel over a backdrop, with Escape/backdrop-click to close and focus returned to the trigger.',
+    description: 'A modal panel over a backdrop, with Escape/backdrop-click to close and focus returned to the trigger. On open the panel takes focus; mark one slotted element `autofocus` to focus it instead (a safe choice such as Cancel, or the first field).',
     props: [
       { name: 'open', type: 'boolean', default: 'false', description: 'Open state (consumer-controlled via ontoggle).' },
       { name: 'label', type: 'string', default: "''", description: 'Accessible name for the dialog.' },
@@ -2283,6 +2498,7 @@ fandry-dialog::part(backdrop) {
     code: `<fandry-dialog open={isOpen} label="Delete item" ontoggle={handleToggle}>
   <fandry-heading level="3">Delete item?</fandry-heading>
   <fandry-text variant="muted">This action can't be undone.</fandry-text>
+  <fandry-button variant="secondary" autofocus onclick={handleCancel}>Cancel</fandry-button>
 </fandry-dialog>`
   },
   {

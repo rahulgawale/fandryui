@@ -36,6 +36,8 @@
 
 .trigger {
   display: flex;
+  min-height: var(--_fd-field-height);
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
   gap: var(--_fd-space-2);
@@ -49,6 +51,37 @@
   cursor: pointer;
   transition: border-color var(--_fd-duration-fast) var(--_fd-ease-standard),
     box-shadow var(--_fd-duration-fast) var(--_fd-ease-standard);
+}
+
+/* Sizes: fandry-input's, so the two line up in a row. A select given no size
+   has none of these: it inherits its font size from the text around it. */
+.trigger--sm,
+.trigger--md {
+  padding: var(--_fd-space-1) var(--_fd-space-2);
+}
+
+.trigger--lg {
+  padding: var(--_fd-space-2) var(--_fd-space-3);
+}
+
+/* A native input has 1px of the browser's own padding. */
+.trigger--sm .value,
+.trigger--md .value,
+.trigger--lg .value {
+  padding-block: 1px;
+}
+
+/* The options read at the trigger's size. */
+.trigger--sm,
+.listbox--sm {
+  font-size: var(--_fd-font-size-xs);
+}
+
+.trigger--md,
+.listbox--md,
+.trigger--lg,
+.listbox--lg {
+  font-size: var(--_fd-font-size-md);
 }
 
 .trigger:focus-visible {
@@ -73,6 +106,12 @@
   white-space: nowrap;
 }
 
+/* Keeps one line of height while there is no text. */
+.value::before {
+  content: '';
+  display: inline-block;
+}
+
 .value--placeholder {
   color: hsl(var(--_fd-text-muted));
 }
@@ -95,6 +134,9 @@
 }
 
 .option {
+  display: flex;
+  align-items: center;
+  min-height: var(--_fd-field-height);
   padding: var(--_fd-space-1) var(--_fd-space-2);
   border-radius: var(--_fd-radius-sm);
   white-space: nowrap;
@@ -102,7 +144,7 @@
 }
 
 .option--active {
-  background: hsl(var(--_fd-bg-muted));
+  background: hsl(var(--_fd-bg-hover));
 }
 
 .option--selected {
