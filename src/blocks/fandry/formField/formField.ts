@@ -304,7 +304,10 @@ export default class FormField extends Base {
     } else {
       chosen.delete(option);
     }
-    const value = this.options.map((o) => o.value).filter((v) => chosen.has(v));
+    const known = this.options.map((o) => o.value);
+    // A saved value with no option stays: the user can't see it to keep it.
+    const unknown = this.listValue.filter((v) => !known.includes(v));
+    const value = [...unknown, ...known.filter((v) => chosen.has(v))];
     this.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true }));
   }
 
@@ -328,7 +331,10 @@ export default class FormField extends Base {
     this.dispatchEvent(new CustomEvent('revert', { bubbles: true }));
   }
 
-  handleFocusOut() {
+  handleFocusOut(event: FocusEvent) {
+    // From one box of a list to the next is not leaving the field.
+    const group = this.template.querySelector('.group');
+    if (group?.contains(event.target as Node) && group.contains(event.relatedTarget as Node | null)) return;
     this.dispatchEvent(new CustomEvent('blur', { bubbles: true }));
   }
 }

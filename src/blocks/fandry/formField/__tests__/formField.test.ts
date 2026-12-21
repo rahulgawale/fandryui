@@ -314,6 +314,30 @@ describe('fandry-form-field', () => {
       expect(handler.mock.calls[1][0].detail.value).toEqual([]);
     });
 
+    it('keeps a saved value that has no option', async () => {
+      const el = mount({ field: { name: 'c', label: 'Colors', type: 'checkboxes', options: LIST }, value: ['retired', 'blue'] });
+      const handler = jest.fn();
+      el.addEventListener('change', handler);
+      await settle();
+
+      boxes(el)[0].dispatchEvent(new CustomEvent('change', { detail: true, bubbles: true }));
+      expect(handler.mock.calls[0][0].detail.value).toEqual(['retired', 'red', 'blue']);
+    });
+
+    it('is left only when focus leaves the whole list', async () => {
+      const el = mount({ field: { name: 'c', label: 'Colors', type: 'checkboxes', options: LIST } });
+      const blur = jest.fn();
+      el.addEventListener('blur', blur);
+      await settle();
+
+      const leave = (relatedTarget: EventTarget | null) =>
+        boxes(el)[0].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget }));
+      leave(boxes(el)[1]);
+      expect(blur).not.toHaveBeenCalled();
+      leave(null);
+      expect(blur).toHaveBeenCalledTimes(1);
+    });
+
     it('shows a checkboxes error and help text itself', async () => {
       const el = mount({ field: { name: 'c', label: 'Colors', type: 'checkboxes', options: LIST, helpText: 'Any.' }, error: 'Pick one.' });
       await settle();

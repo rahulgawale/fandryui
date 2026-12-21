@@ -36,6 +36,8 @@
 
 .trigger {
   display: flex;
+  min-height: var(--_fd-field-height);
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
   gap: var(--_fd-space-2);
@@ -73,6 +75,12 @@
   white-space: nowrap;
 }
 
+/* Keeps one line of height while there is no text. */
+.value::before {
+  content: '';
+  display: inline-block;
+}
+
 .value--placeholder {
   color: hsl(var(--_fd-text-muted));
 }
@@ -97,6 +105,7 @@
 .option {
   display: flex;
   align-items: center;
+  min-height: var(--_fd-field-height);
   gap: var(--_fd-space-2);
   padding: var(--_fd-space-1) var(--_fd-space-2);
   border-radius: var(--_fd-radius-sm);
@@ -105,7 +114,7 @@
 }
 
 .option--active {
-  background: hsl(var(--_fd-bg-muted));
+  background: hsl(var(--_fd-bg-hover));
 }
 
 /* Same box as fandry-checkbox's, drawn here because the row, not a nested

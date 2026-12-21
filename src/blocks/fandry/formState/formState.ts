@@ -74,6 +74,12 @@ function escapeAttrValue(value: string): string {
   return value.replace(/[\\"]/g, (char) => `\\${char}`);
 }
 
+function sameList(a: string[], b: string[]): boolean {
+  const left = new Set(a);
+  const right = new Set(b);
+  return left.size === right.size && [...left].every((value) => right.has(value));
+}
+
 /**
  * FdFormState is the behavior behind the form block, with no template of its
  * own: which fields exist, what the user has changed, when an error is shown,
@@ -98,12 +104,6 @@ function escapeAttrValue(value: string): string {
  * An error is shown once its field has been left or a save was attempted, and
  * follows the value from then on.
  */
-function sameList(a: string[], b: string[]): boolean {
-  const left = new Set(a);
-  const right = new Set(b);
-  return left.size === right.size && [...left].every((value) => right.has(value));
-}
-
 export default class FdFormState extends Base {
   @api fields: FdFormField[] = [];
 

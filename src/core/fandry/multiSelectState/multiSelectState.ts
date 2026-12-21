@@ -242,9 +242,13 @@ export default class FdMultiSelectState extends Base {
     if (!chosen.delete(option.value)) {
       chosen.add(option.value);
     }
-    this._value = this.options.map((o) => o.value).filter((value) => chosen.has(value));
+    const known = this.options.map((o) => o.value);
+    /* A value with no option (a retired picklist entry, options still
+       loading) is not the user's to lose by picking another: it stays. */
+    const unknown = this._value.filter((value) => !known.includes(value));
+    this._value = [...unknown, ...known.filter((value) => chosen.has(value))];
 
-    this.dispatchEvent(new CustomEvent('change', { detail: this._value, bubbles: true }));
+    this.dispatchEvent(new CustomEvent('change', { detail: [...this._value], bubbles: true }));
   }
 
   @api
@@ -365,6 +369,10 @@ export default class FdMultiSelectState extends Base {
 
   handleOptionClick = (event: MouseEvent) => {
     const target = event.currentTarget as HTMLElement;
+    if (target.getAttribute('aria-disabled') === 'true') {
+      return;
+    }
+
     this.setActive(target.dataset.optionId ?? null);
     this.scrollActiveIntoView = false;
     this.toggle(this.optionFor(target.dataset.optionId ?? null));

@@ -46,8 +46,8 @@ handleSave(event) {
 const FIELD_PROPS = [
   { name: 'name', type: 'string', description: 'The key in the form\'s `values`.' },
   { name: 'label', type: 'string', description: 'Shown above the control, and beside the value in read mode.' },
-  { name: 'type', type: 'text · email · number · tel · url · password · date · textarea · select · radio · checkbox · switch', description: 'Defaults to `text`. `number` fields save as numbers; `checkbox` and `switch` as booleans.' },
-  { name: 'options', type: '{ label, value }[]', description: 'For `select` and `radio`.' },
+  { name: 'type', type: 'text · email · number · tel · url · password · date · textarea · select · radio · checkbox · switch · checkboxes · multiselect', description: 'Defaults to `text`. `number` fields save as numbers; `checkbox` and `switch` as booleans; `checkboxes` and `multiselect` hold a list and save as `string[]`.' },
+  { name: 'options', type: '{ label, value }[]', description: 'For `select`, `radio`, `checkboxes` and `multiselect`. A saved value in a list with no option is kept when the list changes.' },
   { name: 'required', type: 'boolean', description: 'Must have a value. For a checkbox or switch, must be on.' },
   { name: 'readonly', type: 'boolean', description: 'Shown as text even while the form is being edited, and never validated.' },
   { name: 'helpText', type: 'string', description: 'Shown under the control.' },

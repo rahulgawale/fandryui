@@ -42,6 +42,27 @@ describe('fandry-multi-select', () => {
     expect(element.shadowRoot!.querySelector('[role="listbox"]')!.getAttribute('aria-multiselectable')).toBe('true');
   });
 
+  it('keeps a value that has no option, and hands out a copy of the list', async () => {
+    const element = build({ value: ['retired', 'teal'] });
+    const details: string[][] = [];
+    element.addEventListener('change', (event) => details.push((event as CustomEvent<string[]>).detail));
+    await open(element);
+    options(element)[0].click();
+
+    expect(details[0]).toEqual(['retired', 'red', 'teal']);
+    details[0].length = 0;
+    expect((element as any).value).toEqual(['retired', 'red', 'teal']);
+  });
+
+  it('does not make a clicked disabled option the active one', async () => {
+    const element = build();
+    await open(element);
+    const before = trigger(element).getAttribute('aria-activedescendant');
+    options(element)[2].click();
+    await flush();
+    expect(trigger(element).getAttribute('aria-activedescendant')).toBe(before);
+  });
+
   it('shows the placeholder, then the one label, then a count', async () => {
     const element = build({ placeholder: 'Pick colors' });
     const summary = () => element.shadowRoot!.querySelector('[part~="value"]')!.textContent;
