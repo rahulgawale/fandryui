@@ -1301,7 +1301,7 @@ fandry-input::part(error-text) { font-weight: 600; }`
       }
     ],
     parts: ['base', 'label', 'control', 'prefix', 'input', 'suffix', 'help-text', 'error-text', 'required'],
-    states: ['disabled', 'invalid'],
+    states: ['sm', 'md', 'lg', 'disabled', 'invalid'],
     customize: {
       title: 'Custom colors and parts',
       demo: 'input-theme',
@@ -1346,7 +1346,7 @@ fandry-input::part(help-text) {
       { name: 'help-text', type: 'string', default: "''", description: 'Helper text below the field.' },
       { name: 'error-text', type: 'string', default: "''", description: 'An error shown under the field: the field is invalid while it has one (`aria-invalid`, the `invalid` state), and a screen reader hears it when it appears and when the field is focused.' },
       { name: 'type', type: 'string', default: "'text'", description: 'Native input type (email, password, ...).' },
-      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size, also a state of the control part: `::part(control lg)`.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field.' },
       { name: 'label · help-text · error-text (slots)', type: 'slot', default: 'the props', description: 'Markup in place of the label, help text or error text (a link, an icon). Shown even without the matching prop.' }
     ],
