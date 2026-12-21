@@ -1,3 +1,10 @@
+# [0.30.0](https://github.com/rahulgawale/fandryui/compare/v0.29.0...v0.30.0) (2026-12-21)
+
+
+### Features
+
+* **input:** show size as a state of the control part ([#146](https://github.com/rahulgawale/fandryui/issues/146)) ([9e53513](https://github.com/rahulgawale/fandryui/commit/9e53513a6a6f93a61a2dba4e741dba9cc1199968))
+
 # [0.29.0](https://github.com/rahulgawale/fandryui/compare/v0.28.1...v0.29.0) (2026-12-21)
 
 
