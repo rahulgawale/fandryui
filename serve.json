@@ -17,20 +17,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/home/module/esm/v/0_24_1/s/sha256--cnWxDfWkzU6pMncUvqRjIMHq8uQEnM5Cna7l9Q2kDQ/bundle_@lwrjs_app-service_home_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_31_0/s/sha256-XUbPtIvuC89dQxN7zbIJqeqane4SBMGvwqe-EuOt6bk/bundle_fandryui_home.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_32_0/s/sha256-meJqZv9QgTHRP9tJKqItuW-JOhrk2R0XNxJf0wi_CKw/bundle_fandryui_home.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2Fhome%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_31_0/s/sha256-XUbPtIvuC89dQxN7zbIJqeqane4SBMGvwqe-EuOt6bk/bundle_fandryui_home.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2Fhome%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_32_0/s/sha256-meJqZv9QgTHRP9tJKqItuW-JOhrk2R0XNxJf0wi_CKw/bundle_fandryui_home.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_31_0/s/sha256-XUbPtIvuC89dQxN7zbIJqeqane4SBMGvwqe-EuOt6bk/bundle_fandryui_home.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_32_0/s/sha256-meJqZv9QgTHRP9tJKqItuW-JOhrk2R0XNxJf0wi_CKw/bundle_fandryui_home.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2Fhome",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_31_0/s/sha256-XUbPtIvuC89dQxN7zbIJqeqane4SBMGvwqe-EuOt6bk/bundle_fandryui_home.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/home/v/0_32_0/s/sha256-meJqZv9QgTHRP9tJKqItuW-JOhrk2R0XNxJf0wi_CKw/bundle_fandryui_home.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/lwr/esmLoader/v/0_24_1",
@@ -93,20 +93,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/why-fandry/module/esm/v/0_24_1/s/sha256-hIBxNBo-mUKykjZO8v3gxizwrEoXdrsTvEshvS-dr3w/bundle_@lwrjs_app-service_why-fandry_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_31_0/s/sha256-jTe11q3nlJNM5FtGo2Qftjsvt1RsH4ZkoiNvMePtAvI/bundle_fandryui_whyFandry.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_32_0/s/sha256-bHIXHdGg1CFglDtASI5aBxvUPSmSd50VYxSw3Unvb8g/bundle_fandryui_whyFandry.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FwhyFandry%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_31_0/s/sha256-jTe11q3nlJNM5FtGo2Qftjsvt1RsH4ZkoiNvMePtAvI/bundle_fandryui_whyFandry.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FwhyFandry%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_32_0/s/sha256-bHIXHdGg1CFglDtASI5aBxvUPSmSd50VYxSw3Unvb8g/bundle_fandryui_whyFandry.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_31_0/s/sha256-jTe11q3nlJNM5FtGo2Qftjsvt1RsH4ZkoiNvMePtAvI/bundle_fandryui_whyFandry.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_32_0/s/sha256-bHIXHdGg1CFglDtASI5aBxvUPSmSd50VYxSw3Unvb8g/bundle_fandryui_whyFandry.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FwhyFandry",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_31_0/s/sha256-jTe11q3nlJNM5FtGo2Qftjsvt1RsH4ZkoiNvMePtAvI/bundle_fandryui_whyFandry.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/whyFandry/v/0_32_0/s/sha256-bHIXHdGg1CFglDtASI5aBxvUPSmSd50VYxSw3Unvb8g/bundle_fandryui_whyFandry.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/getting-started/module/esm/v/0_24_1",
@@ -125,20 +125,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/getting-started/module/esm/v/0_24_1/s/sha256-7Eyzyt_NV7EYCjWr3SWl-gbXXjrx7jyJqeN5izcV0Dc/bundle_@lwrjs_app-service_getting-started_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_31_0/s/sha256-al2QRCo5Rk_DmyZpVnLVuzdPTJwvylFocbuaGrbZFvs/bundle_fandryui_gettingStarted.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_32_0/s/sha256-c8SSgCcHTomHr0jHDzDJoLfatglmCRtggHwDPGkIfGI/bundle_fandryui_gettingStarted.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FgettingStarted%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_31_0/s/sha256-al2QRCo5Rk_DmyZpVnLVuzdPTJwvylFocbuaGrbZFvs/bundle_fandryui_gettingStarted.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FgettingStarted%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_32_0/s/sha256-c8SSgCcHTomHr0jHDzDJoLfatglmCRtggHwDPGkIfGI/bundle_fandryui_gettingStarted.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_31_0/s/sha256-al2QRCo5Rk_DmyZpVnLVuzdPTJwvylFocbuaGrbZFvs/bundle_fandryui_gettingStarted.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_32_0/s/sha256-c8SSgCcHTomHr0jHDzDJoLfatglmCRtggHwDPGkIfGI/bundle_fandryui_gettingStarted.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FgettingStarted",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_31_0/s/sha256-al2QRCo5Rk_DmyZpVnLVuzdPTJwvylFocbuaGrbZFvs/bundle_fandryui_gettingStarted.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/gettingStarted/v/0_32_0/s/sha256-c8SSgCcHTomHr0jHDzDJoLfatglmCRtggHwDPGkIfGI/bundle_fandryui_gettingStarted.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/getting-started-lwr-oss/module/esm/v/0_24_1",
@@ -205,20 +205,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/components/module/esm/v/0_24_1/s/sha256-a38jKeIxW0ysjxQ8ZntRdbQNiIadWQexBKwI8LX7Cps/bundle_@lwrjs_app-service_components_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_31_0/s/sha256-TrOrftN5FCMqE3d5Pr-BJgYR35tMCAbi5esiHIJD9-s/bundle_fandryui_componentsIndex.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_32_0/s/sha256-_Xh9z9_4OrLAwGbYb7U-wGrvpKGz7aR05S6zarnfpWA/bundle_fandryui_componentsIndex.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentsIndex%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_31_0/s/sha256-TrOrftN5FCMqE3d5Pr-BJgYR35tMCAbi5esiHIJD9-s/bundle_fandryui_componentsIndex.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentsIndex%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_32_0/s/sha256-_Xh9z9_4OrLAwGbYb7U-wGrvpKGz7aR05S6zarnfpWA/bundle_fandryui_componentsIndex.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_31_0/s/sha256-TrOrftN5FCMqE3d5Pr-BJgYR35tMCAbi5esiHIJD9-s/bundle_fandryui_componentsIndex.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_32_0/s/sha256-_Xh9z9_4OrLAwGbYb7U-wGrvpKGz7aR05S6zarnfpWA/bundle_fandryui_componentsIndex.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentsIndex",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_31_0/s/sha256-TrOrftN5FCMqE3d5Pr-BJgYR35tMCAbi5esiHIJD9-s/bundle_fandryui_componentsIndex.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentsIndex/v/0_32_0/s/sha256-_Xh9z9_4OrLAwGbYb7U-wGrvpKGz7aR05S6zarnfpWA/bundle_fandryui_componentsIndex.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-breadcrumb/module/esm/v/0_24_1",
@@ -237,20 +237,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-breadcrumb/module/esm/v/0_24_1/s/sha256-r-BQ0LJyaVRd0Z43NhZdMarIQIzuSU09MVv_3v63kC0/bundle_@lwrjs_app-service_component-breadcrumb_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_31_0/s/sha256-d7k9aHB6-tHSsBDodtEQc0k4RZQA5lXDYbhP3GS39UU/bundle_fandryui_componentDoc.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_32_0/s/sha256-2cFwuW2p-jyRDqv_pHPzEcBllat3BzVn_aKByx4uikM/bundle_fandryui_componentDoc.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_31_0/s/sha256-d7k9aHB6-tHSsBDodtEQc0k4RZQA5lXDYbhP3GS39UU/bundle_fandryui_componentDoc.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_32_0/s/sha256-2cFwuW2p-jyRDqv_pHPzEcBllat3BzVn_aKByx4uikM/bundle_fandryui_componentDoc.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_31_0/s/sha256-d7k9aHB6-tHSsBDodtEQc0k4RZQA5lXDYbhP3GS39UU/bundle_fandryui_componentDoc.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_32_0/s/sha256-2cFwuW2p-jyRDqv_pHPzEcBllat3BzVn_aKByx4uikM/bundle_fandryui_componentDoc.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_31_0/s/sha256-d7k9aHB6-tHSsBDodtEQc0k4RZQA5lXDYbhP3GS39UU/bundle_fandryui_componentDoc.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/componentDoc/v/0_32_0/s/sha256-2cFwuW2p-jyRDqv_pHPzEcBllat3BzVn_aKByx4uikM/bundle_fandryui_componentDoc.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-breadcrumb-item/module/esm/v/0_24_1",
@@ -395,6 +395,54 @@
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-tab-panel%2Fmodule%2Fesm",
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-tab-panel/module/esm/v/0_24_1/s/sha256-Z3mfxt7TRsAhDcCqzL3Llt4EI42H_IRnFZdYaPJPkUE/bundle_@lwrjs_app-service_component-tab-panel_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-button-group/module/esm/v/0_24_1",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-button-group/module/esm/v/0_24_1/s/sha256-QSu2tiiTmvTFNEDTVP2hoV1JWE74s1UuwqoFk39yncc/bundle_@lwrjs_app-service_component-button-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-button-group%2Fmodule%2Fesm%2Fv%2F0_24_1",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-button-group/module/esm/v/0_24_1/s/sha256-QSu2tiiTmvTFNEDTVP2hoV1JWE74s1UuwqoFk39yncc/bundle_@lwrjs_app-service_component-button-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-button-group/module/esm",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-button-group/module/esm/v/0_24_1/s/sha256-QSu2tiiTmvTFNEDTVP2hoV1JWE74s1UuwqoFk39yncc/bundle_@lwrjs_app-service_component-button-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-button-group%2Fmodule%2Fesm",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-button-group/module/esm/v/0_24_1/s/sha256-QSu2tiiTmvTFNEDTVP2hoV1JWE74s1UuwqoFk39yncc/bundle_@lwrjs_app-service_component-button-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-group/module/esm/v/0_24_1",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-group/module/esm/v/0_24_1/s/sha256-bs24K5naKnQNycRHArwd9qUPFNymzaHRZUxHZvrFNS8/bundle_@lwrjs_app-service_component-toggle-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-toggle-group%2Fmodule%2Fesm%2Fv%2F0_24_1",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-group/module/esm/v/0_24_1/s/sha256-bs24K5naKnQNycRHArwd9qUPFNymzaHRZUxHZvrFNS8/bundle_@lwrjs_app-service_component-toggle-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-group/module/esm",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-group/module/esm/v/0_24_1/s/sha256-bs24K5naKnQNycRHArwd9qUPFNymzaHRZUxHZvrFNS8/bundle_@lwrjs_app-service_component-toggle-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-toggle-group%2Fmodule%2Fesm",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-group/module/esm/v/0_24_1/s/sha256-bs24K5naKnQNycRHArwd9qUPFNymzaHRZUxHZvrFNS8/bundle_@lwrjs_app-service_component-toggle-group_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-button/module/esm/v/0_24_1",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-button/module/esm/v/0_24_1/s/sha256-IWSyEp8CyBmVehqQgauQU3n47Vjd5WYkNp4cCRvS9_8/bundle_@lwrjs_app-service_component-toggle-button_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-toggle-button%2Fmodule%2Fesm%2Fv%2F0_24_1",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-button/module/esm/v/0_24_1/s/sha256-IWSyEp8CyBmVehqQgauQU3n47Vjd5WYkNp4cCRvS9_8/bundle_@lwrjs_app-service_component-toggle-button_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-button/module/esm",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-button/module/esm/v/0_24_1/s/sha256-IWSyEp8CyBmVehqQgauQU3n47Vjd5WYkNp4cCRvS9_8/bundle_@lwrjs_app-service_component-toggle-button_module_esm.js"
+  },
+  {
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-toggle-button%2Fmodule%2Fesm",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-toggle-button/module/esm/v/0_24_1/s/sha256-IWSyEp8CyBmVehqQgauQU3n47Vjd5WYkNp4cCRvS9_8/bundle_@lwrjs_app-service_component-toggle-button_module_esm.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/component-heading/module/esm/v/0_24_1",
@@ -925,20 +973,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/blocks/module/esm/v/0_24_1/s/sha256-eNrg3Fk1XhtX8Qc42hGyi7lISOjn8JXtzVQh8RyWxSg/bundle_@lwrjs_app-service_blocks_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_31_0/s/sha256-W3qtCRuV9xZc3rpx0uSlgAQq2SqCKnI-xll3cS6-4lI/bundle_fandryui_blocksIndex.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_32_0/s/sha256-0JyGSC0YmOpIGbvmIoSQCPPsGbAtzzYjwsqh6-jFFPs/bundle_fandryui_blocksIndex.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblocksIndex%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_31_0/s/sha256-W3qtCRuV9xZc3rpx0uSlgAQq2SqCKnI-xll3cS6-4lI/bundle_fandryui_blocksIndex.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblocksIndex%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_32_0/s/sha256-0JyGSC0YmOpIGbvmIoSQCPPsGbAtzzYjwsqh6-jFFPs/bundle_fandryui_blocksIndex.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_31_0/s/sha256-W3qtCRuV9xZc3rpx0uSlgAQq2SqCKnI-xll3cS6-4lI/bundle_fandryui_blocksIndex.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_32_0/s/sha256-0JyGSC0YmOpIGbvmIoSQCPPsGbAtzzYjwsqh6-jFFPs/bundle_fandryui_blocksIndex.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblocksIndex",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_31_0/s/sha256-W3qtCRuV9xZc3rpx0uSlgAQq2SqCKnI-xll3cS6-4lI/bundle_fandryui_blocksIndex.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blocksIndex/v/0_32_0/s/sha256-0JyGSC0YmOpIGbvmIoSQCPPsGbAtzzYjwsqh6-jFFPs/bundle_fandryui_blocksIndex.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/block-data-table/module/esm/v/0_24_1",
@@ -957,20 +1005,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/block-data-table/module/esm/v/0_24_1/s/sha256-trmtQpHcerH2c5mE2K2cUfNgR48Ch6w8X7Omikw5bIw/bundle_@lwrjs_app-service_block-data-table_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_31_0/s/sha256-gUQVNq_17c2eF9JOYe3YDIaSOUUTsGofkgFgoBtztRQ/bundle_fandryui_blockDataTable.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_32_0/s/sha256-zWtbd3WNPb2XGjG8MHEgUOdQq8oRHLllYockS6Pfzhs/bundle_fandryui_blockDataTable.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockDataTable%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_31_0/s/sha256-gUQVNq_17c2eF9JOYe3YDIaSOUUTsGofkgFgoBtztRQ/bundle_fandryui_blockDataTable.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockDataTable%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_32_0/s/sha256-zWtbd3WNPb2XGjG8MHEgUOdQq8oRHLllYockS6Pfzhs/bundle_fandryui_blockDataTable.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_31_0/s/sha256-gUQVNq_17c2eF9JOYe3YDIaSOUUTsGofkgFgoBtztRQ/bundle_fandryui_blockDataTable.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_32_0/s/sha256-zWtbd3WNPb2XGjG8MHEgUOdQq8oRHLllYockS6Pfzhs/bundle_fandryui_blockDataTable.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockDataTable",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_31_0/s/sha256-gUQVNq_17c2eF9JOYe3YDIaSOUUTsGofkgFgoBtztRQ/bundle_fandryui_blockDataTable.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockDataTable/v/0_32_0/s/sha256-zWtbd3WNPb2XGjG8MHEgUOdQq8oRHLllYockS6Pfzhs/bundle_fandryui_blockDataTable.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/block-form/module/esm/v/0_24_1",
@@ -989,20 +1037,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/block-form/module/esm/v/0_24_1/s/sha256-ZIDkun3RClOI58Y-RtLIV54XHukkkqSmt5saBzNni_I/bundle_@lwrjs_app-service_block-form_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_31_0/s/sha256-cEOBiTQzAal-PzAQd7FxS6QWkJIC-_OWOkcrmd_kXnU/bundle_fandryui_blockForm.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_32_0/s/sha256-9Fc-o12PxYcc6utZq55LttWGLSp5g4dq1eFbCat1eow/bundle_fandryui_blockForm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockForm%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_31_0/s/sha256-cEOBiTQzAal-PzAQd7FxS6QWkJIC-_OWOkcrmd_kXnU/bundle_fandryui_blockForm.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockForm%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_32_0/s/sha256-9Fc-o12PxYcc6utZq55LttWGLSp5g4dq1eFbCat1eow/bundle_fandryui_blockForm.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_31_0/s/sha256-cEOBiTQzAal-PzAQd7FxS6QWkJIC-_OWOkcrmd_kXnU/bundle_fandryui_blockForm.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_32_0/s/sha256-9Fc-o12PxYcc6utZq55LttWGLSp5g4dq1eFbCat1eow/bundle_fandryui_blockForm.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockForm",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_31_0/s/sha256-cEOBiTQzAal-PzAQd7FxS6QWkJIC-_OWOkcrmd_kXnU/bundle_fandryui_blockForm.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockForm/v/0_32_0/s/sha256-9Fc-o12PxYcc6utZq55LttWGLSp5g4dq1eFbCat1eow/bundle_fandryui_blockForm.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/block-media-gallery/module/esm/v/0_24_1",
@@ -1021,20 +1069,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/block-media-gallery/module/esm/v/0_24_1/s/sha256-mmHQcHftozJ4WCPraG_CWmNmmNDUWcMTljF5bXA98lg/bundle_@lwrjs_app-service_block-media-gallery_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_31_0/s/sha256-l0eL7CErVrOAUXT3j0OWhOCiXiYGBg6pfmNuSr_iXuw/bundle_fandryui_blockMediaGallery.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_32_0/s/sha256-8K3wo0AtWfx6-wGegf_otR-iUoHTjmnSQu6quqJ7d18/bundle_fandryui_blockMediaGallery.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockMediaGallery%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_31_0/s/sha256-l0eL7CErVrOAUXT3j0OWhOCiXiYGBg6pfmNuSr_iXuw/bundle_fandryui_blockMediaGallery.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockMediaGallery%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_32_0/s/sha256-8K3wo0AtWfx6-wGegf_otR-iUoHTjmnSQu6quqJ7d18/bundle_fandryui_blockMediaGallery.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_31_0/s/sha256-l0eL7CErVrOAUXT3j0OWhOCiXiYGBg6pfmNuSr_iXuw/bundle_fandryui_blockMediaGallery.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_32_0/s/sha256-8K3wo0AtWfx6-wGegf_otR-iUoHTjmnSQu6quqJ7d18/bundle_fandryui_blockMediaGallery.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FblockMediaGallery",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_31_0/s/sha256-l0eL7CErVrOAUXT3j0OWhOCiXiYGBg6pfmNuSr_iXuw/bundle_fandryui_blockMediaGallery.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/blockMediaGallery/v/0_32_0/s/sha256-8K3wo0AtWfx6-wGegf_otR-iUoHTjmnSQu6quqJ7d18/bundle_fandryui_blockMediaGallery.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/examples/module/esm/v/0_24_1",
@@ -1053,20 +1101,20 @@
    "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/@lwrjs/app-service/examples/module/esm/v/0_24_1/s/sha256-IGIOJeXniDc0MHVKx_bYoGmmNkFLn-RJQ7j9ko1rZp0/bundle_@lwrjs_app-service_examples_module_esm.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_31_0/s/sha256-DOOBzT_Aai1Y2JFrJ-Ptw_yQdJU7zygf3tX6Y5aDwzk/bundle_fandryui_examples.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_32_0/s/sha256-MFW5vKmzFy4LkkM8TjBZ7SfVxCe5nsBIke-6TqUqXSU/bundle_fandryui_examples.js"
   },
   {
-   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2Fexamples%2Fv%2F0_31_0",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_31_0/s/sha256-DOOBzT_Aai1Y2JFrJ-Ptw_yQdJU7zygf3tX6Y5aDwzk/bundle_fandryui_examples.js"
+   "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2Fexamples%2Fv%2F0_32_0",
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_32_0/s/sha256-MFW5vKmzFy4LkkM8TjBZ7SfVxCe5nsBIke-6TqUqXSU/bundle_fandryui_examples.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_31_0/s/sha256-DOOBzT_Aai1Y2JFrJ-Ptw_yQdJU7zygf3tX6Y5aDwzk/bundle_fandryui_examples.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_32_0/s/sha256-MFW5vKmzFy4LkkM8TjBZ7SfVxCe5nsBIke-6TqUqXSU/bundle_fandryui_examples.js"
   },
   {
    "source": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2Fexamples",
-   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_31_0/s/sha256-DOOBzT_Aai1Y2JFrJ-Ptw_yQdJU7zygf3tX6Y5aDwzk/bundle_fandryui_examples.js"
+   "destination": "/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui/examples/v/0_32_0/s/sha256-MFW5vKmzFy4LkkM8TjBZ7SfVxCe5nsBIke-6TqUqXSU/bundle_fandryui_examples.js"
   }
  ],
  "directoryListing": false,
