@@ -1,3 +1,10 @@
+# [0.32.0](https://github.com/rahulgawale/fandryui/compare/v0.31.0...v0.32.0) (2026-12-21)
+
+
+### Features
+
+* fandry-multi-select, and checkboxes/multiselect form fields ([#139](https://github.com/rahulgawale/fandryui/issues/139)) ([9dd40ec](https://github.com/rahulgawale/fandryui/commit/9dd40ecedf77e965831f96bc63b5217fe944c2e4))
+
 # [0.31.0](https://github.com/rahulgawale/fandryui/compare/v0.30.0...v0.31.0) (2026-12-21)
 
 
