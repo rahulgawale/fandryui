@@ -1,3 +1,10 @@
+# [0.31.0](https://github.com/rahulgawale/fandryui/compare/v0.30.0...v0.31.0) (2026-12-21)
+
+
+### Features
+
+* native validation for input, textarea, checkbox and switch ([#140](https://github.com/rahulgawale/fandryui/issues/140)) ([3107ee0](https://github.com/rahulgawale/fandryui/commit/3107ee0cb02264f8e2d9baea13b9c6621f3a1984))
+
 # [0.30.0](https://github.com/rahulgawale/fandryui/compare/v0.29.0...v0.30.0) (2026-12-21)
 
 

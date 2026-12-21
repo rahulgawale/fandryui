@@ -1,6 +1,7 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
 import { partList } from 'fandry/parts';
+import { fieldDescribedBy } from 'fandry/fieldError';
 
 export interface FdFormOption {
   label: string;
@@ -18,6 +19,8 @@ export type FdFormFieldType =
   | 'textarea'
   | 'select'
   | 'radio'
+  | 'checkboxes'
+  | 'multiselect'
   | 'checkbox'
   | 'switch';
 
@@ -34,7 +37,7 @@ export interface FdFormField {
   label: string;
   /** Defaults to `text`. */
   type?: FdFormFieldType;
-  /** For `select` and `radio`. */
+  /** For `select`, `radio`, `checkboxes` and `multiselect`. The last two hold a list of values. */
   options?: FdFormOption[];
   /** Must have a value (a checkbox or switch: must be on). */
   required?: boolean;
@@ -57,6 +60,8 @@ export interface FdFormFieldMessages {
   /** How a checkbox or switch reads in `read` mode. */
   yes: string;
   no: string;
+  /** How a list of chosen labels reads in `read` mode ("Red, Blue"). */
+  list: (labels: string[]) => string;
   /** The name (and tooltip) of the button that puts back a changed field's saved value. */
   revert: (label: string) => string;
 }
@@ -64,8 +69,18 @@ export interface FdFormFieldMessages {
 export const DEFAULT_FORM_FIELD_MESSAGES: FdFormFieldMessages = {
   yes: 'Yes',
   no: 'No',
+  list: (labels) => labels.join(', '),
   revert: (label) => `Revert ${label}`
 };
+
+// The two types whose value is a list of option values (`string[]`).
+export function isListType(type: FdFormFieldType | undefined): boolean {
+  return type === 'checkboxes' || type === 'multiselect';
+}
+
+export function toList(value: unknown): string[] {
+  return Array.isArray(value) ? value.map(String) : [];
+}
 
 // A checkbox/switch value that came from serialized data (e.g. Salesforce,
 // which sends booleans as the strings "true"/"false") would read as checked
@@ -106,7 +121,38 @@ export default class FormField extends Base {
 
   @api
   focus() {
-    (this.template.querySelector('.control') as HTMLElement | null)?.focus();
+    // A group is not focusable itself: its first box is.
+    (this.template.querySelector(this.isCheckboxes ? 'fandry-checkbox' : '.control') as HTMLElement | null)?.focus();
+  }
+
+  /*
+    The browser's verdict on a control that has one (input, textarea,
+    checkbox, switch): `required` and whatever `elementProps` sets (`pattern`,
+    `maxLength`, ...). The others have no native rule to ask.
+  */
+  private get nativeControl():
+    | (HTMLElement & { checkValidity(): boolean; reportValidity(): boolean; clearValidity(): void })
+    | null {
+    if (!(this.isInput || this.isTextarea || this.isCheckbox || this.isSwitch)) return null;
+    return this.template.querySelector('.control');
+  }
+
+  /** Whether the control passes the browser's rules. Shows nothing. */
+  @api
+  checkValidity(): boolean {
+    return this.nativeControl?.checkValidity() ?? true;
+  }
+
+  /** checkValidity(), and shows the control's own error now. */
+  @api
+  reportValidity(): boolean {
+    return this.nativeControl?.reportValidity() ?? true;
+  }
+
+  /** Hides the control's own error until the field is next left or reported. */
+  @api
+  clearValidity() {
+    this.nativeControl?.clearValidity();
   }
 
   get hasField(): boolean {
@@ -160,6 +206,32 @@ export default class FormField extends Base {
     return this.type === 'radio';
   }
 
+  get isCheckboxes(): boolean {
+    return this.type === 'checkboxes';
+  }
+
+  get isMultiSelect(): boolean {
+    return this.type === 'multiselect';
+  }
+
+  get listValue(): string[] {
+    return toList(this.value);
+  }
+
+  get checkboxOptions(): Array<FdFormOption & { checked: boolean }> {
+    const chosen = this.listValue;
+    return this.options.map((option) => ({ ...option, checked: chosen.includes(option.value) }));
+  }
+
+  // The group's error and help text are this field's own lines, in the same template.
+  get groupDescribedBy(): string | null {
+    return fieldDescribedBy(this.showOwnError, this.showOwnHelpText);
+  }
+
+  get requiredMark(): boolean {
+    return !!this.field?.required;
+  }
+
   get isCheckbox(): boolean {
     return this.type === 'checkbox';
   }
@@ -193,7 +265,7 @@ export default class FormField extends Base {
   // The primitives that have a place for help text take it as a prop, so it
   // stays wired to the control; the rest have no such place.
   get showOwnHelpText(): boolean {
-    return !!this.field?.helpText && (this.isRadio || this.isCheckbox || this.isSwitch);
+    return !!this.field?.helpText && (this.isRadio || this.isCheckboxes || this.isCheckbox || this.isSwitch);
   }
 
   get hasError(): boolean {
@@ -203,7 +275,7 @@ export default class FormField extends Base {
   // Likewise the error: a primitive with a place for it ties it to its
   // control and announces it, so only the rest get this field's own line.
   get showOwnError(): boolean {
-    return this.hasError && (this.isRadio || this.isCheckbox || this.isSwitch);
+    return this.hasError && (this.isRadio || this.isCheckboxes);
   }
 
   // `tabIndex` is what every native control needs to be in Safari's Tab
@@ -213,10 +285,12 @@ export default class FormField extends Base {
   get controlProps(): Record<string, unknown> {
     const props: Record<string, unknown> = {
       tabIndex: 0,
+      // The browser takes whole numbers only unless told otherwise.
+      ...(this.type === 'number' ? { step: 'any' } : {}),
       ...this.field?.elementProps,
       ariaInvalid: this.hasError ? 'true' : 'false'
     };
-    if (this.field?.required && (this.isCheckbox || this.isSwitch)) props.ariaRequired = 'true';
+    if (this.field?.required && this.isSwitch) props.ariaRequired = 'true';
     return props;
   }
 
@@ -228,6 +302,11 @@ export default class FormField extends Base {
   private readableValue(): string {
     if (this.isCheckbox || this.isSwitch) {
       return this.checked ? this.text.yes : this.text.no;
+    }
+    if (isListType(this.type)) {
+      return this.text.list(
+        this.listValue.map((value) => this.options.find((option) => option.value === value)?.label ?? value)
+      );
     }
     if (this.isSelect || this.isRadio) {
       return this.options.find((option) => option.value === this.stringValue)?.label ?? this.stringValue;
@@ -242,7 +321,25 @@ export default class FormField extends Base {
     // the rest all become this one event.
     event.stopPropagation();
     const detail = event.detail;
-    const value = detail !== null && typeof detail === 'object' ? (detail as { value: unknown }).value : detail;
+    const value =
+      detail !== null && typeof detail === 'object' && !Array.isArray(detail) ? (detail as { value: unknown }).value : detail;
+    this.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true }));
+  }
+
+  // Each box reports its own state; the field's value is the list of those that are on, in option order.
+  handleCheckboxChange(event: CustomEvent<boolean>) {
+    event.stopPropagation();
+    const option = (event.target as HTMLElement).dataset.value ?? '';
+    const chosen = new Set(this.listValue);
+    if (event.detail) {
+      chosen.add(option);
+    } else {
+      chosen.delete(option);
+    }
+    const known = this.options.map((o) => o.value);
+    // A saved value with no option stays: the user can't see it to keep it.
+    const unknown = this.listValue.filter((v) => !known.includes(v));
+    const value = [...unknown, ...known.filter((v) => chosen.has(v))];
     this.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true }));
   }
 
@@ -266,7 +363,10 @@ export default class FormField extends Base {
     this.dispatchEvent(new CustomEvent('revert', { bubbles: true }));
   }
 
-  handleFocusOut() {
+  handleFocusOut(event: FocusEvent) {
+    // From one box of a list to the next is not leaving the field.
+    const group = this.template.querySelector('.group');
+    if (group?.contains(event.target as Node) && group.contains(event.relatedTarget as Node | null)) return;
     this.dispatchEvent(new CustomEvent('blur', { bubbles: true }));
   }
 }

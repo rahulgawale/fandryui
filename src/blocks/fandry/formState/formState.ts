@@ -2,7 +2,7 @@ import { api, track } from 'lwc';
 import Base from 'fandry/base';
 import type { FdFormField, FdFormFieldMessages } from 'fandry/formField';
 import { DEFAULT_FORM_FIELD_MESSAGES } from 'fandry/formField';
-import { toBoolean } from 'fandry/formField';
+import { toBoolean, toList, isListType } from 'fandry/formField';
 
 export type FdFormValues = Record<string, unknown>;
 export type FdFormMode = 'read' | 'edit';
@@ -39,6 +39,8 @@ export interface FdFormMessages {
   /** How a checkbox or switch reads in `read` mode. */
   yes: string;
   no: string;
+  /** How a list of chosen labels reads in `read` mode ("Red, Blue"). */
+  list: (labels: string[]) => string;
 }
 
 export const DEFAULT_FORM_MESSAGES: FdFormMessages = {
@@ -55,7 +57,8 @@ export const DEFAULT_FORM_MESSAGES: FdFormMessages = {
   revert: DEFAULT_FORM_FIELD_MESSAGES.revert,
   saving: 'Saving…',
   yes: 'Yes',
-  no: 'No'
+  no: 'No',
+  list: DEFAULT_FORM_FIELD_MESSAGES.list
 };
 
 export interface FdFormStatus {
@@ -69,6 +72,12 @@ export interface FdFormStatus {
 // backslash escaped -- so that's done by hand instead of depending on it.
 function escapeAttrValue(value: string): string {
   return value.replace(/[\\"]/g, (char) => `\\${char}`);
+}
+
+function sameList(a: string[], b: string[]): boolean {
+  const left = new Set(a);
+  const right = new Set(b);
+  return left.size === right.size && [...left].every((value) => right.has(value));
 }
 
 /**
@@ -140,8 +149,8 @@ export default class FdFormState extends Base {
 
   // Handed to each fandry-form-field.
   get fieldMessages(): FdFormFieldMessages {
-    const { yes, no, revert } = this.text;
-    return { yes, no, revert };
+    const { yes, no, list, revert } = this.text;
+    return { yes, no, list, revert };
   }
 
   // What the user has typed, over `values`: so a `values` that changes while
@@ -154,6 +163,8 @@ export default class FdFormState extends Base {
   @track protected status: FdFormStatus | null = null;
 
   private editedFromRead = false;
+  // From the press of Save until `saving`: a second press is ignored then too.
+  private startingSave = false;
   private focusPending: 'first' | 'invalid' | 'edit' | 'restore' | null = null;
   // What had focus in the form when a save started: the save disables it.
   private focusBeforeSave: HTMLElement | null = null;
@@ -234,6 +245,9 @@ export default class FdFormState extends Base {
       case 'checkbox':
       case 'switch':
         return toBoolean(value);
+      case 'checkboxes':
+      case 'multiselect':
+        return toList(value);
       case 'number': {
         if (value === '' || value == null) return null;
         // A value that doesn't parse (e.g. dirty data like "N/A") is no more
@@ -250,6 +264,7 @@ export default class FdFormState extends Base {
   private isEmpty(field: FdFormField, value: unknown): boolean {
     const type = field.type ?? 'text';
     if (type === 'checkbox' || type === 'switch') return !value;
+    if (isListType(type)) return (value as string[]).length === 0;
     return value === null || (typeof value === 'string' && value.trim() === '');
   }
 
@@ -266,7 +281,11 @@ export default class FdFormState extends Base {
   // Compared in the saved shape, so typing a value back is not a change.
   private isChanged(field: FdFormField): boolean {
     if (!(field.name in this.draft)) return false;
-    return this.toSavedShape(field, this.draft[field.name]) !== this.toSavedShape(field, this.values[field.name]);
+    const draft = this.toSavedShape(field, this.draft[field.name]);
+    const saved = this.toSavedShape(field, this.values[field.name]);
+    // A list is the same list however its values were ordered or repeated.
+    if (isListType(field.type)) return !sameList(draft as string[], saved as string[]);
+    return draft !== saved;
   }
 
   get hasChanges(): boolean {
@@ -297,9 +316,22 @@ export default class FdFormState extends Base {
     return this.fieldError(field, values) || this.serverErrors[field.name] || '';
   }
 
+  private fieldElement(
+    field: FdFormField
+  ): (HTMLElement & { checkValidity(): boolean; reportValidity(): boolean; clearValidity(): void }) | null {
+    return this.template.querySelector(`fandry-form-field[data-name="${escapeAttrValue(field.name)}"]`);
+  }
+
+  /* The browser's rules on the controls that have them (`pattern`,
+     `maxLength`, ... from a field's `elementProps`), on top of the form's
+     own: a control the browser rejects is not valid just because the form
+     has no message for it. */
   private firstInvalid(): FdFormField | undefined {
     const values = this.currentValues();
-    return this.editableFields.find((field) => this.fieldError(field, values) || this.serverErrors[field.name]);
+    return this.editableFields.find(
+      (field) =>
+        this.fieldError(field, values) || this.serverErrors[field.name] || this.fieldElement(field)?.checkValidity() === false
+    );
   }
 
   private async runValidateHook(): Promise<Record<string, string>> {
@@ -355,6 +387,7 @@ export default class FdFormState extends Base {
     this.draft = without(this.draft);
     this.touched = without(this.touched);
     this.serverErrors = without(this.serverErrors);
+    this.fieldElement(field)?.clearValidity();
     this.status = null;
 
     this.dispatchEvent(
@@ -411,18 +444,30 @@ export default class FdFormState extends Base {
 
   @api
   async save() {
-    if (!this.isEditing || this.saving) return;
+    if (!this.isEditing || this.saving || this.startingSave) return;
 
     this.submitAttempted = true;
     this.status = null;
     this.focusBeforeSave = this.template.activeElement as HTMLElement | null;
     const hadFocus = this.hasFocus();
+
+    // Values set in this same tick reach the controls in the next.
+    this.startingSave = true;
+    await Promise.resolve();
+    this.startingSave = false;
+    if (!this.isEditing) return;
+
+    // The server's last verdict was about the last attempt; ask again.
+    this.serverErrors = {};
+    // Each control shows its own browser error; the form's messages are passed down.
+    for (const field of this.editableFields) this.fieldElement(field)?.reportValidity();
+    /* Asked before `saving` disables the controls: the browser never finds
+       a disabled control invalid. */
+    const valid = !this.firstInvalid();
     this.saving = true;
     try {
-      // The server's last verdict was about the last attempt; ask again.
-      this.serverErrors = {};
-      if (!this.firstInvalid()) this.serverErrors = await this.runValidateHook();
-      if (this.firstInvalid()) {
+      if (valid) this.serverErrors = await this.runValidateHook();
+      if (!valid || this.firstInvalid()) {
         this.focusPending = 'invalid';
         this.status = { variant: 'danger', message: this.invalidMessage() };
         return;
@@ -483,6 +528,7 @@ export default class FdFormState extends Base {
     this.touched = {};
     this.serverErrors = {};
     this.submitAttempted = false;
+    for (const field of this.editableFields) this.fieldElement(field)?.clearValidity();
   }
 
   /* Read mode removes Save and Cancel, so focus on either would fall to the

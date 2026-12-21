@@ -1,7 +1,7 @@
 import { LightningElement } from 'lwc';
 import { componentHref } from 'fandryui/componentLinks';
 import { BLOCKS, PART_DESCRIPTIONS, STATE_DESCRIPTIONS } from 'fandryui/componentsData';
-import { createMockApi, PLAN_OPTIONS } from './mockApi';
+import { createMockApi, INTEREST_OPTIONS, LANGUAGE_OPTIONS, PLAN_OPTIONS } from './mockApi';
 import type { Profile } from './mockApi';
 
 const USAGE = `<fandry-form
@@ -21,6 +21,8 @@ const FIELDS_CODE = `fields = [
     validate: (value) => (value.length < 3 ? 'Use at least 3 characters.' : undefined) },
   { name: 'plan', label: 'Plan', type: 'radio', options: PLAN_OPTIONS },
   { name: 'bio', label: 'Bio', type: 'textarea' },
+  { name: 'interests', label: 'Interests', type: 'checkboxes', options: INTEREST_OPTIONS },
+  { name: 'languages', label: 'Languages', type: 'multiselect', options: LANGUAGE_OPTIONS, placeholder: 'Choose languages' },
   { name: 'newsletter', label: 'Send me the newsletter', type: 'switch' },
   { name: 'memberSince', label: 'Member since', readonly: true }
 ];`;
@@ -44,8 +46,8 @@ handleSave(event) {
 const FIELD_PROPS = [
   { name: 'name', type: 'string', description: 'The key in the form\'s `values`.' },
   { name: 'label', type: 'string', description: 'Shown above the control, and beside the value in read mode.' },
-  { name: 'type', type: 'text · email · number · tel · url · password · date · textarea · select · radio · checkbox · switch', description: 'Defaults to `text`. `number` fields save as numbers; `checkbox` and `switch` as booleans.' },
-  { name: 'options', type: '{ label, value }[]', description: 'For `select` and `radio`.' },
+  { name: 'type', type: 'text · email · number · tel · url · password · date · textarea · select · radio · checkbox · switch · checkboxes · multiselect', description: 'Defaults to `text`. `number` fields save as numbers; `checkbox` and `switch` as booleans; `checkboxes` and `multiselect` hold a list and save as `string[]`.' },
+  { name: 'options', type: '{ label, value }[]', description: 'For `select`, `radio`, `checkboxes` and `multiselect`. A saved value in a list with no option is kept when the list changes.' },
   { name: 'required', type: 'boolean', description: 'Must have a value. For a checkbox or switch, must be on.' },
   { name: 'readonly', type: 'boolean', description: 'Shown as text even while the form is being edited, and never validated.' },
   { name: 'helpText', type: 'string', description: 'Shown under the control.' },
@@ -136,6 +138,8 @@ export default class BlockForm extends LightningElement {
     },
     { name: 'plan', label: 'Plan', type: 'radio', options: PLAN_OPTIONS },
     { name: 'bio', label: 'Bio', type: 'textarea' },
+    { name: 'interests', label: 'Interests', type: 'checkboxes', options: INTEREST_OPTIONS },
+    { name: 'languages', label: 'Languages', type: 'multiselect', options: LANGUAGE_OPTIONS, placeholder: 'Choose languages' },
     { name: 'newsletter', label: 'Send me the newsletter', type: 'switch' },
     { name: 'memberSince', label: 'Member since', readonly: true }
   ];
