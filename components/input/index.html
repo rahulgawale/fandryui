@@ -27,10 +27,10 @@
     <meta name="application-name" content="Fandry UI" />
     <meta name="apple-mobile-web-app-title" content="Fandry UI" />
     <meta name="theme-color" content="#0d42f2" />
-    <link rel="icon" href="/1/asset/immutable/s/17978802954230130/assets/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978802954230130/assets/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978802954226080/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/1/asset/immutable/s/17978802954359864/assets/site.webmanifest" />
+    <link rel="icon" href="/1/asset/immutable/s/17978805483788548/assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/1/asset/immutable/s/17978805483788548/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/1/asset/immutable/s/17978805483779766/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/1/asset/immutable/s/17978805483898548/assets/site.webmanifest" />
     <!-- The same on every page: the site, the library it documents, and its
          author, for search engines and AI answers. -->
     <script type="application/ld+json">
@@ -94,7 +94,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/1/asset/immutable/s/17978802954359864/assets/styles/global.css" />
+    <link rel="stylesheet" href="/1/asset/immutable/s/17978805483898548/assets/styles/global.css" />
     <!-- The plain-HTML copy scripts/prerender.mjs writes for crawlers; the
          app renders the real page. A class, not @media (scripting), which
          older Chrome and Safari ignore. -->
@@ -106,7 +106,7 @@
         display: none;
       }
     </style>
-  <meta name="traceparent" content="00-580968a735949c5421cf3c983d200c52-bd4220c15b930c06-01">
+  <meta name="traceparent" content="00-4ae12b063037cfd19f4a67cbd95de0ec-632f215840153396-01">
 </head>
   <body>
     <!-- A div, not <main>: every page renders its own <main> landmark, and a
@@ -175,12 +175,12 @@ Link to section Example</section><section><h2>Custom colors and parts</h2>
 Link to section Custom colors and parts
 <p>The same component with a few <code>--fd-*</code> tokens set around it and its parts restyled. The code is under Parts below.</p></section><section><h2>Props</h2>
 Link to section Props
-<table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code></td><td><code>''</code></td><td>Visible label.</td></tr><tr><td><code>help-text</code></td><td><code>string</code></td><td><code>''</code></td><td>Helper text below the field.</td></tr><tr><td><code>error-text</code></td><td><code>string</code></td><td><code>''</code></td><td>An error shown under the field: the field is invalid while it has one (<code>aria-invalid</code>, the <code>invalid</code> state), and a screen reader hears it when it appears and when the field is focused.</td></tr><tr><td><code>type</code></td><td><code>string</code></td><td><code>'text'</code></td><td>Native input type (email, password, ...).</td></tr><tr><td><code>size</code></td><td><code>'sm' | 'md' | 'lg'</code></td><td><code>'md'</code></td><td>Field size.</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Disables the field.</td></tr><tr><td><code>label · help-text · error-text (slots)</code></td><td><code>slot</code></td><td><code>the props</code></td><td>Markup in place of the label, help text or error text (a link, an icon). Shown even without the matching prop.</td></tr></tbody></table></section><section><h2>Parts</h2>
+<table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code></td><td><code>''</code></td><td>Visible label.</td></tr><tr><td><code>help-text</code></td><td><code>string</code></td><td><code>''</code></td><td>Helper text below the field.</td></tr><tr><td><code>error-text</code></td><td><code>string</code></td><td><code>''</code></td><td>An error shown under the field: the field is invalid while it has one (<code>aria-invalid</code>, the <code>invalid</code> state), and a screen reader hears it when it appears and when the field is focused.</td></tr><tr><td><code>type</code></td><td><code>string</code></td><td><code>'text'</code></td><td>Native input type (email, password, ...).</td></tr><tr><td><code>size</code></td><td><code>'sm' | 'md' | 'lg'</code></td><td><code>'md'</code></td><td>Field size, also a state of the control part: <code>::part(control lg)</code>.</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Disables the field.</td></tr><tr><td><code>label · help-text · error-text (slots)</code></td><td><code>slot</code></td><td><code>the props</code></td><td>Markup in place of the label, help text or error text (a link, an icon). Shown even without the matching prop.</td></tr></tbody></table></section><section><h2>Parts</h2>
 Link to section Parts
 <p>Style the elements inside the component from your own CSS with <code>::part()</code>. Every fandry component renders in native shadow DOM, so parts work on LWR and Salesforce alike. For colors, spacing, radius and type across many components, set the <code>--fd-*</code> tokens instead. The code for the &quot;Custom colors and parts&quot; example above:</p>
 <table><thead><tr><th>Part</th><th>Description</th></tr></thead><tbody><tr><td><code>base</code></td><td>The outermost element.</td></tr><tr><td><code>label</code></td><td>The label.</td></tr><tr><td><code>control</code></td><td>The box the field draws: a text field's border, a select's button, a checkbox's box, a radio's circle, a switch's track.</td></tr><tr><td><code>prefix</code></td><td>The wrapper of the prefix slot.</td></tr><tr><td><code>input</code></td><td>The native <code>&lt;input&gt;</code>.</td></tr><tr><td><code>suffix</code></td><td>The wrapper of the suffix slot.</td></tr><tr><td><code>help-text</code></td><td>The help text under the field.</td></tr><tr><td><code>error-text</code></td><td>The error under the field. In the page even while empty, so style it only for a field that is <code>invalid</code>.</td></tr><tr><td><code>required</code></td><td>The required-field asterisk.</td></tr></tbody></table>
 <p>States are extra names on a part while the state is on. Name both to style one state, e.g.<code>fandry-checkbox::part(control checked)</code>.</p>
-<table><thead><tr><th>State</th><th>Description</th></tr></thead><tbody><tr><td><code>disabled</code></td><td>A control, option or item that cannot be used.</td></tr><tr><td><code>invalid</code></td><td>A field that has error text.</td></tr></tbody></table>
+<table><thead><tr><th>State</th><th>Description</th></tr></thead><tbody><tr><td><code>sm</code></td><td><code>size=&quot;sm&quot;</code>.</td></tr><tr><td><code>md</code></td><td><code>size=&quot;md&quot;</code>, the default.</td></tr><tr><td><code>lg</code></td><td><code>size=&quot;lg&quot;</code>.</td></tr><tr><td><code>disabled</code></td><td>A control, option or item that cannot be used.</td></tr><tr><td><code>invalid</code></td><td>A field that has error text.</td></tr></tbody></table>
 <pre>&lt;!-- template --&gt;
 &lt;div class=&quot;brand narrow&quot;&gt;
   &lt;fandry-input label=&quot;Email&quot; type=&quot;email&quot; placeholder=&quot;you@brand.com&quot; required&gt;
@@ -270,8 +270,8 @@ Link</a></nav></main>
 <a href="https://www.youtube.com/@forcetrails">YouTube</a></footer>
 </div><!-- /prerender --><fandryui-component-doc></fandryui-component-doc></div>
     </div>
-    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/component-input/configuration/ci/-%2Fcomponents%2Finput-/s/79154c7859f2511210b34b7c39688520/config.js"></script>
+    <script type="application/javascript" src="/1/application/esm/l/en-US/ai/component-input/configuration/ci/-%2Fcomponents%2Finput-/s/90814af445adc6aa45adc25bb38f2284/config.js"></script>
 <script type="module" src="/1/bundle/esm/l/en-US/bi/0/module/mi/%40lwrjs%2Fapp-service%2Fcomponent-input%2Fmodule%2Fesm%2Fv%2F0_24_1/s/sha256-UYZf780N-CoRs07V9VhRqTSlzpQp1B9gMO9t8U84qv8/bundle_@lwrjs_app-service_component-input_module_esm.js"></script>
-<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_28_1/s/sha256-daCOa_d9D-yGQx9JJsk-UZwwsgLApSn2NNBkzbdDY6Q/bundle_fandryui_componentDoc.js" />
+<link rel="modulepreload" href="/1/bundle/esm/l/en-US/bi/0/module/mi/fandryui%2FcomponentDoc%2Fv%2F0_29_0/s/sha256-F-LCYuOh_gJFruVMd1JFVGKcUsgd46N83B0dv5H-JaA/bundle_fandryui_componentDoc.js" />
   </body>
 </html>
