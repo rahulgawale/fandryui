@@ -1,3 +1,10 @@
+## [0.33.1](https://github.com/rahulgawale/fandryui/compare/v0.33.0...v0.33.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **tabs:** follow value set from code ([#147](https://github.com/rahulgawale/fandryui/issues/147)) ([fc8e8f0](https://github.com/rahulgawale/fandryui/commit/fc8e8f082383d2e8faddfe968f4919456b7fe30a))
+
 # [0.33.0](https://github.com/rahulgawale/fandryui/compare/v0.32.0...v0.33.0) (2026-12-21)
 
 
