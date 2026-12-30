@@ -1,5 +1,6 @@
 import { track, LightningElement } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
 
 export interface FdSearchItem {
   value: string;
@@ -27,6 +28,8 @@ export interface FdSearchRenderOption {
   hasDescription: boolean;
   disabled: boolean;
   classes: string;
+  /** The option's `part`: `option` plus `selected` / `active` / `disabled`. */
+  part: string;
   ariaSelected: 'true' | 'false';
   ariaDisabled: 'true' | 'false';
   component?: typeof LightningElement;
@@ -125,6 +128,21 @@ export default class FdSearchState extends Base {
   /** Whether an item is the current value (a combobox); a command has none. */
   protected isSelected(_item: FdSearchItem): boolean {
     return false;
+  }
+
+  /**
+   * Whether an option is `aria-selected`: by default, the current value. A
+   * list with no value of its own (a command palette) overrides this to mark
+   * the active option instead -- Safari with VoiceOver reads the option that
+   * `aria-activedescendant` points at only when it is `aria-selected`.
+   */
+  protected isAriaSelected(selected: boolean, _active: boolean): boolean {
+    return selected;
+  }
+
+  /** How many results the current search has. */
+  protected get resultCount(): number {
+    return this.entries.length;
   }
 
   /** What picking an enabled item does. */
@@ -250,7 +268,7 @@ export default class FdSearchState extends Base {
       description: item.description ?? '',
       hasDescription: !!item.description,
       disabled,
-      ariaSelected: selected ? 'true' : 'false',
+      ariaSelected: this.isAriaSelected(selected, id === activeId) ? 'true' : 'false',
       ariaDisabled: disabled ? 'true' : 'false',
       component: item.component,
       resolvedComponentProps: item.componentProps ?? {},
@@ -261,7 +279,8 @@ export default class FdSearchState extends Base {
         disabled ? 'option--disabled' : ''
       ]
         .filter(Boolean)
-        .join(' ')
+        .join(' '),
+      part: partList('option', { selected, active: id === activeId, disabled })
     };
   }
 

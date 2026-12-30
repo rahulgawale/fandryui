@@ -50,6 +50,42 @@ describe('fandry-pagination', () => {
     expect(element.shadowRoot!.querySelectorAll('a').length).toBe(2);
   });
 
+  /* Safari's plain Tab skips an <a href>, so a non-link wrapper is each
+     link's tab stop, named by its link, and Enter or a click on it follows
+     the link. */
+  it('gives each link a tab stop that Safari reaches, and follows the link on Enter or a click', () => {
+    const element = createElement('fandry-pagination', { is: FdPagination });
+    element.previousHref = '/components/badge';
+    element.previousLabel = 'Badge';
+    element.nextHref = '/components/card';
+    element.nextLabel = 'Card';
+    document.body.appendChild(element);
+
+    const stops = Array.from(element.shadowRoot!.querySelectorAll('.tab-stop')) as HTMLElement[];
+    expect(stops.map((stop) => [stop.getAttribute('role'), stop.getAttribute('tabindex')])).toEqual([
+      ['link', '0'],
+      ['link', '0']
+    ]);
+    for (const stop of stops) {
+      const anchor = stop.querySelector('a')!;
+      expect(anchor.getAttribute('tabindex')).toBe('-1');
+      expect(anchor.getAttribute('aria-hidden')).toBe('true');
+      expect(stop.getAttribute('aria-labelledby')).toBe(anchor.id);
+    }
+
+    const clicked: string[] = [];
+    element.shadowRoot!.addEventListener('click', (event) => {
+      clicked.push((event.target as HTMLAnchorElement).getAttribute('href')!);
+      event.preventDefault();
+    });
+    stops[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(clicked).toEqual(['/components/card']);
+
+    // A screen reader's activation is a click on the tab stop itself.
+    stops[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(clicked).toEqual(['/components/card', '/components/badge']);
+  });
+
   describe('page mode', () => {
     const getButtons = (element: HTMLElement) =>
       Array.from(element.shadowRoot!.querySelectorAll('fandry-button')) as (HTMLElement & {
@@ -130,5 +166,65 @@ describe('fandry-pagination', () => {
 
       expect(handler).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('fandry-pagination text', () => {
+  afterEach(() => {
+    while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
+  });
+
+  it('takes its landmark name and status line from messages', () => {
+    const element = createElement('fandry-pagination', { is: FdPagination });
+    Object.assign(element, {
+      pageIndex: 1,
+      pageCount: 5,
+      messages: { label: 'Seiten', status: (page: number, count?: number) => `Seite ${page} von ${count}` }
+    });
+    document.body.appendChild(element);
+
+    expect(element.shadowRoot!.querySelector('nav')!.getAttribute('aria-label')).toBe('Seiten');
+    expect(element.shadowRoot!.querySelector('.status')!.textContent).toBe('Seite 2 von 5');
+  });
+
+  // aria-label names one instance; messages.label translates the default.
+  it('takes a custom aria-label over messages', () => {
+    const element = createElement('fandry-pagination', { is: FdPagination });
+    Object.assign(element, { pageIndex: 0, ariaLabel: 'Results pages', messages: { label: 'Seiten' } });
+    document.body.appendChild(element);
+
+    expect(element.shadowRoot!.querySelector('nav')!.getAttribute('aria-label')).toBe('Results pages');
+  });
+
+  it('keeps the default for any message it is not given, and passes an unknown total as undefined', () => {
+    const element = createElement('fandry-pagination', { is: FdPagination });
+    const status = jest.fn(() => 'custom');
+    Object.assign(element, { pageIndex: 0, messages: { status } });
+    document.body.appendChild(element);
+
+    expect(element.shadowRoot!.querySelector('nav')!.getAttribute('aria-label')).toBe('Pagination');
+    expect(status).toHaveBeenCalledWith(1, undefined);
+  });
+
+  it('makes the link-mode eyebrows slots, with the English text as fallback', () => {
+    const element = createElement('fandry-pagination', { is: FdPagination });
+    Object.assign(element, { previousHref: '#a', nextHref: '#b' });
+    document.body.appendChild(element);
+
+    const previous = element.shadowRoot!.querySelector('slot[name="previous-eyebrow"]')!;
+    const next = element.shadowRoot!.querySelector('slot[name="next-eyebrow"]')!;
+    expect(previous.textContent).toBe('← Previous');
+    expect(next.textContent).toBe('Next →');
+  });
+
+  it("makes page mode's button words slots, with the English text as fallback", () => {
+    const element = createElement('fandry-pagination', { is: FdPagination });
+    Object.assign(element, { pageIndex: 0, pageCount: 2 });
+    document.body.appendChild(element);
+
+    const previous = element.shadowRoot!.querySelector('fandry-button slot[name="previous-text"]')!;
+    const next = element.shadowRoot!.querySelector('fandry-button slot[name="next-text"]')!;
+    expect(previous.textContent).toBe('Previous');
+    expect(next.textContent).toBe('Next');
   });
 });

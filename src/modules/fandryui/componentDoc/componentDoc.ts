@@ -1,7 +1,45 @@
 import { LightningElement } from 'lwc';
-import { COMPONENTS, CATEGORY_ORDER, getComponentBySlug, getAdjacentComponents } from 'fandryui/componentsData';
+import { toAnchor } from 'fandryui/docHeading';
+import { COMPONENTS, CATEGORY_ORDER, PART_DESCRIPTIONS, STATE_DESCRIPTIONS, getComponentBySlug, getAdjacentComponents } from 'fandryui/componentsData';
+import { componentHref } from 'fandryui/componentLinks';
 
 import DemoBreadcrumb from 'fandryuidemos/demoBreadcrumb';
+import DemoButtonLoading from 'fandryuidemos/demoButtonLoading';
+import DemoAlertTheme from 'fandryuidemos/demoAlertTheme';
+import DemoAvatarTheme from 'fandryuidemos/demoAvatarTheme';
+import DemoBadgeTheme from 'fandryuidemos/demoBadgeTheme';
+import DemoBreadcrumbTheme from 'fandryuidemos/demoBreadcrumbTheme';
+import DemoButtonTheme from 'fandryuidemos/demoButtonTheme';
+import DemoCardTheme from 'fandryuidemos/demoCardTheme';
+import DemoCheckboxTheme from 'fandryuidemos/demoCheckboxTheme';
+import DemoComboboxTheme from 'fandryuidemos/demoComboboxTheme';
+import DemoCommandTheme from 'fandryuidemos/demoCommandTheme';
+import DemoDialogTheme from 'fandryuidemos/demoDialogTheme';
+import DemoDividerTheme from 'fandryuidemos/demoDividerTheme';
+import DemoHeadingTheme from 'fandryuidemos/demoHeadingTheme';
+import DemoIconTheme from 'fandryuidemos/demoIconTheme';
+import DemoInputTheme from 'fandryuidemos/demoInputTheme';
+import DemoInputError from 'fandryuidemos/demoInputError';
+import DemoInputValidation from 'fandryuidemos/demoInputValidation';
+import DemoLabelTheme from 'fandryuidemos/demoLabelTheme';
+import DemoLinkTheme from 'fandryuidemos/demoLinkTheme';
+import DemoLookupTheme from 'fandryuidemos/demoLookupTheme';
+import DemoMenuTheme from 'fandryuidemos/demoMenuTheme';
+import DemoPaginationTheme from 'fandryuidemos/demoPaginationTheme';
+import DemoPopoverTheme from 'fandryuidemos/demoPopoverTheme';
+import DemoProgressTheme from 'fandryuidemos/demoProgressTheme';
+import DemoRadioTheme from 'fandryuidemos/demoRadioTheme';
+import DemoSelectTheme from 'fandryuidemos/demoSelectTheme';
+import DemoSidebarTheme from 'fandryuidemos/demoSidebarTheme';
+import DemoSkeletonTheme from 'fandryuidemos/demoSkeletonTheme';
+import DemoSpinnerTheme from 'fandryuidemos/demoSpinnerTheme';
+import DemoLoadingOverlayTheme from 'fandryuidemos/demoLoadingOverlayTheme';
+import DemoSwitchTheme from 'fandryuidemos/demoSwitchTheme';
+import DemoTableTheme from 'fandryuidemos/demoTableTheme';
+import DemoTextTheme from 'fandryuidemos/demoTextTheme';
+import DemoTextareaTheme from 'fandryuidemos/demoTextareaTheme';
+import DemoToastTheme from 'fandryuidemos/demoToastTheme';
+import DemoTooltipTheme from 'fandryuidemos/demoTooltipTheme';
 import DemoBreadcrumbItem from 'fandryuidemos/demoBreadcrumbItem';
 import DemoCard from 'fandryuidemos/demoCard';
 import DemoDivider from 'fandryuidemos/demoDivider';
@@ -18,6 +56,8 @@ import DemoCheckbox from 'fandryuidemos/demoCheckbox';
 import DemoCombobox from 'fandryuidemos/demoCombobox';
 import DemoComboboxCustom from 'fandryuidemos/demoComboboxCustom';
 import DemoSelectCustom from 'fandryuidemos/demoSelectCustom';
+import DemoSelectLong from 'fandryuidemos/demoSelectLong';
+import DemoSelectSizes from 'fandryuidemos/demoSelectSizes';
 import DemoCommandCustom from 'fandryuidemos/demoCommandCustom';
 import CustomSearch from 'fandryuidemos/customSearch';
 import DemoCommand from 'fandryuidemos/demoCommand';
@@ -28,7 +68,21 @@ import DemoLookupMultiple from 'fandryuidemos/demoLookupMultiple';
 import DemoLookupValue from 'fandryuidemos/demoLookupValue';
 import DemoRadio from 'fandryuidemos/demoRadio';
 import DemoRadioGroup from 'fandryuidemos/demoRadioGroup';
+import DemoCheckboxList from 'fandryuidemos/demoCheckboxList';
+import DemoButtonGroup from 'fandryuidemos/demoButtonGroup';
+import DemoButtonGroupTheme from 'fandryuidemos/demoButtonGroupTheme';
+import DemoToggleGroup from 'fandryuidemos/demoToggleGroup';
+import DemoToggleButton from 'fandryuidemos/demoToggleButton';
+import DemoToggleButtonTheme from 'fandryuidemos/demoToggleButtonTheme';
+import DemoToggleGroupTheme from 'fandryuidemos/demoToggleGroupTheme';
+import DemoTabsTheme from 'fandryuidemos/demoTabsTheme';
+import DemoTabs from 'fandryuidemos/demoTabs';
+import DemoTab from 'fandryuidemos/demoTab';
+import DemoTabPanel from 'fandryuidemos/demoTabPanel';
 import DemoSelect from 'fandryuidemos/demoSelect';
+import DemoMultiSelect from 'fandryuidemos/demoMultiSelect';
+import DemoMultiSelectSlots from 'fandryuidemos/demoMultiSelectSlots';
+import DemoMultiSelectTheme from 'fandryuidemos/demoMultiSelectTheme';
 import DemoSwitch from 'fandryuidemos/demoSwitch';
 import DemoTextarea from 'fandryuidemos/demoTextarea';
 import DemoAlert from 'fandryuidemos/demoAlert';
@@ -36,6 +90,10 @@ import DemoBadge from 'fandryuidemos/demoBadge';
 import DemoProgress from 'fandryuidemos/demoProgress';
 import DemoSkeleton from 'fandryuidemos/demoSkeleton';
 import DemoSpinner from 'fandryuidemos/demoSpinner';
+import DemoLoadingOverlay from 'fandryuidemos/demoLoadingOverlay';
+import DemoLoadingOverlayContained from 'fandryuidemos/demoLoadingOverlayContained';
+import DemoLoadingOverlayCustom from 'fandryuidemos/demoLoadingOverlayCustom';
+import DemoSpinnerLabel from 'fandryuidemos/demoSpinnerLabel';
 import DemoToast from 'fandryuidemos/demoToast';
 import DemoToastViewport from 'fandryuidemos/demoToastViewport';
 import DemoTooltip from 'fandryuidemos/demoTooltip';
@@ -52,6 +110,12 @@ import DemoTable from 'fandryuidemos/demoTable';
 const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   breadcrumb: DemoBreadcrumb,
   'breadcrumb-item': DemoBreadcrumbItem,
+  'button-group': DemoButtonGroup,
+  'toggle-group': DemoToggleGroup,
+  'toggle-button': DemoToggleButton,
+  tabs: DemoTabs,
+  tab: DemoTab,
+  'tab-panel': DemoTabPanel,
   card: DemoCard,
   divider: DemoDivider,
   pagination: DemoPagination,
@@ -67,6 +131,8 @@ const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   combobox: DemoCombobox,
   'combobox-custom': DemoComboboxCustom,
   'select-custom': DemoSelectCustom,
+  'select-long': DemoSelectLong,
+  'select-sizes': DemoSelectSizes,
   'command-custom': DemoCommandCustom,
   'search-custom': CustomSearch,
   command: DemoCommand,
@@ -78,6 +144,7 @@ const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   radio: DemoRadio,
   'radio-group': DemoRadioGroup,
   select: DemoSelect,
+  'multi-select': DemoMultiSelect,
   switch: DemoSwitch,
   textarea: DemoTextarea,
   alert: DemoAlert,
@@ -85,6 +152,10 @@ const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   progress: DemoProgress,
   skeleton: DemoSkeleton,
   spinner: DemoSpinner,
+  'loading-overlay': DemoLoadingOverlay,
+  'loading-overlay-contained': DemoLoadingOverlayContained,
+  'loading-overlay-custom': DemoLoadingOverlayCustom,
+  'spinner-label': DemoSpinnerLabel,
   toast: DemoToast,
   'toast-viewport': DemoToastViewport,
   tooltip: DemoTooltip,
@@ -93,7 +164,50 @@ const DEMO_COMPONENTS: Record<string, typeof LightningElement> = {
   menu: DemoMenu,
   'menu-item': DemoMenuItem,
   popover: DemoPopover,
-  table: DemoTable
+  table: DemoTable,
+  'button-loading': DemoButtonLoading,
+  'alert-theme': DemoAlertTheme,
+  'avatar-theme': DemoAvatarTheme,
+  'badge-theme': DemoBadgeTheme,
+  'breadcrumb-theme': DemoBreadcrumbTheme,
+  'button-theme': DemoButtonTheme,
+  'card-theme': DemoCardTheme,
+  'checkbox-theme': DemoCheckboxTheme,
+  'checkbox-list': DemoCheckboxList,
+  'combobox-theme': DemoComboboxTheme,
+  'command-theme': DemoCommandTheme,
+  'dialog-theme': DemoDialogTheme,
+  'divider-theme': DemoDividerTheme,
+  'heading-theme': DemoHeadingTheme,
+  'icon-theme': DemoIconTheme,
+  'input-theme': DemoInputTheme,
+  'input-error': DemoInputError,
+  'input-validation': DemoInputValidation,
+  'label-theme': DemoLabelTheme,
+  'link-theme': DemoLinkTheme,
+  'loading-overlay-theme': DemoLoadingOverlayTheme,
+  'lookup-theme': DemoLookupTheme,
+  'menu-theme': DemoMenuTheme,
+  'pagination-theme': DemoPaginationTheme,
+  'popover-theme': DemoPopoverTheme,
+  'progress-theme': DemoProgressTheme,
+  'radio-theme': DemoRadioTheme,
+  'select-theme': DemoSelectTheme,
+  'multi-select-theme': DemoMultiSelectTheme,
+  'multi-select-slots': DemoMultiSelectSlots,
+  'sidebar-theme': DemoSidebarTheme,
+  'tabs-theme': DemoTabsTheme,
+  'button-group-theme': DemoButtonGroupTheme,
+  'toggle-button-theme': DemoToggleButtonTheme,
+  'toggle-group-theme': DemoToggleGroupTheme,
+  'skeleton-theme': DemoSkeletonTheme,
+  'spinner-theme': DemoSpinnerTheme,
+  'switch-theme': DemoSwitchTheme,
+  'table-theme': DemoTableTheme,
+  'text-theme': DemoTextTheme,
+  'textarea-theme': DemoTextareaTheme,
+  'toast-theme': DemoToastTheme,
+  'tooltip-theme': DemoTooltipTheme
 };
 
 export default class ComponentDoc extends LightningElement {
@@ -121,12 +235,63 @@ export default class ComponentDoc extends LightningElement {
   get extraExamples() {
     return (this.entry?.examples ?? []).map((example) => ({
       ...example,
+      heading: `Example: ${example.title}`,
+      anchor: toAnchor(example.title),
       demoComponent: DEMO_COMPONENTS[example.demo]
     }));
   }
 
+  // Explanations shown in an info alert under the main code block (see
+  // ComponentNote), with a key for each paragraph.
+  get notes() {
+    return (this.entry?.notes ?? []).map((note) => ({
+      title: note.title,
+      paragraphs: note.paragraphs.map((text, index) => ({ key: `${note.title}-${index}`, text }))
+    }));
+  }
+
+  // Mirrors the section headings in the template, in order.
+  get tocItems() {
+    return [
+      { anchor: 'example', text: 'Example' },
+      ...(this.customizeDemo ? [{ anchor: 'customize', text: 'Custom colors and parts' }] : []),
+      { anchor: 'props', text: 'Props' },
+      ...(this.hasParts ? [{ anchor: 'parts', text: 'Parts' }] : []),
+      { anchor: 'code', text: 'Code' },
+      ...this.extraExamples.map((example) => ({ anchor: example.anchor, text: example.title }))
+    ];
+  }
+
   get hasProps(): boolean {
     return !!this.entry?.props?.length;
+  }
+
+  get parts(): Array<{ name: string; description: string }> {
+    return (this.entry?.parts ?? []).map((name) => ({ name, description: PART_DESCRIPTIONS[name] ?? '' }));
+  }
+
+  get hasParts(): boolean {
+    return this.parts.length > 0;
+  }
+
+  get states(): Array<{ name: string; description: string }> {
+    return (this.entry?.states ?? []).map((name) => ({ name, description: STATE_DESCRIPTIONS[name] ?? '' }));
+  }
+
+  get hasStates(): boolean {
+    return this.states.length > 0;
+  }
+
+  /* The themed demo sits right under the default one, so the two can be
+     compared; its code goes in the Parts section, where the parts it uses
+     are listed. */
+  get customizeDemo(): typeof LightningElement | undefined {
+    const demo = this.entry?.customize?.demo;
+    return demo ? DEMO_COMPONENTS[demo] : undefined;
+  }
+
+  get customizeCode(): string {
+    return this.entry?.customize?.code ?? '';
   }
 
   get sidebarGroups() {
@@ -135,7 +300,7 @@ export default class ComponentDoc extends LightningElement {
       items: COMPONENTS.filter((component) => component.category === category).map((component) => ({
         slug: component.slug,
         name: component.name,
-        href: `/components/${component.slug}`,
+        href: componentHref(component.slug),
         active: component.slug === this.slug
       }))
     }));
@@ -147,7 +312,7 @@ export default class ComponentDoc extends LightningElement {
 
   get previousHref(): string {
     const previous = this.adjacent.previous;
-    return previous ? `/components/${previous.slug}` : '';
+    return previous ? componentHref(previous.slug) : '';
   }
 
   get previousLabel(): string {
@@ -156,7 +321,7 @@ export default class ComponentDoc extends LightningElement {
 
   get nextHref(): string {
     const next = this.adjacent.next;
-    return next ? `/components/${next.slug}` : '';
+    return next ? componentHref(next.slug) : '';
   }
 
   get nextLabel(): string {

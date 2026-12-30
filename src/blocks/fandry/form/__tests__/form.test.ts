@@ -37,7 +37,9 @@ const fieldHost = (el: HTMLElement, name: string) =>
   el.shadowRoot!.querySelector(`fandry-form-field[data-name="${name}"]`) as HTMLElement;
 const inner = (el: HTMLElement, name: string) => fieldHost(el, name).shadowRoot!;
 const control = (el: HTMLElement, name: string) => inner(el, name).querySelector('.control') as HTMLElement | null;
-const errorText = (el: HTMLElement, name: string) => inner(el, name).querySelector('.error')?.textContent?.trim() ?? '';
+// Shown by the control itself where it has a place for one, else by the field.
+const errorText = (el: HTMLElement, name: string) =>
+  (control(el, name) as any)?.errorText || (inner(el, name).querySelector('.error')?.textContent?.trim() ?? '');
 const status = (el: HTMLElement) => el.shadowRoot!.querySelector('fandry-alert');
 const button = (el: HTMLElement, label: string) =>
   Array.from(el.shadowRoot!.querySelectorAll('.actions fandry-button')).find((b) =>
@@ -53,6 +55,13 @@ function edit(el: HTMLElement, name: string, value: unknown) {
 
 const leave = (el: HTMLElement, name: string) =>
   control(el, name)!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+
+// Blurs whatever has focus, through every shadow root, leaving it on the page.
+function blurAll() {
+  let active = document.activeElement as HTMLElement | null;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement as HTMLElement;
+  active?.blur();
+}
 
 afterEach(() => {
   while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
@@ -360,7 +369,7 @@ describe('fandry-form', () => {
       expect((control(el, 'name') as any).value).toBe('Acme Inc');
     });
 
-    it('disables the fields and the actions while the hook runs, and ignores a second save', async () => {
+    it('disables the fields and Cancel while the hook runs, and ignores a second save', async () => {
       let finish: () => void = () => {};
       const saveValues = jest.fn(() => new Promise<void>((resolve) => (finish = resolve)));
       const el = mount({ saveValues });
@@ -372,13 +381,34 @@ describe('fandry-form', () => {
 
       expect((control(el, 'name') as any).disabled).toBe(true);
       expect((button(el, 'Cancel') as any).disabled).toBe(true);
-      button(el, 'Save')!.click();
+      button(el, 'Saving…')!.click();
       await settle();
       expect(saveValues).toHaveBeenCalledTimes(1);
 
       finish();
       await settle();
       expect((control(el, 'name') as any).disabled).toBe(false);
+    });
+
+    it('keeps Save focusable while saving: aria-disabled and "Saving…", not disabled', async () => {
+      let finish: () => void = () => {};
+      const saveValues = jest.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+      const el = mount({ saveValues });
+      await settle();
+
+      edit(el, 'name', 'Acme Inc');
+      button(el, 'Save')!.click();
+      await settle();
+
+      const saving = button(el, 'Saving…') as any;
+      expect(saving.disabled).toBe(false);
+      expect(saving.elementProps).toEqual({ tabIndex: 0, ariaDisabled: 'true' });
+      expect(saving.shadowRoot.querySelector('button').getAttribute('part')).toBe('base default disabled');
+      expect(saving.querySelector('fandry-spinner').getAttribute('aria-hidden')).toBe('true');
+
+      finish();
+      await settle();
+      expect((button(el, 'Save') as any).elementProps).toEqual({ tabIndex: 0, ariaDisabled: null });
     });
 
     it('saves on Enter in a text field', async () => {
@@ -583,11 +613,239 @@ describe('fandry-form', () => {
       expect(el.mode).toBe('read');
     });
 
+    /* Read mode removes Save and Cancel; focus on either would otherwise fall
+       to the page. */
+    it('moves focus to Edit when Save or Cancel returns the form to read mode', async () => {
+      const saveValues = jest.fn(async () => undefined);
+      const el = mount({ mode: 'read', saveValues });
+      await settle();
+
+      button(el, 'Edit')!.click();
+      await settle();
+      edit(el, 'name', 'Acme Inc');
+      button(el, 'Save')!.focus();
+      button(el, 'Save')!.click();
+      await settle();
+      expect(el.mode).toBe('read');
+      expect(el.shadowRoot!.activeElement).toBe(button(el, 'Edit'));
+
+      button(el, 'Edit')!.click();
+      await settle();
+      button(el, 'Cancel')!.focus();
+      button(el, 'Cancel')!.click();
+      await settle();
+      expect(el.shadowRoot!.activeElement).toBe(button(el, 'Edit'));
+    });
+
+    /* Safari doesn't focus a button when it's clicked: focus is on the page,
+       not on Save or Cancel, when the click lands. */
+    it('moves focus to Edit after a click that leaves focus on the page (Safari)', async () => {
+      const el = mount({ mode: 'read', saveValues: jest.fn(async () => undefined) });
+      await settle();
+
+      button(el, 'Edit')!.click();
+      await settle();
+      edit(el, 'name', 'Acme Inc');
+      blurAll();
+      button(el, 'Save')!.click();
+      await settle();
+      expect(el.shadowRoot!.activeElement).toBe(button(el, 'Edit'));
+
+      button(el, 'Edit')!.click();
+      await settle();
+      blurAll();
+      button(el, 'Cancel')!.click();
+      await settle();
+      expect(el.shadowRoot!.activeElement).toBe(button(el, 'Edit'));
+    });
+
+    it('does not take focus when it is saved from outside', async () => {
+      const el = mount({ mode: 'read' });
+      await settle();
+
+      el.edit();
+      await settle();
+      edit(el, 'name', 'Acme Inc');
+      const outside = document.createElement('button');
+      document.body.appendChild(outside);
+      outside.focus();
+      el.save();
+      await settle();
+
+      expect(el.mode).toBe('read');
+      expect(document.activeElement).toBe(outside);
+    });
+
     it('shows no validation errors while reading', async () => {
       const el = mount({ mode: 'read', values: {} });
       await settle();
 
       expect(inner(el, 'name').querySelector('.error')).toBeNull();
+    });
+  });
+
+  describe('changed fields', () => {
+    const revert = (el: HTMLElement, name: string) => inner(el, name).querySelector('.revert') as HTMLElement | null;
+    const isChanged = (el: HTMLElement, name: string) =>
+      inner(el, name).querySelector('[part~="base"]')!.getAttribute('part') === 'base changed';
+    const resetDisabled = (el: HTMLElement) =>
+      button(el, 'Reset')!.shadowRoot!.querySelector('button')!.getAttribute('aria-disabled') === 'true';
+
+    it('marks only the fields whose value differs from the saved one', async () => {
+      const el = mount();
+      await settle();
+      expect(isChanged(el, 'name')).toBe(false);
+      expect(revert(el, 'name')).toBeNull();
+
+      edit(el, 'name', 'Acme Inc');
+      edit(el, 'newsletter', true);
+      await settle();
+
+      expect(isChanged(el, 'name')).toBe(true);
+      expect(isChanged(el, 'newsletter')).toBe(true);
+      expect(isChanged(el, 'email')).toBe(false);
+      expect(revert(el, 'name')).not.toBeNull();
+    });
+
+    it('does not mark a value that was typed back, in whatever shape', async () => {
+      const el = mount();
+      await settle();
+
+      edit(el, 'seats', '12');
+      await settle();
+      expect(isChanged(el, 'seats')).toBe(true);
+
+      // The saved value is the number 10; the input reports a string.
+      edit(el, 'seats', '10');
+      await settle();
+      expect(isChanged(el, 'seats')).toBe(false);
+    });
+
+    it('lets a site style a changed field and its Revert button from outside', async () => {
+      const el = mount();
+      await settle();
+
+      expect(fieldHost(el, 'name').getAttribute('exportparts')).toBe('base: field, changed, revert');
+    });
+
+    it('reverts one field: its saved value, no error, and the others as they were', async () => {
+      const el = mount();
+      const change = jest.fn();
+      el.addEventListener('change', change);
+      await settle();
+
+      edit(el, 'name', '');
+      leave(el, 'name');
+      edit(el, 'email', 'new@acme.test');
+      await settle();
+      expect(errorText(el, 'name')).toBe('Name is required.');
+
+      revert(el, 'name')!.click();
+      await settle();
+
+      expect((control(el, 'name') as any).value).toBe('Acme');
+      expect(errorText(el, 'name')).toBe('');
+      expect(isChanged(el, 'name')).toBe(false);
+      expect((control(el, 'email') as any).value).toBe('new@acme.test');
+      expect(change.mock.calls.at(-1)![0].detail).toEqual({
+        name: 'name',
+        value: 'Acme',
+        values: { ...VALUES, email: 'new@acme.test' }
+      });
+    });
+
+    it('moves focus to the control when Revert goes away', async () => {
+      const el = mount();
+      await settle();
+
+      edit(el, 'name', 'Acme Inc');
+      await settle();
+      revert(el, 'name')!.focus();
+      revert(el, 'name')!.click();
+      await settle();
+
+      const input = control(el, 'name')!.shadowRoot!;
+      expect(revert(el, 'name')).toBeNull();
+      expect(input.activeElement).toBe(input.querySelector('input'));
+    });
+
+    it('names each Revert button after its field', async () => {
+      const el = mount({ messages: { revert: (label: string) => `${label} zurücksetzen` } });
+      await settle();
+
+      edit(el, 'name', 'Acme Inc');
+      await settle();
+
+      const native = revert(el, 'name')!.shadowRoot!.querySelector('button')!;
+      expect(native.getAttribute('aria-label')).toBe('Name zurücksetzen');
+      expect(native.title).toBe('Name zurücksetzen');
+    });
+
+    it('resets every field, says so, and stays in edit mode', async () => {
+      const el = mount({ mode: 'read' });
+      const reset = jest.fn();
+      const cancel = jest.fn();
+      el.addEventListener('reset', reset);
+      el.addEventListener('cancel', cancel);
+      await settle();
+
+      button(el, 'Edit')!.click();
+      await settle();
+      edit(el, 'name', '');
+      leave(el, 'name');
+      edit(el, 'plan', 'free');
+      await settle();
+
+      button(el, 'Reset')!.click();
+      await settle();
+
+      expect(reset).toHaveBeenCalledTimes(1);
+      expect(cancel).not.toHaveBeenCalled();
+      expect(el.mode).toBe('edit');
+      expect((control(el, 'name') as any).value).toBe('Acme');
+      expect((control(el, 'plan') as any).value).toBe('team');
+      expect(errorText(el, 'name')).toBe('');
+    });
+
+    it('keeps Reset focusable but off while there is nothing to reset', async () => {
+      const el = mount();
+      const reset = jest.fn();
+      el.addEventListener('reset', reset);
+      await settle();
+      expect(resetDisabled(el)).toBe(true);
+
+      button(el, 'Reset')!.shadowRoot!.querySelector('button')!.click();
+      expect(reset).not.toHaveBeenCalled();
+
+      edit(el, 'name', 'Acme Inc');
+      await settle();
+      expect(resetDisabled(el)).toBe(false);
+
+      button(el, 'Reset')!.focus();
+      button(el, 'Reset')!.click();
+      await settle();
+      expect(resetDisabled(el)).toBe(true);
+      expect(el.shadowRoot!.activeElement).toBe(button(el, 'Reset'));
+    });
+
+    it('can be reset from outside, and not while reading', async () => {
+      const el = mount({ mode: 'read' });
+      const reset = jest.fn();
+      el.addEventListener('reset', reset);
+      await settle();
+
+      el.reset();
+      expect(reset).not.toHaveBeenCalled();
+      expect(button(el, 'Reset')).toBeUndefined();
+
+      el.edit();
+      await settle();
+      edit(el, 'name', 'Acme Inc');
+      el.reset();
+      await settle();
+
+      expect(reset).toHaveBeenCalledTimes(1);
+      expect((control(el, 'name') as any).value).toBe('Acme');
     });
   });
 
@@ -599,5 +857,172 @@ describe('fandry-form', () => {
       const slot = el.shadowRoot!.querySelector('slot[name="actions"]')!;
       expect(slot.querySelector('fandry-button')).not.toBeNull();
     });
+  });
+});
+
+describe('fandry-form text', () => {
+  it('takes its buttons, statuses and yes/no from messages', async () => {
+    const el = mount({
+      mode: 'read',
+      messages: { edit: 'Bearbeiten', save: 'Speichern', cancel: 'Abbrechen', noChanges: 'Keine Änderungen.', no: 'Nein' }
+    });
+    await settle();
+
+    expect(button(el, 'Bearbeiten')).toBeDefined();
+    expect(inner(el, 'newsletter').textContent).toContain('Nein');
+
+    button(el, 'Bearbeiten')!.click();
+    await settle();
+    expect(button(el, 'Speichern')).toBeDefined();
+    expect(button(el, 'Abbrechen')).toBeDefined();
+
+    button(el, 'Speichern')!.click();
+    await settle();
+    expect(status(el)!.textContent).toBe('Keine Änderungen.');
+  });
+
+  it('builds the required message from the field label', async () => {
+    const el = mount({ messages: { required: (label: string) => `${label} fehlt.` } });
+    await settle();
+
+    edit(el, 'name', '');
+    leave(el, 'name');
+    await settle();
+
+    expect(errorText(el, 'name')).toBe('Name fehlt.');
+  });
+
+  describe('lists of values', () => {
+    const COLORS = [
+      { label: 'Red', value: 'red' },
+      { label: 'Green', value: 'green' }
+    ];
+    const LIST_FIELDS = [{ name: 'colors', label: 'Colors', type: 'checkboxes', options: COLORS, required: true }];
+    const isChanged = (el: HTMLElement) =>
+      inner(el, 'colors').querySelector('[part~="base"]')!.getAttribute('part') === 'base changed';
+    // The way the user does it: one box at a time.
+    const toggle = (el: HTMLElement, value: string, on: boolean) =>
+      inner(el, 'colors')
+        .querySelector(`fandry-checkbox[data-value="${value}"]`)!
+        .dispatchEvent(new CustomEvent('change', { detail: on, bubbles: true }));
+
+    it('is changed by a different list, and not by the same one put back', async () => {
+      const el = mount({ fields: LIST_FIELDS, values: { colors: ['red', 'green'] } });
+      await settle();
+
+      toggle(el, 'red', false);
+      await settle();
+      expect(isChanged(el)).toBe(true);
+
+      toggle(el, 'red', true);
+      await settle();
+      expect(isChanged(el)).toBe(false);
+    });
+
+    it('treats an empty list as missing when required', async () => {
+      const el = mount({ fields: LIST_FIELDS, values: { colors: ['red'] } });
+      await settle();
+
+      toggle(el, 'red', false);
+      inner(el, 'colors').querySelector('.field')!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+      await settle();
+
+      expect(errorText(el, 'colors')).toBe('Colors is required.');
+    });
+  });
+});
+
+describe('fandry-form and the browser\'s rules', () => {
+  // What the control itself shows, the browser's message included.
+  const shown = (el: HTMLElement, name: string) => control(el, name)!.shadowRoot!.querySelector('.error-text')!.textContent;
+  const native = (el: HTMLElement, name: string) => control(el, name)!.shadowRoot!.querySelector('input')!;
+  const blurNative = (el: HTMLElement, name: string) => native(el, name).dispatchEvent(new CustomEvent('blur'));
+  const REQUIRED = [
+    { name: 'name', label: 'Name', required: true },
+    { name: 'terms', label: 'Terms', type: 'checkbox', required: true }
+  ];
+
+  it('shows no error after Reset', async () => {
+    const el = mount({ fields: REQUIRED, values: {} });
+    await settle();
+    await el.save();
+    await settle();
+    expect(shown(el, 'name')).not.toBe('');
+    expect(shown(el, 'terms')).not.toBe('');
+
+    el.reset();
+    await settle();
+    expect(shown(el, 'name')).toBe('');
+    expect(shown(el, 'terms')).toBe('');
+  });
+
+  it('shows no error on a form cleared after a save', async () => {
+    const el = mount({ fields: REQUIRED, values: { name: 'Acme', terms: true } });
+    await settle();
+    blurNative(el, 'name');
+    await el.save();
+    el.values = {};
+    await settle();
+
+    expect(shown(el, 'name')).toBe('');
+    expect(shown(el, 'terms')).toBe('');
+  });
+
+  it('shows no error on a reverted field', async () => {
+    const el = mount({ fields: REQUIRED, values: { name: '' } });
+    edit(el, 'name', 'x');
+    blurNative(el, 'name');
+    await settle();
+    fieldHost(el, 'name').dispatchEvent(new CustomEvent('revert', { bubbles: true }));
+    await settle();
+
+    expect(shown(el, 'name')).toBe('');
+  });
+
+  it('saves a decimal number, unless the field sets its own step', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const field = { name: 'amount', label: 'Amount', type: 'number' };
+    const el = mount({ fields: [field], values: { amount: 12.5 }, saveValues });
+    await settle();
+    await el.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+
+    const whole = mount({ fields: [{ ...field, elementProps: { step: '1' } }], values: { amount: 12.5 }, saveValues });
+    await settle();
+    await whole.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves past a readonly control the browser would reject', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const fields = [{ name: 'code', label: 'Code', elementProps: { readOnly: true, pattern: '[0-9]+' } }];
+    const el = mount({ fields, values: { code: 'abc' }, saveValues });
+    await settle();
+    await el.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+  });
+
+  it('checks values set just before save()', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const el = mount({ fields: [REQUIRED[0]], values: {}, saveValues });
+    await settle();
+    el.values = { name: 'now' };
+    await el.save();
+    expect(saveValues).toHaveBeenCalledTimes(1);
+  });
+
+  it('still blocks what the browser rejects, and saves once when pressed twice', async () => {
+    const saveValues = jest.fn(async () => undefined);
+    const fields = [{ name: 'code', label: 'Code', elementProps: { pattern: '[0-9]+' } }];
+    const el = mount({ fields, values: { code: 'abc' }, saveValues });
+    await settle();
+    await el.save();
+    expect(saveValues).not.toHaveBeenCalled();
+
+    el.values = { code: '12' };
+    void el.save();
+    void el.save();
+    await settle();
+    expect(saveValues).toHaveBeenCalledTimes(1);
   });
 });

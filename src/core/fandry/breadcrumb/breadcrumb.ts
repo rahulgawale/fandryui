@@ -1,38 +1,28 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
 
-interface FdBreadcrumbItemElement extends HTMLElement {
-  first: boolean;
+/** Text the breadcrumb announces that isn't markup; see `messages`. */
+export interface FdBreadcrumbMessages {
+  /** The navigation landmark's accessible name. */
+  label: string;
 }
+
+export const DEFAULT_BREADCRUMB_MESSAGES: FdBreadcrumbMessages = {
+  label: 'Breadcrumb'
+};
 
 // A nav landmark wrapping an <ol> of fandry-breadcrumb-item crumbs -- the
 // same "parent owns list semantics, child owns item semantics" split
 // fandry-sidebar/fandry-sidebar-item and fandry-menu/fandry-menu-item already
 // use.
 export default class Breadcrumb extends Base {
-  @api ariaLabel = 'Breadcrumb';
+  /** Replaces any of DEFAULT_BREADCRUMB_MESSAGES, e.g. to translate them. */
+  @api messages: Partial<FdBreadcrumbMessages> = {};
 
-  // Tells each slotted fandry-breadcrumb-item whether it's the first crumb
-  // in the trail, so it can hide its own leading separator -- the same
-  // "parent walks its slotted children and drives a plain @api prop on
-  // each" pattern fandry-menu uses for roving tabindex (see menu.ts's
-  // updateRovingTabIndex). Driven by both renderedCallback *and*
-  // slotchange for the same reason fandry-menu's is: slotchange doesn't
-  // fire under this project's jsdom test environment, renderedCallback
-  // covers that; slotchange is the real, standards-based signal in an
-  // actual browser.
-  renderedCallback() {
-    this.updateItemPositions();
-  }
+  /** This instance's name, as `aria-label` on any element. Wins over `messages.label`. */
+  @api ariaLabel = '';
 
-  handleSlotChange = () => {
-    this.updateItemPositions();
-  };
-
-  private updateItemPositions() {
-    const items = Array.from(this.querySelectorAll('fandry-breadcrumb-item')) as FdBreadcrumbItemElement[];
-    items.forEach((item, index) => {
-      item.first = index === 0;
-    });
+  get navLabel(): string {
+    return this.ariaLabel || { ...DEFAULT_BREADCRUMB_MESSAGES, ...this.messages }.label;
   }
 }

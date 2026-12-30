@@ -1,18 +1,18 @@
 <template>
-  <li class="item">
-    <template if:false={first}>
-      <span class="separator" aria-hidden="true">/</span>
-    </template>
+  <li class="item" part="base">
+    <span class="separator" part="separator" aria-hidden="true">/</span>
     <span
       class="tab-stop"
       role={linkRole}
       tabindex={tabStopIndex}
       aria-labelledby={labelledBy}
       onkeydown={handleKeydown}
+      onclick={handleClick}
     >
       <a
         id="anchor"
         class="link"
+        part={linkPart}
         href={computedHref}
         aria-current={ariaCurrent}
         aria-hidden={anchorAriaHidden}
