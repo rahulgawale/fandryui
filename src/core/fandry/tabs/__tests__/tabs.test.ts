@@ -49,6 +49,23 @@ describe('fandry-tabs', () => {
     expect(panel(0).hidden).toBe(true);
   });
 
+  it('follows value set from code after the first render, without a change event', async () => {
+    const { harness, button, panel } = await setup({ value: 'a' });
+    const selected = () => [0, 1, 2].filter((i) => button(i).getAttribute('aria-selected') === 'true');
+
+    harness.value = 'c';
+    await flush();
+    expect(selected()).toEqual([2]);
+    expect([0, 1, 2].map((i) => panel(i).hidden)).toEqual([true, true, false]);
+    expect([0, 1, 2].map((i) => button(i).tabIndex)).toEqual([-1, -1, 0]);
+
+    // Matching no tab is the first enabled one, as on the first render.
+    harness.value = 'nope';
+    await flush();
+    expect(selected()).toEqual([0]);
+    expect((harness as any).changed).toEqual([]);
+  });
+
   it('keeps every panel in the DOM (hidden, not removed)', async () => {
     const { panels } = await setup();
     expect(panels).toHaveLength(3);

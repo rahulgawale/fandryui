@@ -22,7 +22,19 @@ export default class FdTabs extends Base {
   /* The selected tab's `value`. Like a native control, it updates as the user
      picks a tab and `change` reports it. Unset, or matching no tab, the
      first enabled tab is selected. */
-  @api value = '';
+  @api
+  get value(): string {
+    return this._value;
+  }
+
+  /* A setter, not a field: the template doesn't read `value`, so setting it
+     from code would not render, and the old tab would stay selected. */
+  set value(value: string) {
+    this._value = value;
+    this.sync();
+  }
+
+  private _value = '';
 
   /** Names the tab list (aria-label). */
   @api ariaLabel = '';
@@ -65,7 +77,7 @@ export default class FdTabs extends Base {
   /* What each slot holds, not a querySelectorAll: a fandry-tabs inside a
      panel then never sees the inner tabs as its own. */
   private assigned<T extends HTMLElement>(slotName: string, tag: string): T[] {
-    const slot = this.template.querySelector(slotName ? `slot[name="${slotName}"]` : 'slot:not([name])') as HTMLSlotElement | null;
+    const slot = this.template?.querySelector(slotName ? `slot[name="${slotName}"]` : 'slot:not([name])') as HTMLSlotElement | null;
     return (slot?.assignedElements() ?? []).filter((el) => el.localName === tag) as T[];
   }
 
@@ -108,7 +120,6 @@ export default class FdTabs extends Base {
   private select(tab: FdTabElement) {
     if (tab.disabled || tab === this.selectedTab()) return;
     this.value = tab.value;
-    this.sync();
     this.dispatchEvent(new CustomEvent('change', { detail: { value: tab.value }, bubbles: true }));
   }
 
