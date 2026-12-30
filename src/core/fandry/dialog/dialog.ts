@@ -4,6 +4,8 @@ import { exitFinished } from 'fandry/motion';
 
 export default class Dialog extends Base {
   @api label = '';
+  /** The accessible name, as `aria-label` on any element. Wins over `label`. */
+  @api ariaLabel = '';
 
   private _open = false;
 
@@ -33,11 +35,19 @@ export default class Dialog extends Base {
       this.isMounted = true;
     }
 
+    // A server render (SSR) only needs the open markup; the browser sets
+    // `open` again and locks scrolling and moves focus then.
+    if (typeof document === 'undefined') {
+      return;
+    }
+
     if (!wasOpen && value) {
       this.previouslyFocused = this.findActiveElement();
       this.lockBodyScroll();
       this.focusPending = true;
     } else if (wasOpen && !value) {
+      // Out of the top layer now, so the page is no longer inert and can take focus back.
+      this.nativeDialog?.close?.();
       this.unlockBodyScroll();
       this.previouslyFocused?.focus();
       this.previouslyFocused = null;
@@ -45,6 +55,10 @@ export default class Dialog extends Base {
   }
 
   connectedCallback() {
+    // Rendered on a server (SSR): there is no document yet, and the browser runs this again.
+    if (typeof document === 'undefined') {
+      return;
+    }
     document.addEventListener('keydown', this.handleDocumentKeydown);
   }
 
@@ -60,8 +74,26 @@ export default class Dialog extends Base {
     }
   }
 
+  get accessibleLabel(): string {
+    return this.ariaLabel || this.label;
+  }
+
   get backdropClasses(): string {
     return this.open ? 'backdrop' : 'backdrop backdrop--closing';
+  }
+
+  /* Like a native <dialog>: slotted content marked `autofocus` takes focus
+     once the panel has it. Its own focus() reaches the real control inside a
+     fandry-* field. Nothing is guessed when no element is marked. */
+  private focusAutofocusContent() {
+    const slot = this.template.querySelector('slot');
+    for (const node of slot?.assignedElements({ flatten: true }) ?? []) {
+      const target = node.hasAttribute('autofocus') ? node : node.querySelector('[autofocus]');
+      if (target) {
+        (target as HTMLElement).focus();
+        return;
+      }
+    }
   }
 
   // A closing dialog must not take focus or clicks while it fades -- body
@@ -72,16 +104,26 @@ export default class Dialog extends Base {
     return this.open ? undefined : '';
   }
 
+  // Until the first render, and after the dialog unmounts, there is none.
+  private get nativeDialog(): HTMLDialogElement | undefined {
+    return this.refs?.dialog as HTMLDialogElement | undefined;
+  }
+
   renderedCallback() {
+    const dialog = this.nativeDialog;
+    // showModal() needs the element in the page, so it waits for the render. jsdom has none.
+    if (this.open && dialog && !dialog.open) {
+      dialog.showModal?.();
+    }
+
     if (this.focusPending && this.open) {
       this.focusPending = false;
-      const panel = this.template.querySelector('.panel') as HTMLElement | null;
-      panel?.focus();
+      (this.refs?.panel as HTMLElement | undefined)?.focus();
+      this.focusAutofocusContent();
     }
 
     if (!this.open && this.isMounted) {
-      const backdrop = this.template.querySelector('.backdrop');
-      exitFinished(backdrop).then(() => {
+      exitFinished(this.nativeDialog).then(() => {
         // Reopened while it was exiting -- the dialog is live again.
         if (!this.open) {
           this.isMounted = false;
@@ -102,26 +144,29 @@ export default class Dialog extends Base {
     }
   };
 
-  // No Tab-cycle focus trap: confirmed live that a light-DOM
-  // `querySelectorAll('button, a[href], ...')`-style enumeration of
-  // "focusable descendants" is broken for the realistic content this
-  // dialog actually holds -- every fandry-* interactive primitive (see
-  // fandry-button's own `focus()` override and its comment) puts its real
-  // native control inside its *own* shadow tree, so the slotted
-  // `<fandry-button>` a consumer actually uses never matches a native
-  // selector, and `document.activeElement`'s deep-walked node (the real
-  // native <button> several shadow roots down) never equals the outer
-  // custom element a selector-based scan would have found anyway --
-  // confirmed by driving this exact demo in a real browser: Tab silently
-  // did nothing. Escape and the backdrop click below remain the way to
-  // close; only Tab's native browser-driven order governs focus while
-  // open.
+  /* Escape is handled on the document, as before. A component inside that
+     stops Escape's keydown from reaching the document also has to cancel
+     it, or the browser's own Escape (the cancel event below) closes the
+     dialog. */
   handleDocumentKeydown = (event: KeyboardEvent) => {
     if (!this.open) {
       return;
     }
 
     if (event.key === 'Escape') {
+      this.close();
+    }
+  };
+
+  // The browser's Escape: closed through close(), so the exit animation plays.
+  handleCancel = (event: Event) => {
+    event.preventDefault();
+    this.close();
+  };
+
+  // The browser can close a modal without a cancel event; keep `open` in step.
+  handleNativeClose = () => {
+    if (this.open && !this.nativeDialog?.open) {
       this.close();
     }
   };

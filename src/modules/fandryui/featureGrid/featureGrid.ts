@@ -5,8 +5,8 @@ export default class FeatureGrid extends LightningElement {
     {
       key: 'native',
       chipClass: 'icon-chip tint-primary',
-      title: 'Native LWC components',
-      description: 'Built with native Lightning Web Components — no framework to fight, no compile step surprises.',
+      title: 'Native shadow DOM, even on Salesforce',
+      description: 'Plain Lightning Web Components in real, standards-based shadow DOM, on LWR and in your org, not the synthetic polyfill base components grew up on.',
       iconPath: 'M13 2L3 14h7l-1 8 10-12h-7l1-8z'
     },
     {
@@ -20,8 +20,8 @@ export default class FeatureGrid extends LightningElement {
     {
       key: 'branded',
       chipClass: 'icon-chip tint-success',
-      title: "Doesn't look like Salesforce",
-      description: 'Ship a fully-branded Salesforce site your customers would never guess runs on Lightning.',
+      title: 'Your product, not the platform',
+      description: 'Give your app or site its own type, colors and spacing instead of the standard Salesforce look.',
       iconPath: 'M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'
     },
     {
@@ -48,8 +48,8 @@ export default class FeatureGrid extends LightningElement {
     {
       key: 'customizable',
       chipClass: 'icon-chip tint-accent',
-      title: 'Highly customizable',
-      description: 'Override styling, swap markup, or extend a class directly — nothing here is a black box.',
+      title: 'Components you control',
+      description: 'Restyle with parts, replace content with slots, extend a state class, or copy the source. Nothing here is a black box.',
       iconPath: 'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6'
     },
     {

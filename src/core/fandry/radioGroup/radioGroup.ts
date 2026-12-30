@@ -1,5 +1,6 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
+import { slotHasContent } from 'fandry/textSlots';
 
 interface FdRadioElement extends HTMLElement {
   name: string;
@@ -19,7 +20,7 @@ export default class RadioGroup extends Base {
   @api ariaLabel = '';
 
   get hasLabel(): boolean {
-    return !!this.label;
+    return !!this.label || !!this.textSlots['label'];
   }
 
   // aria-labelledby wins over aria-label when both are present, so binding
@@ -133,9 +134,8 @@ export default class RadioGroup extends Base {
     // logic below.
     event.preventDefault();
 
-    const currentRadio = event
-      .composedPath()
-      .find((node) => (node as Element).tagName === 'FANDRY-RADIO') as FdRadioElement | undefined;
+    // The target, not composedPath(), for the reason in menu.ts's currentItem.
+    const currentRadio = ((event.target as Element).closest('fandry-radio') ?? undefined) as FdRadioElement | undefined;
     if (!currentRadio) {
       return;
     }
@@ -180,5 +180,17 @@ export default class RadioGroup extends Base {
         radio.checked = radio.value === selectedValue;
       }
     });
+  }
+
+  // Which text slots have content -- see fandry/textSlots.
+  textSlots: Record<string, boolean> = {};
+
+  handleTextSlotChange(event: Event) {
+    const slot = event.target as HTMLSlotElement;
+    this.textSlots = { ...this.textSlots, [slot.name || 'default']: slotHasContent(slot) };
+  }
+
+  get labelHidden(): boolean {
+    return !this.hasLabel;
   }
 }

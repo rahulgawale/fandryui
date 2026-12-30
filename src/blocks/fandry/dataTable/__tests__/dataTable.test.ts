@@ -82,6 +82,13 @@ async function typeInto(el: HTMLElement, columnId: string, value: string) {
 const buttonByText = (el: HTMLElement, text: string) =>
   Array.from(el.shadowRoot!.querySelectorAll('fandry-button')).find((b) => b.textContent!.trim() === text) as HTMLElement;
 
+// Blurs whatever has focus, through every shadow root, leaving it on the page.
+function blurAll() {
+  let active = document.activeElement as HTMLElement | null;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement as HTMLElement;
+  active?.blur();
+}
+
 const toastTexts = (el: HTMLElement) =>
   Array.from(el.shadowRoot!.querySelectorAll('fandry-toast')).map((t) => ({
     text: t.textContent!.trim(),
@@ -372,6 +379,69 @@ describe('fandry-data-table', () => {
       expect(bodyRows(el)[2].classList.contains('row--editing')).toBe(false);
     });
 
+    it('keeps Save focusable while saving: aria-disabled and "Saving…", not disabled', async () => {
+      let finish: () => void = () => {};
+      const saveRow = jest.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+      const el = mount({ saveRow });
+
+      await edit(el, 0);
+      await typeInto(el, 'seats', '12');
+      buttonByText(el, 'Save').click();
+      await settle();
+
+      const saving = buttonByText(el, 'Saving…') as any;
+      expect(saving.disabled).toBe(false);
+      expect(saving.elementProps).toEqual({ tabIndex: 0, ariaDisabled: 'true' });
+      expect(saving.querySelector('fandry-spinner').getAttribute('aria-hidden')).toBe('true');
+      saving.click();
+      await settle();
+      expect(saveRow).toHaveBeenCalledTimes(1);
+
+      finish();
+      await settle();
+    });
+
+    /* Ending the edit removes the row's editors and buttons; focus on one
+       would otherwise fall to the page. */
+    it('moves focus to the row\'s actions button when Save or Cancel ends the edit', async () => {
+      const el = mount({ saveRow: jest.fn().mockResolvedValue(undefined) });
+      const actions = () => bodyRows(el)[0].querySelector('[data-action="row-actions"]');
+
+      await edit(el, 0);
+      await typeInto(el, 'seats', '12');
+      buttonByText(el, 'Save').focus();
+      buttonByText(el, 'Save').click();
+      await settle();
+      expect(bodyRows(el)[0].classList.contains('row--editing')).toBe(false);
+      expect(el.shadowRoot!.activeElement).toBe(actions());
+
+      await edit(el, 0);
+      buttonByText(el, 'Cancel').focus();
+      buttonByText(el, 'Cancel').click();
+      await settle();
+      expect(el.shadowRoot!.activeElement).toBe(actions());
+    });
+
+    /* Safari doesn't focus a button when it's clicked: focus is on the page,
+       not on Save or Cancel, when the click lands. */
+    it('moves focus to the row\'s actions button after a click that leaves focus on the page (Safari)', async () => {
+      const el = mount({ saveRow: jest.fn().mockResolvedValue(undefined) });
+      const actions = () => bodyRows(el)[0].querySelector('[data-action="row-actions"]');
+
+      await edit(el, 0);
+      await typeInto(el, 'seats', '12');
+      blurAll();
+      buttonByText(el, 'Save').click();
+      await settle();
+      expect(el.shadowRoot!.activeElement).toBe(actions());
+
+      await edit(el, 0);
+      blurAll();
+      buttonByText(el, 'Cancel').click();
+      await settle();
+      expect(el.shadowRoot!.activeElement).toBe(actions());
+    });
+
     it('lets only one row be edited at a time, and does not discard the first row\'s draft', async () => {
       const el = mount();
       await edit(el, 0);
@@ -420,12 +490,37 @@ describe('fandry-data-table', () => {
       expect(toastTexts(el)).toEqual([{ text: 'Deleted Globex.', variant: 'success' }]);
     });
 
+    it('keeps Delete focusable while deleting: aria-disabled and "Deleting…"', async () => {
+      let finish: () => void = () => {};
+      const deleteRow = jest.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+      const el = mount({ deleteRow });
+
+      await chooseMenuAction(el, 1, 'delete');
+      buttonByText(el, 'Delete').click();
+      await settle();
+
+      const deleting = buttonByText(el, 'Deleting…') as any;
+      expect(deleting.disabled).toBe(false);
+      expect(deleting.elementProps).toEqual({ tabIndex: 0, ariaDisabled: 'true' });
+      deleting.click();
+      await settle();
+      expect(deleteRow).toHaveBeenCalledTimes(1);
+
+      finish();
+      await settle();
+    });
+
     it('does nothing when the confirmation is cancelled', async () => {
       const deleteRow = jest.fn();
       const el = mount({ deleteRow });
 
       await chooseMenuAction(el, 0, 'delete');
-      buttonByText(el, 'Cancel').click();
+      /* This dialog's own Cancel: in native shadow a closed dialog's content
+         is still in the DOM (just not shown), so the block has several. */
+      const cancel = Array.from(dialog(el).querySelectorAll('fandry-button')).find(
+        (button) => (button as HTMLElement).textContent!.trim() === 'Cancel'
+      ) as HTMLElement;
+      cancel.click();
       await settle();
 
       expect(deleteRow).not.toHaveBeenCalled();
@@ -634,6 +729,29 @@ describe('fandry-data-table', () => {
       expect(toastTexts(el)).toEqual([{ text: 'Saved 2 records.', variant: 'success' }]);
     });
 
+    it('keeps Save focusable while the batch saves: aria-disabled and "Saving…"', async () => {
+      let finish: () => void = () => {};
+      const saveRows = jest.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+      const el = mount({ saveRows });
+
+      await select(el, 0, 1);
+      await openDialog(el);
+      await fill(el, 'seats', '50');
+      buttonByText(el, 'Save').click();
+      await settle();
+
+      const saving = buttonByText(el, 'Saving…') as any;
+      expect(saving.disabled).toBe(false);
+      expect(saving.elementProps).toEqual({ tabIndex: 0, ariaDisabled: 'true' });
+      expect(saving.querySelector('fandry-spinner').getAttribute('aria-hidden')).toBe('true');
+      saving.click();
+      await settle();
+      expect(saveRows).toHaveBeenCalledTimes(1);
+
+      finish();
+      await settle();
+    });
+
     it('applies the changes itself when there is no hook', async () => {
       const el = mount();
       const onSave = jest.fn();
@@ -735,5 +853,98 @@ describe('fandry-data-table', () => {
   it('omits the actions column when there are no row actions', () => {
     const el = mount({ rowActions: [] });
     expect(el.shadowRoot!.querySelector('.actions-cell')).toBeNull();
+  });
+});
+
+describe('fandry-data-table text', () => {
+  afterEach(() => {
+    while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
+  });
+
+  it("takes its buttons, toasts and names from messages, and fandry-table's too", async () => {
+    const el = mount({
+      saveRow: jest.fn(),
+      messages: {
+        save: 'Speichern',
+        noChangesFor: (label: string) => `Keine Änderungen an ${label}.`,
+        rowActions: (label: string) => `Aktionen für ${label}`,
+        selectRow: (label?: string) => `${label} wählen`
+      }
+    });
+    await settle();
+
+    const trigger = bodyRows(el)[0].querySelector('fandry-popover fandry-button') as any;
+    expect(trigger.elementProps.ariaLabel).toBe('Aktionen für Acme');
+    expect((bodyRows(el)[0].querySelector('fandry-checkbox') as any).ariaLabel).toBe('Acme wählen');
+
+    await edit(el, 0);
+    buttonByText(el, 'Speichern').click();
+    await settle();
+
+    expect(toastTexts(el)).toEqual([{ text: 'Keine Änderungen an Acme.', variant: 'info' }]);
+  });
+
+  it('names its filters, column toggle button and inline editors from messages', async () => {
+    const el = mount({
+      saveRow: jest.fn(),
+      messages: {
+        anyValue: (header: string) => `${header}: alle`,
+        filterBy: (header: string) => `Nach ${header} filtern`,
+        columns: 'Spalten',
+        editField: (header: string, label: string) => `${header} von ${label}`
+      }
+    });
+    await settle();
+
+    const select = el.shadowRoot!.querySelector('.filter fandry-select') as any;
+    expect(select.options[0].label).toBe('Status: alle');
+    expect(select.elementProps.ariaLabel).toBe('Nach Status filtern');
+    expect(el.shadowRoot!.querySelector('.toolbar-end fandry-popover fandry-button')!.textContent!.trim()).toBe('Spalten');
+
+    await edit(el, 0);
+    const editor = el.shadowRoot!.querySelector('tr.row--editing [data-column-id="name"]') as any;
+    expect(editor.elementProps.ariaLabel).toBe('Name von Acme');
+  });
+
+  it('names the built-in row actions from messages, unless an action brings its own label', async () => {
+    const el = mount({
+      rowActions: [{ value: 'edit' }, { value: 'delete' }, { value: 'archive', label: 'Archivieren' }],
+      messages: { edit: 'Bearbeiten', delete: 'Löschen' }
+    });
+    await settle();
+
+    bodyRows(el)[0].querySelector('fandry-popover')!.dispatchEvent(new CustomEvent('toggle', { detail: true, bubbles: true }));
+    await settle();
+    const labels = Array.from(bodyRows(el)[0].querySelectorAll('fandry-menu-item')).map((item: any) => item.label);
+    expect(labels).toEqual(['Bearbeiten', 'Löschen', 'Archivieren']);
+  });
+
+  it('names a row from unnamedRow when getRowLabel gives nothing', async () => {
+    const el = mount({
+      getRowLabel: undefined,
+      saveRow: jest.fn(),
+      messages: {
+        rowActions: (label: string) => `Aktionen für ${label}`,
+        noChangesFor: (label: string) => `Keine Änderungen an ${label}.`,
+        unnamedRow: (rowNumber?: number) => (rowNumber === undefined ? 'diese Zeile' : `Zeile ${rowNumber}`)
+      }
+    });
+    await settle();
+
+    const trigger = bodyRows(el)[0].querySelector('fandry-popover fandry-button') as any;
+    expect(trigger.elementProps.ariaLabel).toBe('Aktionen für Zeile 1');
+
+    await edit(el, 0);
+    buttonByText(el, 'Save').click();
+    await settle();
+    expect(toastTexts(el)).toEqual([{ text: 'Keine Änderungen an diese Zeile.', variant: 'info' }]);
+  });
+
+  it('keeps its own English defaults, including a page-scoped select-all', async () => {
+    const el = mount();
+    await settle();
+
+    expect((el.shadowRoot!.querySelector('thead fandry-checkbox') as any).ariaLabel).toBe('Select all rows on this page');
+    expect((bodyRows(el)[0].querySelector('fandry-checkbox') as any).ariaLabel).toBe('Select Acme');
   });
 });

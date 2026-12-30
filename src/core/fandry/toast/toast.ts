@@ -1,5 +1,6 @@
 import { api, track } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
 import { exitFinished } from 'fandry/motion';
 
 export default class FdToast extends Base {
@@ -33,6 +34,10 @@ export default class FdToast extends Base {
   private dismissNotified = false;
 
   connectedCallback() {
+    // Rendered on a server (SSR): there is no document yet, and the browser runs this again.
+    if (typeof document === 'undefined') {
+      return;
+    }
     this.scheduleAutoDismiss();
   }
 
@@ -98,5 +103,9 @@ export default class FdToast extends Base {
       // reasoning.
       this.dispatchEvent(new CustomEvent('dismiss', { bubbles: true }));
     });
+  }
+
+  get basePart(): string {
+    return partList('base', { [this.variant || 'info']: true });
   }
 }

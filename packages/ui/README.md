@@ -1,8 +1,24 @@
 # fandry
 
-Small, extensible [Lightning Web Components](https://lwc.dev) you own and can read. Fandry UI ships as **plain LWC source** (HTML, CSS and JavaScript), not a compiled runtime, so there is nothing to reverse-engineer: open `node_modules/fandryui/modules/fandry/button/` and read it.
+Build Salesforce apps that look like your product, not the platform. Small, extensible [Lightning Web Components](https://lwc.dev) you own and can read. Fandry UI ships as **plain LWC source** (HTML, CSS and JavaScript), not a compiled runtime, so there is nothing to reverse-engineer: open `node_modules/fandryui/modules/fandry/button/` and read it.
 
 Docs and live examples: <https://fandryui.forcetrails.com>
+
+## Native shadow DOM, on Salesforce too
+
+Every fandry component renders in **native shadow DOM**, not Salesforce's synthetic-shadow polyfill: `fandry/base` sets `static shadowSupportMode = 'native'`, which LWC honours per component even in orgs that load the polyfill. Lightning base components were built on synthetic shadow and Salesforce is moving them to native over time; fandry is native already. What that gives you:
+
+- **Restyling from outside.** `::part()` and `exportparts` need a real shadow root. Under synthetic shadow a component's internals can't be styled from your CSS at all.
+- **Standard behavior.** Encapsulation, slots and focus work as the web platform specifies, not as a polyfill approximates them, so browser docs and devtools tell the truth. (Lightning Web Security still filters `event.composedPath()` across components on Salesforce; that doesn't depend on the shadow mode.)
+- **One behavior everywhere.** The same component behaves identically on an LWR site and in a Salesforce org, whatever shadow mode the org uses for everything else.
+
+Your own components can stay in whatever mode they use today. Global stylesheets such as SLDS don't reach inside a fandry component, by design; theme it with `--fd-*` tokens and parts instead.
+
+Lightning base components and fandry, checked in a Salesforce org:
+
+- **Fandry inside Lightning or your own synthetic-shadow components** works, including styling fandry with parts and tokens.
+- **Lightning components slotted into fandry** (a `<lightning-button>` in a card or dialog, a `<lightning-icon>` in an icon) work and look as they do anywhere else: slotted content keeps the mode of the component whose template it's in.
+- **Inside an option's `component`** (select, combobox, command, lookup), don't use Lightning base components. LWC gives a component the mode of the template that renders it, so that component and everything it renders run in native shadow, where Salesforce doesn't support base components: they lose their SLDS styling (a `lightning-badge` renders as plain text). Use plain markup styled by your component's own CSS, or fandry components.
 
 ## Installation
 
@@ -12,7 +28,7 @@ npm install fandryui
 
 or `pnpm add fandryui`. Then run the setup command for your platform. The package includes a small CLI, `fandry` (`npx fandry ...`, or `npx fandryui ...` before it is installed).
 
-`lwc` is a **peer dependency** (`^8.0.0`): an LWC project already has it, and two copies of the engine in one app break component identity, so Fandry uses yours.
+`lwc` is a **peer dependency** (`^8.0.0 || ^9.0.0`): an LWC project already has it, and two copies of the engine in one app break component identity, so Fandry uses yours.
 
 ### LWR / LWC OSS
 
@@ -60,11 +76,14 @@ Blocks are larger, ready-made patterns built from the components above. On LWR /
 ```bash
 npx fandry add data-table          # the block plus everything it is built from
 npx fandry add form
+npx fandry add media-gallery
 ```
 
-`data-table` gives you search, column filters, pagination, selection, row actions, inline editing and `saveRow` / `deleteRow` hooks with success and error toasts, with skeleton loading and a saving state. It is controlled: it never edits your `data`, it reports `rowsave` / `rowdelete` and you put the result back. `--all` does not include blocks; ask for one by name. A live version with the full API is at [/blocks/data-table](https://fandryui.forcetrails.com/blocks/data-table).
+`data-table` gives you search, column filters, pagination, selection, row actions, inline editing and `saveRow` / `deleteRow` hooks with success and error toasts, with skeleton loading and a saving state. It is controlled: it never edits your `data`, it reports `rowsave` / `rowdelete` and you put the result back. `--all` does not include blocks; ask for one by name. A live version with the full API is at [/blocks/data-table](https://fandryui.forcetrails.com/blocks/data-table/).
 
-`form` is a form that can read first and edit on demand (`mode="read"`). Fields are plain data (`{ name, label, type, required, validate }`), errors show once a field has been left or a save was attempted, a form-level `validate` hook covers rules that span fields or need the server, and a `saveValues` hook is where the request goes. Like `data-table` it is controlled: it reports `save` and you put the result back into `values`. Live at [/blocks/form](https://fandryui.forcetrails.com/blocks/form).
+`form` is a form that can read first and edit on demand (`mode="read"`). Fields are plain data (`{ name, label, type, required, validate }`), errors show once a field has been left or a save was attempted, a form-level `validate` hook covers rules that span fields or need the server, and a `saveValues` hook is where the request goes. A field whose value differs from the saved one is marked and gets a Revert button, and Reset (`reset()`) discards every edit without leaving edit mode. Like `data-table` it is controlled: it reports `save` and you put the result back into `values`. Live at [/blocks/form](https://fandryui.forcetrails.com/blocks/form/).
+
+`media-gallery` is a grid of pictures that fits whatever box it is in, with skeleton placeholders while you fetch, and a full-screen viewer with Previous / Next, swipe, pinch to zoom and keyboard control. Items are plain data (`{ id, src, alt, thumbnail, caption }`), and columns, tile shape and fit are tokens (`--fd-media-columns`, `--fd-media-aspect-ratio`, `--fd-media-fit`). The grid and the viewer work on their own too, and a different layout (a product page's main picture and thumbnails) extends `fandry/mediaGalleryState`. Live at [/blocks/media-gallery](https://fandryui.forcetrails.com/blocks/media-gallery).
 
 ## Usage
 
@@ -89,13 +108,111 @@ There is no registry and nothing is registered globally. Your bundler follows th
 
 ## Theming
 
-Design tokens (`--fd-*` custom properties) are declared on each component's `:host`, so components work with no global stylesheet. To retheme, set the documented page-level variables on any ancestor, e.g.:
+Components work with no global stylesheet: every design token has a default inside the component. To theme, set any token on an ancestor. On `:root` it changes every component on the page; on a section or a single element it changes only what is inside:
 
 ```css
 :root {
-  --brand-primary: 210 90% 40%; /* H S% L%, no commas */
+  --fd-primary: 210 90% 40%;   /* colors are H S% L%, no commas */
+  --fd-radius-md: 0;
+  --fd-font-sans: "Brand Sans", system-ui, sans-serif;
+}
+
+.promo {
+  --fd-bg: 38 92% 95%;
 }
 ```
+
+A token set on a component's own element changes that one instance (and what it renders). Write the rule in the stylesheet of the component whose template renders the element: a selector only matches elements in its own shadow tree, and `:root` in a component's stylesheet never reaches the page.
+
+```html
+<fandry-button class="danger">Delete</fandry-button>
+<fandry-input label="Search" style="--fd-radius-md: 999px"></fandry-input>
+```
+
+```css
+.danger       { --fd-primary: 0 72% 51%; }   /* this instance */
+fandry-button { --fd-radius-md: 999px; }     /* every button this component renders */
+```
+
+On Salesforce, where you don't own the page: set the tokens on `:host` of your outermost component, load a static resource holding the `:root` rule with `loadStyle`, or, on an Experience Cloud LWR site, put it in the head markup. The docs site's **Theming** page (`/getting-started/theming`) covers all of this.
+
+The full list, with defaults, is in `modules/fandry/base/tokens.css` (the `--fd-*` names; the `--_fd-*` ones are what components read internally, so don't set those). `--brand-primary` / `--brand-accent` still work as the older names for `--fd-primary` / `--fd-accent`. Info alerts and toasts use `--fd-info`, or `--fd-accent` when only that is set.
+
+To restyle one element inside a component, use its parts. Each component's page lists them:
+
+```css
+fandry-link::part(link) { color: inherit; text-decoration: none; }
+fandry-input::part(control) { border-radius: 999px; }
+fandry-select::part(panel) { box-shadow: none; }
+```
+
+A part also carries its state's name while the state is on, so naming both styles just that state:
+
+```css
+fandry-checkbox::part(control checked) { background: hsl(160 84% 26%); }
+fandry-select::part(option selected)   { font-weight: 700; }
+fandry-button::part(base secondary)    { border-color: currentColor; }
+fandry-table::part(row selected)       { background: hsl(160 40% 96%); }
+```
+
+**Deprecated:** `--fd-button-radius`, `--fd-button-padding-x`, `--fd-button-border-width`, `--fd-card-bg`, `--fd-card-height` and `--fd-icon-size` still work but will be removed. Use the part instead: `.round::part(base) { border-radius: 999px; padding-inline: 0; border-width: 0 }` (without the border, the box is wider than tall and comes out an oval), `.promo::part(base) { background: ... }`, `.equal fandry-card, .equal fandry-card::part(base) { height: 100% }`, `.big::part(base) { width: 3rem; height: 3rem }`. Parts need native shadow (see below): an org still on synthetic shadow should keep using these properties until it switches.
+
+Parts need a real shadow root, so every fandry component opts into native shadow DOM (`static shadowSupportMode = 'native'` on `fandry/base`). They work the same on LWR and on Salesforce, including orgs that still load the synthetic-shadow polyfill for other components. A component of yours that extends `fandry/base` inherits that too.
+
+## Customizing, from a token to a copy
+
+Each step goes further than the one before; go only as far as you need:
+
+1. **Tokens**: `:root { --fd-primary: ...; --fd-radius-md: 0 }` themes everything, or one section.
+2. **Parts and states**: `fandry-button::part(base secondary) { ... }` restyles one element inside a component, including its `::before` / `::after` and animations: a rainbow border is parts only. The quick win for most visual changes.
+3. **Slots and `messages`**: replace content and text (see Translating), or add to it: a button's loading spinner is just a `fandry-spinner` slotted in while `disabled` is set, and the button page shows it.
+4. **Extend the state class** (`fandry/tableState`, `fandry/searchState`, `fandry/formState`, `fandry/mediaGalleryState`, ...): your own markup on the same behavior.
+5. **Copy the component.** When you need what neither CSS nor composition can reach (a different native element, a different internal structure, changed internal behavior), copy its source into your own namespace and change anything. Components are short, plain LWC. Keep `extends Base` and your copy still follows the site's tokens and renders in native shadow DOM:
+   - LWR / LWC OSS: copy `node_modules/fandryui/modules/fandry/button/` to e.g. `src/modules/my/myButton/`, then rename the files and the class.
+   - Salesforce: `fandry add button` already put `fandryButton` in your project; copy that folder to `myButton` and rename it. `fandry add` doesn't overwrite files you changed unless you pass `--overwrite`.
+
+   A copy doesn't get the library's future fixes; that's the trade for owning it.
+
+Lightning base components offer styling hooks and some slots, but their internals can't be restyled or extended, and the component in your org isn't source you can copy and change: a look they don't offer means rebuilding the component from SLDS blueprints.
+
+## Translating
+
+No component has words you can't replace. Visible text is a slot with the English as its fallback; text that can't be markup (accessible names, "2 of 5 selected", "Page 1 of 3") comes from a `messages` prop. Pass only the keys you want to change:
+
+```js
+tableMessages = {
+  selectionStatus: (selected, total) => `${selected} von ${total} ausgewählt`,
+  selectRow: (label, n) => `${label ?? `Zeile ${n}`} auswählen`,
+  pageStatus: (page, count) => `Seite ${page}${count ? ` von ${count}` : ''}`
+};
+```
+
+```html
+<fandry-table messages={tableMessages} ...></fandry-table>
+<fandry-lookup messages={lookupMessages}>
+  <span slot="clear-all">Alle entfernen</span>
+</fandry-lookup>
+```
+
+Each component exports its defaults (`DEFAULT_TABLE_MESSAGES` from `fandry/tableState`, `DEFAULT_FORM_MESSAGES` from `fandry/formState`, ...) as the full list of what can be changed.
+
+## Values
+
+Form controls work like native ones: `<fandry-input value={email} onchange={handleChange}>` shows what the user types and reports it with `change`, whether or not you write it back. Write it back when you keep the value in your own state, as usual.
+
+One case needs care. LWC only pushes a prop when the value you bind changes, so if you *reject* an edit by keeping the same value, the control keeps showing what the user typed. To put a control back, set the property on the element itself, which always applies:
+
+```js
+handleChange(event) {
+  if (!isAllowed(event.detail)) {
+    event.target.value = this.email; // the control shows this.email again
+    return;
+  }
+  this.email = event.detail;
+}
+```
+
+Blocks (`data-table`, `form`) are controlled instead: they never change the data you pass in and report outcomes through events.
 
 ## Extending
 
@@ -106,6 +223,8 @@ import Base from 'fandry/base';
 
 export default class MyThing extends Base {}
 ```
+
+A component that extends `Base` reads tokens by their `--_fd-*` names (`padding: var(--_fd-space-2)`), which follow the site's theme.
 
 Anything listed in the package's `lwc.config.json` `expose` array is public API. Files inside the package are not.
 

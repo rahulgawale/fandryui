@@ -1,5 +1,7 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
+import { resolveElementProps } from 'fandry/elementProps';
 
 // See checkbox.ts for why this list exists: it keeps a consumer's
 // `elementProps` from clobbering a property the component itself controls.
@@ -23,7 +25,7 @@ export default class FdButton extends Base {
   }
 
   get resolvedElementProps(): Record<string, unknown> {
-    return this.resolveElementProps(this.elementProps, RESERVED_ELEMENT_PROPS, 'fandry-button');
+    return resolveElementProps(this, this.elementProps, RESERVED_ELEMENT_PROPS, 'fandry-button');
   }
 
   // Without this, `someFdButton.focus()` is a no-op: a custom element isn't
@@ -37,5 +39,25 @@ export default class FdButton extends Base {
   focus() {
     const button = this.template.querySelector('.button') as HTMLElement | null;
     button?.focus();
+  }
+
+  /* A button that must keep focus while it can't be used (one that is
+     saving) takes aria-disabled through elementProps instead of `disabled`;
+     it looks and parts the same, so ::part(base disabled) reaches both. */
+  get basePart(): string {
+    return partList('base', { [this.variant || 'default']: true, disabled: this.disabled || this.isAriaDisabled });
+  }
+
+  private get isAriaDisabled(): boolean {
+    return String(this.elementProps?.ariaDisabled) === 'true';
+  }
+
+  handleClick(event: MouseEvent) {
+    /* An aria-disabled button still takes focus and clicks, so the click
+       is stopped here, before it reaches a page's onclick. */
+    if (this.isAriaDisabled) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
   }
 }

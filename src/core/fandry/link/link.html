@@ -1,15 +1,19 @@
 <template>
   <span
     class="tab-stop"
+    part="base"
     role="link"
     tabindex={tabStopIndex}
     aria-labelledby="anchor"
     aria-disabled={ariaDisabled}
+    aria-current={ariaCurrent}
     onkeydown={handleKeydown}
+    onclick={handleClick}
   >
     <a
       id="anchor"
       class={classes}
+      part={linkPart}
       href={computedHref}
       target={target}
       rel={computedRel}

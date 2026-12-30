@@ -1,7 +1,7 @@
 <template>
-  <nav aria-label={ariaLabel}>
-    <ol class="list">
-      <slot onslotchange={handleSlotChange}></slot>
+  <nav part="base" aria-label={navLabel}>
+    <ol class="list" part="list">
+      <slot></slot>
     </ol>
   </nav>
 </template>

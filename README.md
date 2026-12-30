@@ -1,9 +1,12 @@
 # Fandry UI
 
-**Why Should React Have All the Fun?**
+**The flexibility of modern UI development. The simplicity of LWC.**
 
-Fandry UI is an opinionated, extensible UI foundation for **Lightning Web Components**, built from scratch with native LWC. This repo is both the component library itself and its own marketing/docs site, built entirely out of the library's own primitives.
+Fandry UI is a modern, composable UI component library for **Salesforce LWC**, built from scratch with native LWC. It gives developers and ISVs the freedom to build distinctive, customizable experiences, for Experience Cloud, LWR sites and their own products, without adding another UI framework. This repo is both the component library itself and its own marketing/docs site, built entirely out of the library's own primitives.
 
+- **Your UI, your identity**: themes, type, color, spacing and component styles from one token scale
+- **Composition over configuration**: slots, CSS parts and extendable state classes instead of a growing list of props
+- **A UI you control**: native shadow DOM and plain, readable LWC source you can copy and change
 - **Native LWC primitives** for behavior & accessibility
 - **Strict boundaries** to keep the system sane as it grows
 - **Extensibility over completeness** as a core principle
@@ -19,13 +22,17 @@ This is infrastructure, not a component zoo — the docs site around it exists t
 - A **design-system foundation** for LWC — 30 primitives (`fandry-*`) across Layout, Typography, Forms, Feedback, and Overlays & Data
 - Focused on **extensibility over feature count**
 - Built for **Salesforce, LWR, and the real world**
+- **Native shadow DOM everywhere, Salesforce included.** Every component opts in (`static shadowSupportMode = 'native'`), so it follows the web standard, behaves the same on LWR and in an org, and can be restyled from outside with `::part()`. Lightning base components were built on Salesforce's synthetic-shadow polyfill and are only gradually moving to native shadow; fandry starts there.
 - TypeScript-first, single LWR project, boring by design
 
 ## What This Is Not
 
-- Not a replacement for SLDS (yet)
+- Not a replacement for Lightning Base Components: they're built for standard Salesforce UI and consistency with Lightning Experience; Fandry is built for custom, branded UI
 - Not a drag-and-drop page builder
-- Not React, pretending to be LWC
+- Not a React replacement, and not React pretending to be LWC
+- Not independent of the platform: it runs on LWC, LWR and Lightning Web Security like any other component
+
+Why it exists, and what it trades away: [/why-fandry](https://fandryui.forcetrails.com/why-fandry/).
 
 The primitives themselves are deliberately small and un-flashy — see `src/core/CORE_BOUNDARIES.md`. The marketing site is where flashy is allowed, since its whole job is showing what the primitives can compose into.
 
@@ -44,13 +51,14 @@ src/
   ├── blocks/
   │   └── fandry/              # Blocks: installable patterns built only from primitives
   │       ├── dataTable/, dataTableState/   # search, filters, inline edit, save hooks, ...
-  │       └── form/, formState/, formField/ # fields, validation, read/edit mode, save hook
+  │       ├── form/, formState/, formField/ # fields, validation, read/edit mode, save hook
+  │       └── mediaGallery/, mediaGalleryState/, mediaGrid/, mediaViewer/, mediaViewerState/, ... # grid + full-screen viewer
   └── modules/
       └── fandryui/             # The site itself: real composites and pages
           ├── home/, heroSection/, featureGrid/, dashboardExample/, ...
           ├── examples/, exampleGallery/    # /examples -- 10 interactive patterns
           ├── componentsIndex/, componentDoc/  # /components -- per-primitive docs
-          ├── blocksIndex/, blockDataTable/, blockForm/    # /blocks -- a working page per block
+          ├── blocksIndex/, blockDataTable/, blockForm/, blockMediaGallery/    # /blocks -- a working page per block
           └── componentsData/               # Single source of truth for the docs nav/props/code
       └── fandryuidemos/        # Docs-only illustration components (one demoX per
                                   # primitive, rendered live inside componentDoc) --
@@ -114,7 +122,7 @@ One source, one package (`fandryui`), two platforms. Nothing is hand-maintained 
 | Import | `import Base from 'fandry/base'` | `import Base from 'c/fandryBase'` |
 | In the package | `modules/fandry/button/button.js` | `sfdx/lwc/fandryButton/` (flat), `.js-meta.xml` written by `fandry add` |
 
-`registry.json` (generated from what each bundle really imports and renders) is the dependency graph the CLI uses. `@tanstack/table-core` can't be imported on-platform, so the Salesforce flavor bundles it, unmodified, as `fandryTableCore`. Step-by-step guides live on the docs site under **Get started** (`/getting-started`, `/getting-started/lwr-oss`, `/getting-started/salesforce`); consumer setup and limitations are also in [packages/ui/README.md](packages/ui/README.md). A worked Salesforce DX project: [examples/salesforce](examples/salesforce/README.md). Publishing runs from [.github/workflows/npm-workflow.yml](.github/workflows/npm-workflow.yml) when a GitHub Release is published (npm Trusted Publishing, no token).
+`registry.json` (generated from what each bundle really imports and renders) is the dependency graph the CLI uses. `@tanstack/table-core` can't be imported on-platform, so the Salesforce flavor bundles it, unmodified, as `fandryTableCore`. Step-by-step guides live on the docs site under **Get started** (`/getting-started`, `/getting-started/lwr-oss`, `/getting-started/salesforce`), with theming at `/getting-started/theming`; consumer setup and limitations are also in [packages/ui/README.md](packages/ui/README.md). A worked Salesforce DX project: [examples/salesforce](examples/salesforce/README.md). Publishing runs from [.github/workflows/npm-workflow.yml](.github/workflows/npm-workflow.yml) when a GitHub Release is published (npm Trusted Publishing, no token).
 
 ## Layout Patterns
 
@@ -158,7 +166,7 @@ Fandry's motion is CSS-first, small, and lives inside each component. There
 is no animation library, no `<fandry-motion>`/`<fandry-transition>` wrapper,
 and no `animation`/`duration`/`easing` props: the transient primitives
 (`fandry-popover`, `fandry-menu` inside it, `fandry-dialog`, `fandry-tooltip`,
-`fandry-toast`) already know how to enter and exit, so this is all a
+`fandry-toast`, `fandry-loading-overlay`) already know how to enter and exit, so this is all a
 consumer writes:
 
 ```html
@@ -167,7 +175,8 @@ consumer writes:
 
 - **Tokens** (`src/core/fandry/base/tokens.css`): `--fd-duration-fast` (120ms),
   `--fd-duration-normal` (200ms), `--fd-duration-slow` (320ms),
-  `--fd-ease-standard`, `--fd-ease-emphasized`. Components enter with
+  `--fd-ease-standard`, `--fd-ease-emphasized` -- set on any ancestor to change
+  them, like every other token (components read them as `--_fd-*`). Components enter with
   `normal` and exit with `fast`.
 - **Primitives** (`src/core/fandry/base/motion.css`): internal `@keyframes` for
   fade, fade-up, fade-scale, and slide (each with an `-in`/`-out` pair). They

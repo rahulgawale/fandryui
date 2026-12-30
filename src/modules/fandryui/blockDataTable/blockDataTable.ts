@@ -1,4 +1,5 @@
 import { LightningElement } from 'lwc';
+import { componentHref } from 'fandryui/componentLinks';
 import { benchmarkOptionsFromUrl, createMockApi, ROLE_OPTIONS, STATUS_OPTIONS } from './mockApi';
 import type { Person } from './mockApi';
 
@@ -51,11 +52,12 @@ const PROPS = [
   { name: 'data', type: 'object[]', default: '[]', description: 'The rows. Controlled: the block never changes it.' },
   { name: 'get-row-id', type: 'function', default: 'row => String(row.id)', description: 'Stable row identity, used by selection and editing.' },
   { name: 'get-row-label', type: 'function', default: '—', description: 'A readable name for a row (row => row.name), used in toasts, the delete prompt and aria-labels.' },
+  { name: 'messages', type: 'object', default: '{}', description: 'Everything the block says, from button labels to toasts, e.g. to translate it: any key of DEFAULT_DATA_TABLE_MESSAGES (fandry/dataTableState), fandry-table\'s own included. Keys you leave out keep their English default.' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Renders skeleton rows in place of the data.' },
   { name: 'save-row', type: '(row, changes) => Promise', default: '—', description: 'Persists an inline edit. `changes` holds only the changed columns. Reject to keep the row editing and toast the error.' },
   { name: 'save-rows', type: '(rows, changes) => Promise', default: '—', description: 'Persists a multi-record edit as one batch (select two or more rows, then Edit selected). `changes` holds only the fields the user filled in. Resolve with the saved rows or nothing; reject to keep the dialog open and toast the error.' },
   { name: 'delete-row', type: '(row) => Promise', default: '—', description: 'Same contract, for the built-in Delete action (after the confirmation).' },
-  { name: 'row-actions', type: '{ value, label }[]', default: 'Edit, Delete', description: 'The row menu. `edit` and `delete` are built in; any other value fires `rowaction`. An empty list removes the column.' },
+  { name: 'row-actions', type: '{ value, label }[]', default: 'Edit, Delete', description: 'The row menu. `edit` and `delete` are built in, and without a label take theirs from `messages`; any other value fires `rowaction`. An empty list removes the column.' },
   { name: 'column-visibility', type: '{ [columnId]: boolean }', default: '{}', description: 'Which columns are hidden (`{ email: false }`). Set it to start hidden or to restore a saved choice; the block keeps it current as the user toggles columns.' },
   { name: 'page-size', type: 'number', default: '10', description: 'Rows per page.' },
   { name: 'toast-duration', type: 'number', default: '4000', description: 'Milliseconds before a toast dismisses itself.' },
@@ -92,7 +94,7 @@ export default class BlockDataTable extends LightningElement {
   props = PROPS;
   events = EVENTS;
   slots = SLOTS;
-  builtFrom = BUILT_FROM;
+  builtFrom = BUILT_FROM.map((name) => ({ name, href: componentHref(name) }));
 
   installNpm = `npm install fandryui
 
@@ -126,6 +128,7 @@ export default class BlockDataTable extends LightningElement {
   rows: Person[] = [];
   loading = true;
   selectedRows: Person[] = [];
+  deletingSelection = false;
   simulateErrors = false;
 
   private benchmark = benchmarkOptionsFromUrl();
@@ -149,7 +152,7 @@ export default class BlockDataTable extends LightningElement {
   }
 
   get scaleLinkHref(): string {
-    return this.isBenchmark ? '/blocks/data-table' : '/blocks/data-table?rows=10000&latency=0&pageSize=50';
+    return this.isBenchmark ? '/blocks/data-table/' : '/blocks/data-table/?rows=10000&latency=0&pageSize=50';
   }
 
   get scaleLinkLabel(): string {
@@ -175,7 +178,12 @@ export default class BlockDataTable extends LightningElement {
   }
 
   get bulkDeleteLabel(): string {
+    if (this.deletingSelection) return 'Deleting…';
     return this.noSelection ? 'Delete selected' : `Delete ${this.selectedRows.length} selected`;
+  }
+
+  get bulkDeleteButtonProps(): Record<string, unknown> {
+    return { tabIndex: 0, ariaDisabled: this.deletingSelection ? 'true' : null };
   }
 
   getRowLabel = (row: Person) => row.name;
@@ -215,14 +223,20 @@ export default class BlockDataTable extends LightningElement {
 
   // ---- toolbar controls (slot="toolbar")
 
+  // aria-disabled, not disabled: disabling the pressed button drops focus.
+  get refreshButtonProps(): Record<string, unknown> {
+    return { tabIndex: 0, ariaDisabled: this.loading ? 'true' : null };
+  }
+
   handleRefresh() {
-    void this.load();
+    if (!this.loading) void this.load();
   }
 
   async handleBulkDelete() {
     const doomed = this.selectedRows;
-    if (!doomed.length) return;
+    if (!doomed.length || this.deletingSelection) return;
 
+    this.deletingSelection = true;
     try {
       await this.api.remove(doomed.map((row) => row.id));
       const ids = new Set(doomed.map((row) => row.id));
@@ -231,6 +245,8 @@ export default class BlockDataTable extends LightningElement {
       this.table?.showToast('success', `Deleted ${doomed.length} ${doomed.length === 1 ? 'person' : 'people'}.`);
     } catch (error) {
       this.table?.showToast('danger', `Couldn't delete: ${(error as Error).message}`);
+    } finally {
+      this.deletingSelection = false;
     }
   }
 
