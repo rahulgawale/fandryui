@@ -1,5 +1,8 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
+import { resolveElementProps } from 'fandry/elementProps';
+import { activateAnchorOnClick, activateAnchorOnEnter, resolveTabStopIndex, withoutTabIndex } from 'fandry/anchorTabStop';
 
 // See fandry-button's button.ts for why this list exists: it keeps a
 // consumer's `elementProps` from clobbering a property the component
@@ -50,14 +53,29 @@ export default class FdLink extends Base {
   }
 
   get tabStopIndex(): string | undefined {
-    return this.resolveTabStopIndex(this.elementProps, !this.disabled);
+    return resolveTabStopIndex(this.elementProps, !this.disabled);
   }
 
   handleKeydown(event: KeyboardEvent): void {
-    this.activateAnchorOnEnter(event);
+    activateAnchorOnEnter(event, this.template);
+  }
+
+  handleClick(event: MouseEvent): void {
+    activateAnchorOnClick(event, this.template);
   }
 
   get resolvedElementProps(): Record<string, unknown> {
-    return this.withoutTabIndex(this.resolveElementProps(this.elementProps, RESERVED_ELEMENT_PROPS, 'fandry-link'));
+    return withoutTabIndex(resolveElementProps(this, this.elementProps, RESERVED_ELEMENT_PROPS, 'fandry-link'));
+  }
+
+  // The <a> is hidden from assistive tech, so an elementProps.ariaCurrent
+  // (a nav's current page) is mirrored onto the tab stop that has the role.
+  get ariaCurrent(): string | undefined {
+    const value = this.elementProps?.ariaCurrent;
+    return value && value !== 'false' ? String(value) : undefined;
+  }
+
+  get linkPart(): string {
+    return partList('link', { [this.variant || 'default']: true, disabled: this.disabled, current: !!this.ariaCurrent });
   }
 }

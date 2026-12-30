@@ -92,6 +92,60 @@ describe('fandry-lookup', () => {
       expect(handler.mock.calls[0][0].detail).toEqual({ query: 'acm' });
     });
 
+    it('waits as long as `debounceMs` says', async () => {
+      jest.useFakeTimers();
+      const element = create({ debounceMs: '400' });
+      const handler = jest.fn();
+      element.addEventListener('search', handler);
+
+      await type(element, 'ac');
+      jest.advanceTimersByTime(399);
+      expect(handler).not.toHaveBeenCalled();
+
+      jest.advanceTimersByTime(1);
+      expect(handler).toHaveBeenCalledTimes(1);
+    });
+
+    it('searches on every keystroke with a debounceMs of 0', async () => {
+      jest.useFakeTimers();
+      const element = create({ debounceMs: 0 });
+      const handler = jest.fn();
+      element.addEventListener('search', handler);
+
+      await type(element, 'a');
+      await type(element, 'ac');
+
+      expect(handler).toHaveBeenCalledTimes(2);
+      expect(handler.mock.calls[1][0].detail).toEqual({ query: 'ac' });
+      expect(element.shadowRoot.querySelector('[aria-busy="true"]')).toBeNull();
+    });
+
+    it.each([null, '', '  ', true, 'soon'])('uses the default delay for a debounceMs of %p', async (debounceMs) => {
+      jest.useFakeTimers();
+      const element = create({ debounceMs });
+      const handler = jest.fn();
+      element.addEventListener('search', handler);
+
+      await type(element, 'ac');
+      jest.advanceTimersByTime(249);
+      expect(handler).not.toHaveBeenCalled();
+
+      jest.advanceTimersByTime(1);
+      expect(handler).toHaveBeenCalledTimes(1);
+    });
+
+    it('caps a debounceMs too long for setTimeout instead of firing at once', async () => {
+      jest.useFakeTimers();
+      const element = create({ debounceMs: 1e10 });
+      const handler = jest.fn();
+      element.addEventListener('search', handler);
+
+      await type(element, 'ac');
+      jest.advanceTimersByTime(60_000);
+
+      expect(handler).not.toHaveBeenCalled();
+    });
+
     it('drops a pending search when the list closes', async () => {
       jest.useFakeTimers();
       const element = create();
@@ -249,6 +303,9 @@ describe('fandry-lookup', () => {
 
       expect(element.shadowRoot!.querySelector('.input')).toBeNull();
       expect(element.shadowRoot!.querySelector('.selected-label')?.textContent).toBe('Acme Corp');
+      // `selection`, not `selected`: that is the state word on a selected option.
+      expect(element.shadowRoot!.querySelector('.selected')!.getAttribute('part')).toBe('selection');
+      expect(element.shadowRoot!.querySelector('.selected-label')!.getAttribute('part')).toBe('selection-label');
       // Shown as the value, not as a chip (a chip would suggest room for more).
       expect(element.shadowRoot!.querySelector('.pill')).toBeNull();
       const clear = element.shadowRoot!.querySelector('.clear') as HTMLElement;
@@ -990,5 +1047,38 @@ describe('fandry-lookup', () => {
     expect(input(element).tabIndex).toBe(4);
     expect(warn).toHaveBeenCalledTimes(1);
     warn.mockRestore();
+  });
+});
+
+describe('fandry-lookup text', () => {
+  afterEach(() => {
+    while (document.body.firstChild) document.body.removeChild(document.body.firstChild);
+  });
+
+  it('names its remove and clear buttons from messages', async () => {
+    const multi = create({
+      multiple: true,
+      value: [ACME.id],
+      records: [ACME],
+      messages: { remove: (name: string) => `${name} entfernen` }
+    });
+    const single = create({
+      value: ACME.id,
+      record: ACME,
+      messages: { clear: (name: string) => `${name} leeren` }
+    });
+    await flush();
+    await flush();
+
+    expect(multi.shadowRoot!.querySelector('.pill-remove')!.getAttribute('aria-label')).toBe('Acme Corp entfernen');
+    expect(single.shadowRoot!.querySelector('.clear')!.getAttribute('aria-label')).toBe('Acme Corp leeren');
+  });
+
+  it('makes "Clear all" a slot, with the English text as fallback', async () => {
+    const element = create({ multiple: true, value: [ACME.id], records: [ACME] });
+    await flush();
+    await flush();
+
+    expect(element.shadowRoot!.querySelector('.clear-all slot[name="clear-all"]')!.textContent).toBe('Clear all');
   });
 });

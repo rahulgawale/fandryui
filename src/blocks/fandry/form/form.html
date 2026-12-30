@@ -5,14 +5,18 @@
         <fandry-form-field
           key={item.name}
           data-name={item.name}
+          exportparts="base: field, changed, revert"
           field={item.field}
           value={item.value}
           error={item.error}
+          changed={item.changed}
           mode={mode}
           disabled={saving}
+          messages={fieldMessages}
           onchange={handleFieldChange}
           onblur={handleFieldBlur}
           onsubmit={handleFieldSubmit}
+          onrevert={handleFieldRevert}
         ></fandry-form-field>
       </template>
     </div>
@@ -23,21 +27,22 @@
 
     <!--
       Replaces the default buttons. A button you put here reaches the form
-      through its methods: form.edit(), form.save(), form.cancel().
+      through its methods: form.edit(), form.save(), form.cancel(), form.reset().
     -->
     <div class="actions">
       <slot name="actions">
         <template if:true={isReading}>
-          <fandry-button variant="secondary" onclick={handleEdit}>Edit</fandry-button>
+          <fandry-button variant="secondary" data-action="edit" onclick={handleEdit}>{text.edit}</fandry-button>
         </template>
         <template if:true={isEditing}>
-          <fandry-button disabled={saving} onclick={handleSave}>
+          <fandry-button element-props={saveButtonProps} onclick={handleSave}>
             <template if:true={saving}>
-              <fandry-spinner size="sm" label="Saving"></fandry-spinner>
+              <fandry-spinner size="sm" aria-hidden="true"></fandry-spinner>
             </template>
-            Save
+            {saveLabel}
           </fandry-button>
-          <fandry-button variant="secondary" disabled={saving} onclick={handleCancel}>Cancel</fandry-button>
+          <fandry-button variant="secondary" disabled={saving} onclick={handleCancel}>{text.cancel}</fandry-button>
+          <fandry-button variant="ghost" data-action="reset" element-props={resetButtonProps} onclick={handleReset}>{text.reset}</fandry-button>
         </template>
       </slot>
     </div>

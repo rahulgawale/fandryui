@@ -5,20 +5,28 @@
 .form-control {
   display: flex;
   flex-direction: column;
-  gap: var(--fd-space-1);
+  gap: var(--_fd-space-1);
 }
 
 .label {
   display: inline-flex;
   align-items: center;
-  gap: var(--fd-space-1);
-  font-size: var(--fd-font-size-sm);
-  font-weight: var(--fd-font-weight-medium);
-  color: hsl(var(--fd-text));
+  gap: var(--_fd-space-1);
+  font-size: var(--_fd-font-size-sm);
+  font-weight: var(--_fd-font-weight-medium);
+  color: hsl(var(--_fd-text));
 }
 
 .required {
-  color: hsl(var(--fd-danger));
+  color: hsl(var(--_fd-danger));
+}
+
+/* A fandry-label in the label slot is only this label's text: it takes the
+   label's look, and leaves the asterisk to `required` on the field. */
+::slotted(fandry-label) {
+  font: inherit;
+  color: inherit;
+  --_fd-label-asterisk: none;
 }
 
 .control {
@@ -28,29 +36,64 @@
 
 .trigger {
   display: flex;
+  min-height: var(--_fd-field-height);
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
-  gap: var(--fd-space-2);
+  gap: var(--_fd-space-2);
   width: 100%;
   font: inherit;
-  color: hsl(var(--fd-text));
-  background: hsl(var(--fd-bg));
-  border: var(--fd-border-width) solid hsl(var(--fd-border));
-  border-radius: var(--fd-radius-md);
-  padding: var(--fd-space-1) var(--fd-space-3) var(--fd-space-1) var(--fd-space-2);
+  color: hsl(var(--_fd-text));
+  background: hsl(var(--_fd-bg));
+  border: var(--_fd-border-width) solid hsl(var(--_fd-border));
+  border-radius: var(--_fd-radius-md);
+  padding: var(--_fd-space-1) var(--_fd-space-3) var(--_fd-space-1) var(--_fd-space-2);
   cursor: pointer;
-  transition: border-color var(--fd-duration-fast) ease,
-    box-shadow var(--fd-duration-fast) ease;
+  transition: border-color var(--_fd-duration-fast) var(--_fd-ease-standard),
+    box-shadow var(--_fd-duration-fast) var(--_fd-ease-standard);
+}
+
+/* Sizes: fandry-input's, so the two line up in a row. A select given no size
+   has none of these: it inherits its font size from the text around it. */
+.trigger--sm,
+.trigger--md {
+  padding: var(--_fd-space-1) var(--_fd-space-2);
+}
+
+.trigger--lg {
+  padding: var(--_fd-space-2) var(--_fd-space-3);
+}
+
+/* A native input has 1px of the browser's own padding. */
+.trigger--sm .value,
+.trigger--md .value,
+.trigger--lg .value {
+  padding-block: 1px;
+}
+
+/* The options read at the trigger's size. */
+.trigger--sm,
+.listbox--sm {
+  font-size: var(--_fd-font-size-xs);
+}
+
+.trigger--md,
+.listbox--md,
+.trigger--lg,
+.listbox--lg {
+  font-size: var(--_fd-font-size-md);
 }
 
 .trigger:focus-visible {
-  outline: none;
-  border-color: hsl(var(--fd-border-focus));
-  box-shadow: 0 0 0 var(--fd-ring-width) hsl(var(--fd-ring-color));
+  /* Transparent, not none: forced-colors mode drops the box-shadow ring
+     and paints this instead. */
+  outline: var(--_fd-ring-width) solid transparent;
+  border-color: hsl(var(--_fd-border-focus));
+  box-shadow: var(--_fd-ring-field);
 }
 
 .trigger:disabled {
-  opacity: var(--fd-disabled-opacity);
+  opacity: var(--_fd-disabled-opacity);
   cursor: not-allowed;
 }
 
@@ -63,16 +106,22 @@
   white-space: nowrap;
 }
 
+/* Keeps one line of height while there is no text. */
+.value::before {
+  content: '';
+  display: inline-block;
+}
+
 .value--placeholder {
-  color: hsl(var(--fd-text-muted));
+  color: hsl(var(--_fd-text-muted));
 }
 
 .chevron {
   flex-shrink: 0;
-  width: 0.4em;
-  height: 0.4em;
-  border-right: var(--fd-border-width) solid hsl(var(--fd-text-muted));
-  border-bottom: var(--fd-border-width) solid hsl(var(--fd-text-muted));
+  width: var(--_fd-chevron-size);
+  height: var(--_fd-chevron-size);
+  border-right: var(--_fd-border-width) solid hsl(var(--_fd-text-muted));
+  border-bottom: var(--_fd-border-width) solid hsl(var(--_fd-text-muted));
   transform: rotate(45deg) translateY(-15%);
 }
 
@@ -80,37 +129,55 @@
   display: flex;
   flex-direction: column;
   min-width: 100%;
-  max-height: 16rem;
+  max-height: var(--_fd-listbox-max-height);
   overflow-y: auto;
 }
 
 .option {
-  padding: var(--fd-space-1) var(--fd-space-2);
-  border-radius: var(--fd-radius-sm);
+  display: flex;
+  align-items: center;
+  min-height: var(--_fd-field-height);
+  padding: var(--_fd-space-1) var(--_fd-space-2);
+  border-radius: var(--_fd-radius-sm);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .option--active {
-  background: hsl(var(--fd-bg-muted));
+  background: hsl(var(--_fd-bg-hover));
 }
 
 .option--selected {
-  font-weight: var(--fd-font-weight-semibold);
+  font-weight: var(--_fd-font-weight-semibold);
 }
 
 .option--disabled {
-  opacity: var(--fd-disabled-opacity);
+  opacity: var(--_fd-disabled-opacity);
   cursor: not-allowed;
 }
 
 .group-label {
-  padding: var(--fd-space-1) var(--fd-space-2);
-  font-size: var(--fd-font-size-xs);
-  color: hsl(var(--fd-text-muted));
+  padding: var(--_fd-space-1) var(--_fd-space-2);
+  font-size: var(--_fd-font-size-xs);
+  color: hsl(var(--_fd-text-muted));
 }
 
 .help-text {
-  font-size: var(--fd-font-size-xs);
-  color: hsl(var(--fd-text-muted));
+  font-size: var(--_fd-font-size-xs);
+  color: hsl(var(--_fd-text-muted));
+}
+
+.error-text {
+  font-size: var(--_fd-font-size-xs);
+  color: hsl(var(--_fd-danger));
+}
+
+/* Not `hidden` while empty, so it can announce its text (see
+   fandry/fieldError). Out of the flow, so it leaves no gap either. */
+.error-text--empty {
+  position: absolute;
+}
+
+.trigger[part~='invalid'] {
+  border-color: hsl(var(--_fd-danger));
 }

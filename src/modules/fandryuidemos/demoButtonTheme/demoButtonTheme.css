@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fd-space-3);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fd-space-3);
+}
+
+.narrow {
+  max-width: 20rem;
+}
+
+/* Scoped to this demo. Set the same --fd-* tokens on :root to theme
+   every fandry-* component on the site. */
+.brand {
+  --fd-primary: 160 84% 26%;
+  --fd-ring-color: 160 84% 36%;
+  --fd-radius-md: 999px;
+}
+
+fandry-button::part(base) {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+fandry-button.cta::part(base) {
+  padding-inline: 1.5rem;
+}
+
+/* The glow goes on the element, not the part: a box-shadow on the part
+   would replace the button's focus ring. */
+fandry-button.cta {
+  filter: drop-shadow(0 6px 12px hsl(160 84% 26% / 0.35));
+}
+
+/* A variant is a state too: only secondary buttons. */
+fandry-button::part(base secondary) {
+  color: hsl(160 84% 26%);
+  border-color: hsl(160 84% 26%);
+}
+
+/* Even a rainbow border is only CSS: two layers under the label, on the
+   part's own ::before and ::after. No copy of the component needed. */
+fandry-button.rainbow::part(base) {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+  color: hsl(160 40% 14%);
+}
+
+fandry-button.rainbow::part(base)::before,
+fandry-button.rainbow::part(base)::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+}
+
+fandry-button.rainbow::part(base)::before {
+  inset: -1px;
+  z-index: -2;
+  background: conic-gradient(#ff4d4d, #ffb84d, #f5f54d, #4dff88, #4dd2ff, #7a4dff, #ff4de1, #ff4d4d);
+  animation: rainbow-turn 4s linear infinite;
+}
+
+fandry-button.rainbow::part(base)::after {
+  inset: 2px;
+  z-index: -1;
+  background: hsl(0 0% 100%);
+}
+
+@keyframes rainbow-turn {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  fandry-button.rainbow::part(base)::before {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { api, track } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
 import {
   createTable,
   getCoreRowModel,
@@ -20,6 +21,7 @@ import type {
   TableOptions,
   Updater
 } from '@tanstack/table-core';
+import { resolveElementProps } from 'fandry/elementProps';
 
 export interface FdTableHeaderCell {
   id: string;
@@ -28,12 +30,40 @@ export interface FdTableHeaderCell {
   canSort: boolean;
   ariaSort: 'ascending' | 'descending' | 'none';
   sortIndicator: string;
+  /** The cell's `part`: `header-cell`, plus `sorted` and `ascending` / `descending`. */
+  part: string;
 }
 
 // See fandry-checkbox's checkbox.ts for why this list exists: it keeps a
 // consumer's `sortButtonProps` from clobbering a property the sort button
 // itself depends on.
 const RESERVED_SORT_BUTTON_PROPS = ['type', 'class', 'onclick'];
+
+/** Text the table shows or announces that isn't markup; see `messages`. */
+export interface FdTableMessages {
+  /** The footer's selection line. */
+  selectionStatus: (selected: number, total: number) => string;
+  /** A row checkbox's accessible name. `label` is getRowLabel's result, when there is one. */
+  selectRow: (label: string | undefined, rowNumber: number) => string;
+  /** The header checkbox's accessible name. */
+  selectAll: string;
+  /** The pagination status line. `pageCount` is undefined when the total is unknown. */
+  pageStatus: (page: number, pageCount?: number) => string;
+  /** The pagination landmark's accessible name, and its buttons' words. */
+  paginationLabel: string;
+  previousPage: string;
+  nextPage: string;
+}
+
+export const DEFAULT_TABLE_MESSAGES: FdTableMessages = {
+  selectionStatus: (selected, total) => `${selected} of ${total} selected`,
+  selectRow: (label, rowNumber) => (label ? `Select ${label}` : `Select row ${rowNumber}`),
+  selectAll: 'Select all rows',
+  pageStatus: (page, pageCount) => (pageCount === undefined ? `Page ${page}` : `Page ${page} of ${pageCount}`),
+  paginationLabel: 'Pagination',
+  previousPage: 'Previous',
+  nextPage: 'Next'
+};
 
 export interface FdTableHeaderGroup {
   id: string;
@@ -49,6 +79,8 @@ export interface FdTableRow {
   id: string;
   cells: FdTableCell[];
   selected: boolean;
+  /** The row's `part`: `row`, plus `selected`. */
+  part: string;
   selectionAriaLabel: string;
 }
 
@@ -99,6 +131,22 @@ export default class FdTableState extends Base {
    * still distinct per row, just not as meaningful as real row content).
    */
   @api getRowLabel?: (originalRow: RowData, index: number) => string;
+
+  /** Replaces any of DEFAULT_TABLE_MESSAGES, e.g. to translate them. */
+  @api messages: Partial<FdTableMessages> = {};
+
+  protected get text(): FdTableMessages {
+    return { ...DEFAULT_TABLE_MESSAGES, ...this.messages };
+  }
+
+  get selectAllLabel(): string {
+    return this.text.selectAll;
+  }
+
+  // Handed to the fandry-pagination the default template renders.
+  get paginationMessages(): { label: string; status: FdTableMessages['pageStatus'] } {
+    return { label: this.text.paginationLabel, status: this.text.pageStatus };
+  }
 
   /**
    * Escape hatch: shallow-merged on top of every tanstack option this
@@ -426,6 +474,7 @@ export default class FdTableState extends Base {
           value: this.toCellValue(cell)
         })),
         selected: row.getIsSelected(),
+        part: partList('row', { selected: row.getIsSelected() }),
         selectionAriaLabel: this.resolveRowSelectionAriaLabel(row, index)
       }));
   }
@@ -490,12 +539,11 @@ export default class FdTableState extends Base {
 
   get pageStatus(): string {
     const pageCount = this.resolveTableInstance().getPageCount();
-    const currentPage = this.pageIndex + 1;
-    return pageCount >= 0 ? `Page ${currentPage} of ${pageCount}` : `Page ${currentPage}`;
+    return this.text.pageStatus(this.pageIndex + 1, pageCount >= 0 ? pageCount : undefined);
   }
 
   get resolvedSortButtonProps(): Record<string, unknown> {
-    return this.resolveElementProps(this.sortButtonProps, RESERVED_SORT_BUTTON_PROPS, 'fandry-table', 'sortButtonProps');
+    return resolveElementProps(this, this.sortButtonProps, RESERVED_SORT_BUTTON_PROPS, 'fandry-table', 'sortButtonProps');
   }
 
   get hasFooter(): boolean {
@@ -511,7 +559,7 @@ export default class FdTableState extends Base {
     // total it's measured against has to be the same -- getCoreRowModel is
     // the full, unpaginated/unsorted row set.
     const totalCount = table.getCoreRowModel().rows.length;
-    return `${selectedCount} of ${totalCount} selected`;
+    return this.text.selectionStatus(selectedCount, totalCount);
   }
 
   protected toHeaderCell(header: Header<RowData, unknown>): FdTableHeaderCell {
@@ -529,16 +577,14 @@ export default class FdTableState extends Base {
           : isSorted === 'desc'
             ? 'descending'
             : 'none',
-      sortIndicator: isSorted === 'asc' ? '▲' : isSorted === 'desc' ? '▼' : ''
+      sortIndicator: isSorted === 'asc' ? '▲' : isSorted === 'desc' ? '▼' : '',
+      part: partList('header-cell', { sorted: !!isSorted, ascending: isSorted === 'asc', descending: isSorted === 'desc' })
     };
   }
 
   protected resolveRowSelectionAriaLabel(row: Row<RowData>, displayIndex: number): string {
-    if (typeof this.getRowLabel === 'function') {
-      const label = this.getRowLabel(row.original, displayIndex);
-      if (label) return `Select ${label}`;
-    }
-    return `Select row ${displayIndex + 1}`;
+    const label = typeof this.getRowLabel === 'function' ? this.getRowLabel(row.original, displayIndex) : undefined;
+    return this.text.selectRow(label || undefined, displayIndex + 1);
   }
 
   protected resolveHeaderLabel(header: Header<RowData, unknown>): string {

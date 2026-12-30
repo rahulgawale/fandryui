@@ -1,17 +1,31 @@
 <template>
   <template if:true={isMounted}>
-    <div class={backdropClasses} inert={backdropInert} onclick={handleBackdropClick}>
-      <div class="panel" role="dialog" aria-modal="true" aria-label={label} onmousedown={handlePanelMouseDown}>
-        <div class="search">
+    <!--
+      A native modal dialog (see showModal in command.ts): the browser makes
+      the rest of the page inert, for a screen reader's own cursor as well as
+      for Tab. Not role="dialog" with aria-modal: in a shadow root that hides
+      the palette itself from VoiceOver in Safari, along with the page.
+    -->
+    <dialog
+      class={backdropClasses}
+      part="backdrop"
+      aria-label={accessibleLabel}
+      inert={backdropInert}
+      onclick={handleBackdropClick}
+      oncancel={handleCancel}
+    >
+      <div class="panel" part="panel" onmousedown={handlePanelMouseDown}>
+        <div class="search" part="search">
           <input
             id="input"
             class="input"
+            part="input"
             type="text"
             autocomplete="off"
             value={query}
             placeholder={placeholder}
             role="combobox"
-            aria-label={label}
+            aria-label={accessibleLabel}
             aria-autocomplete="list"
             aria-expanded="true"
             aria-controls="listbox"
@@ -21,17 +35,18 @@
           />
         </div>
 
-        <div id="listbox" class="listbox" role="listbox" aria-label={label} onmousedown={handleListboxMouseDown}>
+        <div id="listbox" class="listbox" part="listbox" role="listbox" aria-label={accessibleLabel} onmousedown={handleListboxMouseDown}>
           <template for:each={renderGroups} for:item="group">
-            <div key={group.key} class="group" role="group" aria-label={group.label}>
+            <div key={group.key} class="group" part="group" role="group" aria-label={group.label}>
               <template if:true={group.hasLabel}>
-                <div class="group-label" aria-hidden="true">{group.label}</div>
+                <div class="group-label" part="group-label" aria-hidden="true">{group.label}</div>
               </template>
               <template for:each={group.options} for:item="option">
                 <div
                   key={option.id}
                   id={option.id}
                   class={option.classes}
+                  part={option.part}
                   role="option"
                   data-option-id={option.id}
                   aria-selected={option.ariaSelected}
@@ -43,9 +58,9 @@
                     <lwc:component lwc:is={option.component} lwc:spread={option.resolvedComponentProps}></lwc:component>
                   </template>
                   <template if:false={option.component}>
-                    <span class="option-label">{option.label}</span>
+                    <span class="option-label" part="option-label">{option.label}</span>
                     <template if:true={option.hasDescription}>
-                      <span class="option-description">{option.description}</span>
+                      <span class="option-description" part="option-description">{option.description}</span>
                     </template>
                   </template>
                 </div>
@@ -54,10 +69,19 @@
           </template>
         </div>
 
-        <template if:false={hasResults}>
-          <div class="empty"><slot name="empty">No results found</slot></div>
-        </template>
+        <!--
+          Always here, so what it says is announced as it changes: how many
+          results there are (for a screen reader only), or the empty message.
+        -->
+        <div class="status" role="status">
+          <template if:true={hasResults}>
+            <span class="count">{resultsText}</span>
+          </template>
+          <template if:false={hasResults}>
+            <div class="empty" part="empty"><slot name="empty">No results found</slot></div>
+          </template>
+        </div>
       </div>
-    </div>
+    </dialog>
   </template>
 </template>

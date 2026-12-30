@@ -1,8 +1,11 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
 
 export default class Progress extends Base {
   @api label = '';
+  /** The accessible name, as `aria-label` on any element. Wins over `label`. */
+  @api ariaLabel = '';
   @api indeterminate = false;
 
   private _value = 0;
@@ -32,6 +35,10 @@ export default class Progress extends Base {
     this._max = Number(value);
   }
 
+  get accessibleLabel(): string {
+    return this.ariaLabel || this.label;
+  }
+
   get clampedValue(): number {
     return Math.min(Math.max(this.value, 0), this.max);
   }
@@ -57,5 +64,9 @@ export default class Progress extends Base {
   // ariaCurrent.
   get ariaValueNow(): string | undefined {
     return this.indeterminate ? undefined : String(this.clampedValue);
+  }
+
+  get indicatorPart(): string {
+    return partList('indicator', { indeterminate: this.indeterminate });
   }
 }

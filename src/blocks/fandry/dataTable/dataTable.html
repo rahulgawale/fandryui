@@ -27,7 +27,7 @@
       </div>
     </template>
     <template if:true={hasActiveFilters}>
-      <fandry-button variant="ghost" size="sm" onclick={handleClearFilters}>Clear</fandry-button>
+      <fandry-button variant="ghost" size="sm" onclick={handleClearFilters}>{text.clearFilters}</fandry-button>
     </template>
     <div class="toolbar-end">
       <template if:true={canBulkEdit}>
@@ -37,9 +37,9 @@
       <template if:true={hasColumnToggles}>
         <fandry-popover placement="bottom" align="end" open={columnsOpen} ontoggle={handleColumnsToggle}>
           <fandry-button slot="trigger" variant="secondary" size="sm" element-props={columnsTriggerProps}>
-            Columns
+            {text.columns}
           </fandry-button>
-          <div class="columns" role="group" aria-label="Visible columns">
+          <div class="columns" role="group" aria-label={text.visibleColumns}>
             <template for:each={columnToggles} for:item="toggle">
               <fandry-checkbox
                 key={toggle.columnId}
@@ -69,7 +69,7 @@
                 <fandry-checkbox
                   checked={allRowsSelected}
                   indeterminate={someRowsSelected}
-                  aria-label="Select all rows on this page"
+                  aria-label={selectAllLabel}
                 ></fandry-checkbox>
               </slot>
             </template>
@@ -94,7 +94,7 @@
             </th>
           </template>
           <template if:true={hasRowActions}>
-            <th class="actions-cell" scope="col"><span class="sr-only">Actions</span></th>
+            <th class="actions-cell" scope="col"><span class="sr-only">{text.actions}</span></th>
           </template>
         </tr>
       </thead>
@@ -160,14 +160,14 @@
                   <td class="actions-cell">
                     <template if:true={row.editing}>
                       <div class="edit-actions">
-                        <fandry-button size="sm" disabled={row.saving} onclick={handleSave}>
+                        <fandry-button size="sm" element-props={row.saveButtonProps} onclick={handleSave}>
                           <template if:true={row.saving}>
-                            <fandry-spinner size="sm" label="Saving"></fandry-spinner>
+                            <fandry-spinner size="sm" aria-hidden="true"></fandry-spinner>
                           </template>
-                          Save
+                          {row.saveLabel}
                         </fandry-button>
                         <fandry-button variant="secondary" size="sm" disabled={row.saving} onclick={handleCancel}>
-                          Cancel
+                          {text.cancel}
                         </fandry-button>
                       </div>
                     </template>
@@ -179,11 +179,18 @@
                         data-row-id={row.id}
                         ontoggle={handleMenuToggle}
                       >
-                        <fandry-button slot="trigger" variant="ghost" size="sm" element-props={row.menuTriggerProps}>
+                        <fandry-button
+                          slot="trigger"
+                          variant="ghost"
+                          size="sm"
+                          data-action="row-actions"
+                          data-row-id={row.id}
+                          element-props={row.menuTriggerProps}
+                        >
                           <span aria-hidden="true">&#8943;</span>
                         </fandry-button>
                         <fandry-menu data-row-id={row.id} onselect={handleMenuSelect}>
-                          <template for:each={rowActions} for:item="action">
+                          <template for:each={menuActions} for:item="action">
                             <fandry-menu-item key={action.value} value={action.value} label={action.label}></fandry-menu-item>
                           </template>
                         </fandry-menu>
@@ -210,12 +217,15 @@
     <div class="selection">
       <span class="selection-status">{selectionStatus}</span>
       <template if:true={hasSelection}>
-        <fandry-button variant="ghost" size="sm" onclick={handleClearSelection}>Clear selection</fandry-button>
+        <fandry-button variant="ghost" size="sm" onclick={handleClearSelection}>{text.clearSelection}</fandry-button>
       </template>
     </div>
     <div class="pagination" onchange={handlePageChange}>
       <slot name="pagination">
-        <fandry-pagination page-index={pageIndex} page-count={totalPages}></fandry-pagination>
+        <fandry-pagination page-index={pageIndex} page-count={totalPages} messages={paginationMessages}>
+          <span slot="previous-text">{text.previousPage}</span>
+          <span slot="next-text">{text.nextPage}</span>
+        </fandry-pagination>
       </slot>
     </div>
   </div>
@@ -232,7 +242,7 @@
             <fandry-input
               label={field.label}
               type={field.inputType}
-              placeholder="No change"
+              placeholder={text.noChange}
               value={field.value}
               disabled={bulkSaving}
               data-column-id={field.columnId}
@@ -255,12 +265,12 @@
         <fandry-alert variant={bulkAlert.variant}>{bulkAlert.message}</fandry-alert>
       </template>
       <div class="confirm-actions">
-        <fandry-button variant="secondary" disabled={bulkSaving} onclick={handleBulkCancel}>Cancel</fandry-button>
-        <fandry-button disabled={bulkSaving} onclick={handleBulkSave}>
+        <fandry-button variant="secondary" disabled={bulkSaving} onclick={handleBulkCancel}>{text.cancel}</fandry-button>
+        <fandry-button element-props={bulkSaveButtonProps} onclick={handleBulkSave}>
           <template if:true={bulkSaving}>
-            <fandry-spinner size="sm" label="Saving"></fandry-spinner>
+            <fandry-spinner size="sm" aria-hidden="true"></fandry-spinner>
           </template>
-          Save
+          {bulkSaveLabel}
         </fandry-button>
       </div>
     </div>
@@ -269,20 +279,20 @@
   <fandry-dialog open={deleteDialogOpen} label={deleteDialogLabel} ontoggle={handleDeleteDialogToggle}>
     <div class="confirm">
       <fandry-heading level="3">{deleteDialogQuestion}</fandry-heading>
-      <fandry-text variant="muted">This can't be undone.</fandry-text>
+      <fandry-text variant="muted">{text.cannotUndo}</fandry-text>
       <div class="confirm-actions">
-        <fandry-button variant="secondary" disabled={deleting} onclick={handleDeleteCancel}>Cancel</fandry-button>
-        <fandry-button disabled={deleting} onclick={handleDeleteConfirm}>
+        <fandry-button variant="secondary" disabled={deleting} onclick={handleDeleteCancel}>{text.cancel}</fandry-button>
+        <fandry-button element-props={deleteButtonProps} onclick={handleDeleteConfirm}>
           <template if:true={deleting}>
-            <fandry-spinner size="sm" label="Deleting"></fandry-spinner>
+            <fandry-spinner size="sm" aria-hidden="true"></fandry-spinner>
           </template>
-          Delete
+          {deleteConfirmLabel}
         </fandry-button>
       </div>
     </div>
   </fandry-dialog>
 
-  <fandry-toast-viewport placement="bottom-right" label="Notifications">
+  <fandry-toast-viewport placement="bottom-right" label={text.notifications}>
     <template for:each={toasts} for:item="toast">
       <fandry-toast
         key={toast.id}

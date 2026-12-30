@@ -1,5 +1,8 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
+import { resolveElementProps } from 'fandry/elementProps';
+import { slotHasContent } from 'fandry/textSlots';
 
 // See checkbox.ts for why this list exists: it keeps a consumer's
 // `elementProps` from clobbering a property the component itself controls.
@@ -18,7 +21,7 @@ export default class Radio extends Base {
   @api elementProps: Record<string, unknown> = { tabIndex: 0 };
 
   get resolvedElementProps(): Record<string, unknown> {
-    return this.resolveElementProps(this.elementProps, RESERVED_ELEMENT_PROPS, 'fandry-radio');
+    return resolveElementProps(this, this.elementProps, RESERVED_ELEMENT_PROPS, 'fandry-radio');
   }
 
   // Lets fandry-radio-group move real focus to a specific radio's native input
@@ -44,5 +47,25 @@ export default class Radio extends Base {
         })
       );
     }
+  }
+
+  get controlPart(): string {
+    return partList('control', { checked: this.checked, disabled: this.disabled });
+  }
+
+  // Which text slots have content -- see fandry/textSlots.
+  textSlots: Record<string, boolean> = {};
+
+  handleTextSlotChange(event: Event) {
+    const slot = event.target as HTMLSlotElement;
+    this.textSlots = { ...this.textSlots, [slot.name || 'default']: slotHasContent(slot) };
+  }
+
+  get hasLabel(): boolean {
+    return !!this.label || !!this.textSlots['default'];
+  }
+
+  get labelHidden(): boolean {
+    return !this.hasLabel;
   }
 }

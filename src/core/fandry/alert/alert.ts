@@ -1,5 +1,7 @@
 import { api } from 'lwc';
 import Base from 'fandry/base';
+import { partList } from 'fandry/parts';
+import { slotHasContent } from 'fandry/textSlots';
 
 export default class Alert extends Base {
   @api variant: 'info' | 'success' | 'warning' | 'danger' = 'info';
@@ -10,7 +12,7 @@ export default class Alert extends Base {
   }
 
   get hasTitle(): boolean {
-    return !!this.title;
+    return !!this.title || !!this.textSlots.title;
   }
 
   // role="alert" is an assertive live region -- it interrupts whatever a
@@ -20,5 +22,21 @@ export default class Alert extends Base {
   // guidance on live-region urgency.
   get role(): 'alert' | 'status' {
     return this.variant === 'warning' || this.variant === 'danger' ? 'alert' : 'status';
+  }
+
+  get basePart(): string {
+    return partList('base', { [this.variant || 'info']: true });
+  }
+
+  // Which text slots have content -- see fandry/textSlots.
+  textSlots: Record<string, boolean> = {};
+
+  handleTextSlotChange(event: Event) {
+    const slot = event.target as HTMLSlotElement;
+    this.textSlots = { ...this.textSlots, [slot.name || 'default']: slotHasContent(slot) };
+  }
+
+  get titleHidden(): boolean {
+    return !this.hasTitle;
   }
 }

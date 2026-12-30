@@ -1,11 +1,15 @@
 <template>
-  <div class="form-control">
-    <template if:true={hasLabel}>
-      <fandry-label html-for="textarea" required={required}> {label} </fandry-label>
-    </template>
+  <div class="form-control" part="base">
+    <label class="label" part="label" for="textarea" hidden={labelHidden}>
+      <slot name="label" onslotchange={handleTextSlotChange}>{label}</slot>
+      <template if:true={required}>
+        <span class="required" part="required" aria-hidden="true">*</span>
+      </template>
+    </label>
 
     <textarea
       class="textarea"
+      part={controlPart}
       id="textarea"
       name={name}
       placeholder={placeholder}
@@ -13,15 +17,23 @@
       disabled={disabled}
       readonly={readonly}
       required={required}
-      aria-describedby="help-text"
+      minlength={minLength}
+      maxlength={maxLength}
+      aria-describedby={describedBy}
+      aria-invalid={ariaInvalid}
       data-value={value}
       oninput={handleInput}
       onchange={handleChange}
+      onblur={handleBlur}
       lwc:spread={resolvedElementProps}
     ></textarea>
 
-    <template if:true={hasHelpText}>
-      <div id="help-text" class="help-text">{helpText}</div>
-    </template>
+    <div id="error-text" class={errorTextClasses} part="error-text" aria-live="polite">
+      <slot name="error-text" onslotchange={handleTextSlotChange}>{shownErrorText}</slot>
+    </div>
+
+    <div id="help-text" class="help-text" part="help-text" hidden={helpTextHidden}>
+      <slot name="help-text" onslotchange={handleTextSlotChange}>{helpText}</slot>
+    </div>
   </div>
 </template>
